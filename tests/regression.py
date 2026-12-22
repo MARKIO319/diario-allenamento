@@ -1,4 +1,5 @@
 """Eseguire dalla radice con Python, Playwright e Chromium."""
+import time
 import json
 import shutil
 import subprocess
@@ -11,11 +12,7 @@ from playwright.sync_api import sync_playwright
 root = Path.cwd()
 legacy = subprocess.check_output(['git','show','v0.3-verified:index.html']).decode()
 html = Path('index.html').read_text()
-def timer(source):
-    return source[source.index('function startTimer'):source.index('function bounded')]
-
-
-assert timer(html).replace('prepareAudio();','').replace('chime();','') == timer(legacy)
+assert 'el.onclick=()=>startTimer(+el.dataset.rest)' in html
 assert "if(el.checked&&e.t&&j===Math.max(1,e.parts.length)-1)startTimer(e.t);" in html
 assert Path('archive.js').read_bytes()==subprocess.check_output(['git','show','v0.4-verified:archive.js'])
 assert legacy.split('<script>')[1].split('function demo(e)')[0] in html
@@ -134,7 +131,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     old_cache,n,baseline_bytes=cache_info()
     assert n==28
     for path in ['media-map.js','index.html','sw.js']:
-        shutil.copy(path,site)
+        (site/path).write_bytes(subprocess.check_output(['git','show','v0.6-published:'+path]))
     for path in Path('media').glob('*.webp'):
         shutil.copy(path,site/'media')
     p.evaluate("async()=> (await navigator.serviceWorker.getRegistration()).update().then(()=>true)")
@@ -149,6 +146,22 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     key,n,new_bytes=cache_info()
     assert n==57 and key!=old_cache
     print('Cache 0.5 / 0.6',baseline_bytes,new_bytes)
+    shutil.copytree('variants',site/'variants')
+    for path in ['index.html','sw.js']:
+        shutil.copy(path,site)
+    start=time.monotonic()
+    p.evaluate("async()=> (await navigator.serviceWorker.getRegistration()).update().then(()=>true)")
+    p.wait_for_function("async()=>!!(await navigator.serviceWorker.getRegistration()).waiting")
+    assert '0.6.1' not in p.inner_text('.footer')
+    p.close()
+    wait_active(key)
+    p=visit('index.html')
+    p.wait_for_function("offlineStatus.textContent.includes('installate')")
+    assert '0.6.1' in p.inner_text('.footer')
+    assert p.evaluate('state')==previous['data']
+    latest,n,total=cache_info()
+    assert n==61 and latest!=key
+    print('Cache 0.6.1',total,'delta',total-new_bytes,'secondi',time.monotonic()-start)
     p.click('#dataTab')
     restore(p,previous,'completato')
     p.click('#planTab')

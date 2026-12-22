@@ -16,11 +16,11 @@ class Handler(SimpleHTTPRequestHandler):
 
 def finish_timer():
     page.evaluate('timerEnd=Date.now()')
-    page.wait_for_function("timerLabel.textContent==='Recupero terminato'")
-    page.click('#stop')
+    page.wait_for_function("timer.classList.contains('hidden') && clock.textContent==='00:00'")
 
 
 def saved():
+    page.wait_for_function('!dirty')
     page.evaluate('queue')
     assert not page.evaluate('dirty')
 
@@ -30,6 +30,7 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
     site.mkdir()
     for f in ['index.html','archive.js','media-map.js','sw.js','manifest.webmanifest','icon-192.png','icon-512.png']:
         shutil.copy(f,site)
+    shutil.copytree('variants',site/'variants')
     shutil.copytree('media',site/'media')
     server = ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=tmp))
     Thread(target=server.serve_forever,daemon=True).start()
@@ -79,6 +80,30 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
                 img.evaluate('async i=>{i.loading="eager";await i.decode()}')
                 if ext=='webp':
                     demo=card.locator(f'[data-media="{asset}"]')
+                    if asset=='curlstand':
+                        saved()
+                        before=page.evaluate('state')
+                        for model in ['uomo','donna']:
+                            demo.locator('select').select_option(model)
+                            for suffix in ['','-loop']:
+                                if suffix:
+                                    demo.locator('[data-play]').tap()
+                                assert img.get_attribute('src')==f'variants/curlstand-{model}{suffix}.webp'
+                                print(model,suffix,'decode ms',img.evaluate('async i=>{const t=performance.now();await i.decode();return performance.now()-t}'))
+                            assert card.locator('[data-media=curlincline] img').get_attribute('src')=='media/curlincline.webp'
+                        assert page.evaluate('state')==before
+                        page.reload()
+                        page.wait_for_selector('#week')
+                        assert demo.locator('select').input_value()=='donna'
+                        assert img.get_attribute('src')=='variants/curlstand-donna.webp'
+                        img.evaluate("i=>i.dispatchEvent(new Event('error'))")
+                        page.wait_for_selector('img[src="media/curlstand.webp"]')
+                        page.tap('#dataTab')
+                        assert page.input_value('#data [data-model]')=='donna'
+                        page.select_option('#data [data-model]','standard')
+                        page.tap('#planTab')
+                        assert demo.locator('select').input_value()=='standard'
+                        assert page.evaluate('state')==before
                     play=demo.locator('[data-play]')
                     if asset in ('side','plank'):
                         assert not play.count()
@@ -94,6 +119,7 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
                     demo.locator('[data-switch]').tap()
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
             card.locator('summary').click()
+            page.wait_for_function("!state.open")
         saved()
     assert seen=={path.stem for path in Path('media').glob('*.gif')}
     page.select_option('#day','0')
@@ -121,6 +147,9 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
     page.wait_for_function("audioContext?.state==='running'")
     finish_timer()
     assert page.evaluate('tones')==1
+    page.evaluate('startTimer(4)')
+    page.wait_for_function("timer.classList.contains('hidden')")
+    assert page.evaluate('tones')==5
     checks.nth(1).tap()
     assert first.evaluate('d=>d.open')
     checks.last.tap()
@@ -199,6 +228,47 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
     page.locator('[data-load="meso1:3:4"]').tap()
     assert page.locator('details[open]').count()==0
     assert 'SESSIONE ARCHIVIATA' in page.inner_text('#plan')
+    page.evaluate("""()=>{
+      const notes=[];
+      let note,now=10000;
+      Date.now=()=>now;
+      audioContext={state:'running',currentTime:0,
+        createOscillator(){
+          note={frequency:{},connect(){},disconnect(){},start(){notes.push(this)},
+                stop(t){if(t)this.duration=t;else this.cut=true}};
+          return note;
+        },
+        createGain(){return {connect(){},disconnect(){},gain:{setValueAtTime(){},
+          linearRampToValueAtTime(v){if(v)note.peak=v}}}}
+      };
+      function check(ok){if(!ok)throw Error(JSON.stringify(notes))}
+      function at(ms){now=timerEnd-ms;tickTimer?.();tickTimer?.()}
+      startTimer(5);
+      for(const left of [3,2,1,0]){
+        at(left*1000);
+        check(notes.length===4-left && clock.textContent==='00:0'+left);
+        check(timer.classList.contains('hidden')===(left===0));
+      }
+      check(notes.slice(0,3).every(n=>n.duration<notes[3].duration &&
+        n.peak<notes[3].peak && n.frequency.value!==notes[3].frequency.value));
+      startTimer(4);
+      check(notes[3].cut);
+      const stale=tickTimer;
+      at(3000);stopTimer();stale();
+      check(notes.length===5 && notes[4].cut);
+      startTimer(5);const old=tickTimer;startTimer(8);at(2000);old();
+      check(notes.length===6);
+      at(-2000);check(notes.length===6 && !tickTimer && timer.classList.contains('hidden'));
+      startTimer(5);
+      Object.defineProperty(document,'hidden',{configurable:true,value:true});
+      at(3000);now=timerEnd-1000;
+      delete document.hidden;
+      document.dispatchEvent(new Event('visibilitychange'));at(950);
+      check(notes.length===6);
+      at(0);check(notes.length===7);
+      soundEnabled=false;startTimer(3);at(2000);at(1000);at(0);
+      check(notes.length===7 && timer.classList.contains('hidden'));
+    }""")
     assert not errors,errors
     print(browser.browser_type.name,'OK')
     browser.close()

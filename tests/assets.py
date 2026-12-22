@@ -8,6 +8,9 @@ paths += sorted(str(p) for p in Path('media').glob('*.gif'))
 assert len(paths) == 28
 paths += ["media-map.js"] + sorted(str(p) for p in Path("media").glob("*.webp"))
 assert len(paths) == 57
+paths += [f'variants/curlstand-{model}{suffix}.webp'
+          for model in ['uomo','donna'] for suffix in ['','-loop']]
+assert len(paths) == 61
 assets = {p: hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in paths}
 manifest = json.dumps(assets, indent=2)
 version = hashlib.sha256(manifest.encode()).hexdigest()[:16]

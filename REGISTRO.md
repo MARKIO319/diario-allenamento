@@ -1,6 +1,32 @@
 # Diario Allenamento · Registro
 
-## 0.6 · anteprima in revisione
+## 0.6.1 · sviluppo su dev/v0.6.1
+
+Checkpoint v0.6-published su 773bf100f376c2e74d44447c030550f80bdc9966. [PR #3](https://github.com/MARKIO319/diario-allenamento/pull/3) integrata e 0.6 pubblicata. Confermati dall’utente il funzionamento e le sette GIF conservate per le varianti dubbie. Nessuna conferma specifica di backup 0.6 o di collaudo fisico completo.
+
+- [Curl in piedi, confronto, licenze e procedura di rendering](CURL061.md). Due adulti sintetici. Scelta globale da Dati o dalla card, predefinita su Standard per conservare l’esperienza precedente. Chiave locale meso.demo.model indipendente dal diario. Se il browser blocca la memorizzazione, la scelta dura per la sola apertura. Nessuna estensione ad altri movimenti fino alla valutazione del pilot.
+- Timer calcolato dalla scadenza. Avvisi da 130 ms a 660 Hz a 3, 2 e 1 secondo e finale da 650 ms a 960 Hz con guadagno di picco da 0,06 a 0,15. La barra scompare allo zero anche senza audio. Stop, nuovo avvio e passaggio in background interrompono il tono. Scarto degli avvisi in ritardo oltre 350 ms. Il ritorno in primo piano riallinea la barra senza recuperare avvisi. Durate, pulsanti, ultima sottoserie e chiave audio invariati.
+- Restano da valutare resa visiva e presa con la trainer, volume reale e comportamento iOS. Il silenzioso, le restrizioni Web Audio e la sospensione possono impedire gli avvisi. Nessuna sveglia di sistema.
+
+### Verifiche automatiche 0.6.1
+
+- Superati python tests/regression.py in Chromium e python tests/mobile.py sia in Chromium sia con argomento webkit (Linux). Dati sintetici, apertura dalla radice e da index.html su viewport mobile, server spento per le prove offline. Aggiornamento 0.3 → 0.4 → 0.5 → 0.6 → 0.6.1, persistenza, backup legacy e attuali, rollback e recupero, concorrenza, 21 giornate e 14 circuiti. Archivio, piano, manifest installabile, 23 GIF e 28 WebP precedenti invariati.
+- Selezione, riapertura, decodifica dei nuovi file, schema, ritorno alla posa e fallback con evento di errore simulato. Il test attende la chiusura effettiva della card prima di verificare il salvataggio. Timer manuale e automatico, quattro avvii di oscillatore in tempo reale su un conto breve, verifica deterministica di sequenza, guadagno, durata, stop, riavvio, ritardo, sospensione simulata e muto.
+- 432 × 540 px. Uomo 10.388 byte posa e 107.214 ciclo. Donna 10.262 e 102.966. Ispezionati gli estremi, la flessione e il ritorno. Zero vertici rilevati dentro i dischi nelle 42 pose campionate. Resa più anatomica del modello standard, ancora meno fotografica del rematore.
+- Verificati SHA-256 di 61 file. Cache 2.769.115 byte (+233.514, circa 9,2%). Durante il cambio le due cache possono richiedere 5.304.716 byte più metadati. Nell’ultima prova locale circa 2,9 s dal comando di aggiornamento alla verifica della nuova cache. Attesa di img.decode() sui quattro file già in cache entro 8 ms in entrambi i browser. Misura singola del primo fotogramma disponibile, non del costo di riproduzione o della velocità su iPhone.
+
+### Collaudo iPhone dopo eventuale autorizzazione al rilascio
+
+1. Prima di aggiornare esportare un backup in File. Riaprire dall’icona online, verificare versione, storico e progressi senza cancellare dati.
+2. Da Dati scegliere Uomo, aprire la superserie bicipiti e riprodurre. Passare a Donna nella card, chiudere e riaprire. Verificare scelta, ritorno alla posa e schema. Il secondo curl e il rematore restano invariati.
+3. Dopo la conferma offline, in modalità aereo ripetere con entrambe le varianti. Con audio attivo provare recupero manuale e da ultima sottoserie, tre bip e finale ben distinto. Verificare stop, riavvio e rientro da sospensione senza raffica.
+4. Disattivare l’audio e verificare la scomparsa della barra allo zero. Esportare il nuovo backup solo sul dispositivo.
+
+### 0.7 · solo roadmap
+
+Profili anonimi rinominabili e mesocicli offline. Migrazione non distruttiva dello storico, nuovo profilo vuoto, ID stabili, separazione di storico e backup per profilo. Import con validazione e anteprima, compatibilità legacy e nessun cloud implicito. Per il futuro piano da concordare, considerare calisthenics e bici, corpo libero con progressioni, varianti, difficoltà, ripetizioni, tenute in secondi e carico facoltativo. Alimentazione da discutere separatamente, fuori dall’app. Nessuna scheda o menu generati.
+
+## 0.6 · registro storico prima del rilascio
 
 Base v0.5-verified su 5acf58a. Solo dev/v0.6 e [PR #3](https://github.com/MARKIO319/diario-allenamento/pull/3). Stile del pilot approvato. Validazione tecnica, prova fisica iPhone e approvazione al rilascio ancora pendenti.
 
