@@ -147,7 +147,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     assert '0.6' in p.inner_text('.footer')
     assert p.evaluate('state')==previous['data']
     key,n,new_bytes=cache_info()
-    assert n==34 and key!=old_cache
+    assert n==57 and key!=old_cache
     print('Cache 0.5 / 0.6',baseline_bytes,new_bytes)
     p.click('#dataTab')
     restore(p,previous,'completato')

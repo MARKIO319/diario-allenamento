@@ -56,6 +56,9 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
     page.goto(url+'index.html')
     page.wait_for_selector('#week')
     page.emulate_media(reduced_motion='reduce')
+    models=set('pressa deadbug side plank affondi abductor adductor laterali y rdl curlleg curlstand curlincline pushdown crunch'.split())
+    assert set(page.evaluate('Object.keys(mediaMap.models)'))==models
+    page.select_option('#day','1')
     seen=set()
     for day in range(5):
         page.select_option('#day',str(day))
@@ -67,12 +70,17 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
             card.locator('summary').click()
             for img,asset in zip(card.locator('.demo img').all(),expected,strict=True):
                 seen.add(asset)
-                ext='webp' if asset in ('pressa','deadbug','side') else 'gif'
+                ext='webp' if asset in models else 'gif'
+                if ext=="gif":
+                    assert img.get_attribute("data-src")==f"media/{asset}.gif"
+                    assert not img.is_visible()
+                    card.locator(f'[data-media="{asset}"] [data-gif]').tap()
                 assert img.get_attribute('src')==f'media/{asset}.{ext}'
                 img.evaluate('async i=>{i.loading="eager";await i.decode()}')
                 if ext=='webp':
-                    play=card.locator('[data-play]')
-                    if asset=='side':
+                    demo=card.locator(f'[data-media="{asset}"]')
+                    play=demo.locator('[data-play]')
+                    if asset in ('side','plank'):
                         assert not play.count()
                     else:
                         play.tap()
@@ -80,10 +88,11 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
                         img.evaluate('async i=>await i.decode()')
                         play.tap()
                         assert img.get_attribute('src')==f'media/{asset}.webp'
-                    card.locator('[data-switch]').tap()
+                    demo.locator('[data-switch]').tap()
                     assert img.get_attribute('src')==f'media/{asset}.gif'
                     img.evaluate('async i=>await i.decode()')
-                    card.locator('[data-switch]').tap()
+                    demo.locator('[data-switch]').tap()
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
             card.locator('summary').click()
         saved()
     assert seen=={path.stem for path in Path('media').glob('*.gif')}

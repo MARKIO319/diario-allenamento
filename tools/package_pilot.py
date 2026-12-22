@@ -40,47 +40,5 @@ sequence(
 )
 sequence("side", [0], 0)
 
-catalog = {}
-for path in sorted(out.glob("*.gif")):
-    catalog[path.stem] = [path.stem]
-del catalog["hip"]
-catalog.update(hip1=["hip"], hip3=["hip"], crunchl=[], tavolo=[])
-for group, parts in dict(
-    biceps=["curlstand", "curlincline"], triceps=["french", "pushdown"]
-).items():
-    catalog[group] = parts
-    for part in parts:
-        del catalog[part]
-
-files = {}
-for path in sorted(out.iterdir()):
-    if path.suffix not in (".gif", ".webp"):
-        continue
-    pilot = path.suffix == ".webp"
-    with Image.open(path) as im:
-        files[path.name] = dict(
-            size=list(im.size),
-            bytes=path.stat().st_size,
-            frames=im.n_frames,
-            format=im.format,
-            animated=im.n_frames > 1,
-            source="tools/pilot.py" if pilot else "v0.5-verified",
-            license=(
-                "originale, diritti riservati"
-                if pilot
-                else "preesistente, licenza non verificata"
-            ),
-            review=(
-                "pilot da validare"
-                if pilot
-                else "riferimento" if path.stem == "row" else "schema"
-            ),
-        )
-data = dict(
-    exercises=catalog,
-    assets=files,
-    pilot={"pressa": "Leg press 45°", "deadbug": "Dead bug", "side": "Side plank"},
-)
-Path("media-map.js").write_text(
-    "const mediaMap = " + json.dumps(data, ensure_ascii=False, indent=2) + ";\n"
-)
+import runpy
+runpy.run_path("tools/catalog.py")

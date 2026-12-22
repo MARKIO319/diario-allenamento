@@ -10,6 +10,7 @@ button,select,input,textarea,.timer button{font-size:16px;min-height:44px;max-wi
 button,select{padding:7px 9px}.tabs{gap:5px}
 details{padding:0}summary{min-height:44px;padding:9px 0;scroll-margin-top:12px}
 summary strong{font-size:16px}summary small{line-height:1.35}
+.demo [hidden]{display:none!important}
 .demo img{max-height:200px;object-fit:contain;background:#f3f7f7}
 .sets{gap:5px;margin:4px 0;grid-template-columns:35px minmax(0,1fr) minmax(0,1fr) 44px}
 input[type=checkbox]{width:44px;height:44px;margin:0;cursor:pointer}
@@ -19,7 +20,7 @@ input[type=checkbox]{width:44px;height:44px;margin:0;cursor:pointer}
 :focus-visible{outline:3px solid #1563bb;outline-offset:2px}
 .tabs .active{text-decoration:underline;text-underline-offset:4px}
 [role=status]:empty{display:none}
-</style></head><body><main><header><small>DIARIO PERSONALE · MESOCICLO 01</small><h1>Allenamento</h1><p>7 settimane · 3 giorni · progressioni originali</p><small id="status">Apertura archivio…</small><p><small id="offlineStatus">Verifica disponibilità offline…</small></p></header><noscript><section>Questa anteprima non esegue JavaScript. Apri la versione web installabile tramite Safari per utilizzare il diario.</section></noscript><div class="row tabs"><button id="planTab" class="active">Scheda</button><button id="histTab" disabled>Storico</button><button id="dataTab" disabled>Dati</button></div><div id="plan"></div><div id="history" class="hidden"></div><div id="data" class="hidden"></div><div id="timer" class="timer hidden"><div class="row spread"><span id="timerLabel" role="status">Recupero</span><strong id="clock">01:30</strong><button id="stop">Chiudi</button></div></div><p class="footer">Versione 0.6 · pilot · Dati sul dispositivo · Nessun invio a server. Scheda originale del 10/12/2026.</p></main><script src="./media-map.js"></script><script src="./archive.js"></script><script>
+</style></head><body><main><header><small>DIARIO PERSONALE · MESOCICLO 01</small><h1>Allenamento</h1><p>7 settimane · 3 giorni · progressioni originali</p><small id="status">Apertura archivio…</small><p><small id="offlineStatus">Verifica disponibilità offline…</small></p></header><noscript><section>Questa anteprima non esegue JavaScript. Apri la versione web installabile tramite Safari per utilizzare il diario.</section></noscript><div class="row tabs"><button id="planTab" class="active">Scheda</button><button id="histTab" disabled>Storico</button><button id="dataTab" disabled>Dati</button></div><div id="plan"></div><div id="history" class="hidden"></div><div id="data" class="hidden"></div><div id="timer" class="timer hidden"><div class="row spread"><span id="timerLabel" role="status">Recupero</span><strong id="clock">01:30</strong><button id="stop">Chiudi</button></div></div><p class="footer">Versione 0.6 · anteprima · Dati sul dispositivo · Nessun invio a server. Scheda originale del 10/12/2026.</p></main><script src="./media-map.js"></script><script src="./archive.js"></script><script>
 'use strict';
 const E=(id,n,s,r,t,p,how,parts=[])=>({id,n,s,r,t,p,how,parts});
 const A=(n)=>Array(7).fill(n);
@@ -54,16 +55,17 @@ function demo(e){
   if(!ids.length)return '<p class="muted">Dimostrazione in attesa di conferma della variante da parte della trainer.</p>';
   return ids.map((id,index)=>{
     const [,name,how]=demoParts[e.id]?.[index] || [id,e.n,''];
-    const pilot=Object.hasOwn(mediaMap.pilot,id);
+    const model=Object.hasOwn(mediaMap.models,id);
     const animated=mediaMap.assets[id+'.gif'].animated;
-    const label=pilot?'Modello 3D in valutazione':id==='row'?'Dimostrazione generata':'Schema 2D orientativo';
+    const defer=!model && animated && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const label=model?'Modello 3D in valutazione':id==='row'?'Dimostrazione generata':'Schema 2D orientativo';
     return `<div class="demo" data-media="${id}">
-      <img loading="lazy" src="media/${id}.${pilot?'webp':'gif'}" alt="${esc(name)}">
+      <img loading="lazy" ${defer?'hidden data-src':'src'}="media/${id}.${model?'webp':'gif'}" alt="${esc(name)}">
       <small>${label}${animated?'':' · posizione da mantenere'}</small>
-      ${pilot?`<div class="row">
+      ${model?`<div class="row">
         ${animated?'<button data-play>Riproduci</button>':''}
         <button data-switch>Mostra schema</button>
-      </div>`:''}
+      </div>`:defer?'<button data-gif>Mostra animazione</button>':''}
       ${how?`<p><strong>${esc(name)}</strong> · ${esc(how)}</p>`:''}
     </div>`;
   }).join('');
@@ -93,9 +95,17 @@ function tagDemo(card,fallback){
 }
 
 document.getElementById('plan').addEventListener('click',event=>{
-  const button=event.target.closest('[data-play],[data-switch]');
+  const button=event.target.closest('[data-play],[data-switch],[data-gif]');
   if(!button)return;
   const card=button.closest('.demo');
+  if(button.hasAttribute('data-gif')){
+    const img=card.querySelector('img');
+    if(img.hidden)img.src=img.dataset.src;
+    else img.removeAttribute('src');
+    img.hidden=!img.hidden;
+    button.textContent=img.hidden?'Mostra animazione':'Nascondi animazione';
+    return;
+  }
   const mode=button.hasAttribute('data-play')?'loop':'gif';
   setDemo(card,card.dataset.mode===mode?'still':mode);
 });

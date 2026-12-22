@@ -1,6 +1,6 @@
-const VERSION = '38539aace7bde997';
+const VERSION = '128fa2747ecabbdb';
 const ASSETS = {
-  "index.html": "12bff9f4a647bcfa4e351cb26b5d382a09f677026c12aa8b56fdfa699a0e2380",
+  "index.html": "248be3ff089b6a6f0b8ba7828fb18cdd593f7988b313de8e2a8d94f5edf69f5d",
   "archive.js": "d16538973e3dcfdfbae6875fa71c1c30a260c443d164bb87de6767f46a5312ef",
   "manifest.webmanifest": "b0ce75741f352ae42f24c965472acaaa1f6105d44773c7f7ebd1235e812901cf",
   "icon-192.png": "384710dcd7de3aa1f595223ab914c597d8559fde7fd217be4546512db937e0a9",
@@ -28,12 +28,35 @@ const ASSETS = {
   "media/side.gif": "e9de947aaa254be35f87af1b04996223803357318bc9b3cc8d24519aa7267969",
   "media/slanci.gif": "9dc137cfcbcf2ccd5697c7657e0cad613647a91e21718416a3b88ae8135283d0",
   "media/y.gif": "00738ffe54bd5a524bfa1c41bbf8817394b5f033fa834dac1e94bd783683d69a",
-  "media-map.js": "c0c53b1785f3ae7790b7f236b73270b9598de29792559078ac5b8880173537f3",
+  "media-map.js": "97b1e1c94299624d7c13a7858ca0e91a564d9b946b0936fecb4217301d81dfc9",
+  "media/abductor-loop.webp": "10ff0b2cd8c9023d5ba7423eb282b46c6c94df1cdf7cb75cfb56b54bab845feb",
+  "media/abductor.webp": "1b3894b4c5b3c3a0a6ed576da0c7ceaca2820b38bc1929c0bd310facc5e7296e",
+  "media/adductor-loop.webp": "be6aae9c0faff49d7c1a0dec33bbd87eccffc8df95bbac8e030cfdb04551680f",
+  "media/adductor.webp": "6ea8afc3bdf7169d7981a18e33d0c11f255326ac07d8b473606a713f29d4e728",
+  "media/affondi-loop.webp": "74089adbb6d1702a8ab25bf86f0932b31d2eb6921cbd21925626cf5a2caee55a",
+  "media/affondi.webp": "ce84521841f7b932edb249c71e30c3c8c34070e065313ec17cac212502d0378a",
+  "media/crunch-loop.webp": "7665399113caa24fc717ca1183c8486b8e1d83e133311d062ff9a49831b8a847",
+  "media/crunch.webp": "d53f3f8e7d77e30fe41ad47e12f0b63404c716bcf5e7bc2263ad058c507df8be",
+  "media/curlincline-loop.webp": "c99edb83c53ac24e374847d08a1029ee9813e92efb9933be23357e48c4575924",
+  "media/curlincline.webp": "1dc9f61f2bf0c2cc6b5721606e2fa41f7d184162512ceb3cde0fba926aced2f7",
+  "media/curlleg-loop.webp": "5da3e6b1e9e4be53b55dc5f26d6265a4a8253a317c0ebcc2cec22977fb83b9c4",
+  "media/curlleg.webp": "95e5bb28def6c3cfb7d3a4b650fd8c77a3997432b02f1e33b241656319a9be74",
+  "media/curlstand-loop.webp": "5a9bbc00f4ebd3ea8ff3205719a46afdbf0cf639100ac3c6151ae45445cd3ec2",
+  "media/curlstand.webp": "1b3435f04396768084a19732e93bd3da63ebfafed8e051a4dca5a250bd493daa",
   "media/deadbug-loop.webp": "0461c47aa26030a342dd3784724b4f0d012bc1478342e64ffa411b135bac62c8",
   "media/deadbug.webp": "61a30910e424e9c1763c378025d967b46fbddca921881fdbff35280205c70546",
+  "media/laterali-loop.webp": "c5e55c1346f418b2883a018bbdb05187bf42ff2dae58ed2446877ac426cf4792",
+  "media/laterali.webp": "2ab4121a32175109bf2bbc09eba80f1612b5d6f2dc87b724f122e804ff81e90c",
+  "media/plank.webp": "f947967d64fc6422732fe5551b741839e3ac4f80bfaa6981658f74e07fca365a",
   "media/pressa-loop.webp": "777d0b2bed9bed2c5c10a09d2db46d2f8123487d9bea619874748260df918994",
   "media/pressa.webp": "169788066ab68962f51da7a2d2350166923b7684adc76a132b4943e8dcb1a6cb",
-  "media/side.webp": "675e63cf6f5c35d2ddd68ea5ea49b21d8867f34a036e74d5e33ea27102d539e0"
+  "media/pushdown-loop.webp": "1a1c07e645963cdc06d0bdc15a55a9029cc891f3641c17a7f14db35b74a5b388",
+  "media/pushdown.webp": "8017ebe6439c2896f29e83550f099c1083a2eb5ae653894aed191b12541f31d7",
+  "media/rdl-loop.webp": "d4ddafe8e9dc9b4a4ecdd9b6ca2f4a41b96b1d26f2782201bcc4b63c235cd7c9",
+  "media/rdl.webp": "42cfe0e9781343389d18c0bf572cd597113a13833e2d781ff016054c724f1f98",
+  "media/side.webp": "675e63cf6f5c35d2ddd68ea5ea49b21d8867f34a036e74d5e33ea27102d539e0",
+  "media/y-loop.webp": "0a51a99f6364a0601d989c2e3bc7108d1874b2fc00a992c736c499de8c50918e",
+  "media/y.webp": "86d5366d9e46d89563a2c86a879a189f7880e4b03380f349d80ed27854de987c"
 };
 // Worker
 const prefix = 'diario-meso:' + self.registration.scope + ':';
