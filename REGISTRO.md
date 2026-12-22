@@ -24,3 +24,16 @@ Superati in Chromium Linux accesso dalla radice e da index.html, manifest e crit
 4. Attendere la conferma offline. In modalità aereo riavviare, aprire GIF e circuiti, cambiare settimana, verificare valori precedenti e timer manuale, automatico e ultima sottoserie, blocco schermo e scadenza. Registrare una modifica e verificare dopo riavvio del telefono.
 5. Esportare 0.4, verificare file e orario dopo riapertura. Provare annullamento, JSON troncato e versione futura. Verificare dati invariati. Importare 0.3, riaprire, recuperare copia precedente, importare 0.4 e confrontare lo storico.
 6. In caso di anomalia fermarsi e annotare versione iOS, passaggi e messaggio senza dati privati. Il tag recupera il codice. La 0.3 non apre IndexedDB 2 e può ripartire da dati obsoleti. Evitare downgrade sul dispositivo migrato, preservare le copie e correggere in avanti.
+
+## Preparazione HTTPS per iPhone · fase 1 bloccata prima dell'esposizione
+
+Branch remoto collaudo-iphone fermo su 58d3fc0. GitHub Raw restituisce text/plain con nosniff per HTML, worker e manifest. Una sottocartella della produzione condividerebbe l'origine e il database. Nessun link HTTPS convalidato al momento.
+
+Il server tests/iphone.py legge in memoria solo gli asset pubblici del riferimento remoto di collaudo al suo avvio. Ascolta esclusivamente su loopback. Test locale superato in Chromium con tests/check_iphone.py, inclusi MIME, byte, scope, criteri di installabilità, IndexedDB 1, cache e 23 GIF offline. Nessuna verifica fisica o TLS pubblico eseguita.
+
+Procedura per l'operatore, solo previa autorizzazione esplicita a [Cloudflare Quick Tunnel](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/), gratuito e senza account. L'indirizzo casuale è pubblico. Il fornitore termina TLS e vede richieste e metadati di rete. Usare esclusivamente dati fittizi.
+
+1. In una sessione continua su computer che rimanga acceso e connesso, dalla radice di dev/v0.4 eseguire `git fetch origin collaudo-iphone`, verificare che `git rev-parse origin/collaudo-iphone` coincida con il tag v0.3-verified, quindi `python tests/iphone.py`.
+2. In un altro terminale eseguire `cloudflared tunnel --url http://127.0.0.1:8765`. Tenere il processo aperto per entrambe le fasi. Eseguire `python -B tests/check_iphone.py URL` con l'indirizzo HTTPS assegnato completo di slash finale. In caso di errore fermarsi. Comunicare l'indirizzo solo a verifica superata.
+3. In Safari verificare il dominio di test e installare come **TEST Diario**. Seguire la fase 0.3 della checklist sopra dall'icona di prova. Fermarsi e confermare il completamento della baseline. Non inviare file.
+4. Solo dopo conferma, l'operatore potrà avanzare il solo branch di collaudo alla revisione 0.4 concordata, aggiornare il riferimento remoto locale e riavviare esclusivamente il server Python sulla stessa porta, mantenendo attivo il tunnel. Verificare la 0.4 allo stesso indirizzo prima di proseguire dalla stessa icona. Se cambia l'URL, interrompere e ripetere la baseline in un ambiente separato. Terminare tunnel e server a fine prova.
