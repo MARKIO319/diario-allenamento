@@ -3,7 +3,6 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "curl061"))
 from rig import Human, garment, unit, rotation, X, Y, Z
-from PIL import Image
 
 
 def frame(y, z):
@@ -33,7 +32,7 @@ def tri(faces):
 
 
 class Model:
-    def __init__(self, style):
+    def __init__(self, style, cycles=False):
         self.style = style
         sex = "female" if style == "donna" else "male"
         m = Human(sex)
@@ -78,7 +77,8 @@ class Model:
             rgb = np.tile(np.array(colors[i], float), (len(fit(m.v)), 1))
             if i == 1:
                 rgb[2822:] = [39, 48, 63]
-            if i in (0, 1, 5):
+            if not cycles and i in (0, 1, 5):
+                from PIL import Image
                 file = [
                     f"skins/young_caucasian_{sex}/young_lightskinned_{sex}_diffuse.png",
                     "clothes/male_casualsuit06/male_casualsuit06_ao.png",

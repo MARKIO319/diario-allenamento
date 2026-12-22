@@ -997,11 +997,11 @@ const mediaMap = {
     },
     "curlincline-uomo-loop.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 91794,
-      "frames": 64,
+      "bytes": 85116,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -1010,10 +1010,10 @@ const mediaMap = {
     },
     "curlincline-uomo.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 7598,
+      "bytes": 8782,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -1075,53 +1075,53 @@ const mediaMap = {
     },
     "curlstand-donna-loop.webp": {
       "size": [
-        396,
-        456
+        432,
+        540
       ],
-      "bytes": 106542,
-      "frames": 64,
+      "bytes": 102966,
+      "frames": 40,
       "format": "WEBP",
       "animated": true,
-      "source": "tools/atlas",
+      "source": "tools/curl061",
       "license": "render originale da componenti CC0",
       "review": "controllo visivo, da validare con trainer"
     },
     "curlstand-donna.webp": {
       "size": [
-        396,
-        456
+        432,
+        540
       ],
-      "bytes": 4748,
+      "bytes": 10262,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
-      "source": "tools/atlas",
+      "source": "tools/curl061",
       "license": "render originale da componenti CC0",
       "review": "controllo visivo, da validare con trainer"
     },
     "curlstand-uomo-loop.webp": {
       "size": [
-        396,
-        456
+        432,
+        540
       ],
-      "bytes": 106250,
-      "frames": 64,
+      "bytes": 107214,
+      "frames": 40,
       "format": "WEBP",
       "animated": true,
-      "source": "tools/atlas",
+      "source": "tools/curl061",
       "license": "render originale da componenti CC0",
       "review": "controllo visivo, da validare con trainer"
     },
     "curlstand-uomo.webp": {
       "size": [
-        396,
-        456
+        432,
+        540
       ],
-      "bytes": 4618,
+      "bytes": 10388,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
-      "source": "tools/atlas",
+      "source": "tools/curl061",
       "license": "render originale da componenti CC0",
       "review": "controllo visivo, da validare con trainer"
     },
@@ -1205,11 +1205,11 @@ const mediaMap = {
     },
     "laterali-uomo-loop.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 147848,
-      "frames": 64,
+      "bytes": 82726,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -1218,10 +1218,10 @@ const mediaMap = {
     },
     "laterali-uomo.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 4978,
+      "bytes": 5650,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -1244,10 +1244,10 @@ const mediaMap = {
     },
     "plank-uomo.webp": {
       "size": [
-        480,
-        300
+        440,
+        308
       ],
-      "bytes": 6054,
+      "bytes": 11986,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -1439,11 +1439,11 @@ const mediaMap = {
     },
     "row-uomo-loop.webp": {
       "size": [
-        456,
-        366
+        440,
+        308
       ],
-      "bytes": 152208,
-      "frames": 64,
+      "bytes": 69438,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -1452,10 +1452,10 @@ const mediaMap = {
     },
     "row-uomo.webp": {
       "size": [
-        456,
-        366
+        440,
+        308
       ],
-      "bytes": 7746,
+      "bytes": 6596,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -1478,10 +1478,10 @@ const mediaMap = {
     },
     "side-uomo.webp": {
       "size": [
-        480,
-        300
+        440,
+        308
       ],
-      "bytes": 6408,
+      "bytes": 10726,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
