@@ -148,9 +148,10 @@ function save() {
   dirty = true;
   storage = 'Salvataggio…';
   showStatus();
-  queue = queue.then(async()=>{
+  const operation = queue.then(async()=>{
     try {
       await persist(snapshot);
+      if (queue !== operation) return;
       dirty = false;
       storage = 'Archivio locale · salvato';
     } catch {
@@ -159,6 +160,7 @@ function save() {
     }
     showStatus();
   });
+  queue = operation;
 }
 
 async function exportBackup() {
