@@ -35,23 +35,34 @@ for group, parts in dict(
         del catalog[part]
 
 files = {}
-for path in sorted([*out.iterdir(),*Path("variants").glob("*.webp")]):
+for path in sorted([*out.iterdir(), *Path("variants").glob("*.webp")]):
     if path.suffix not in (".gif", ".webp"):
         continue
-    model=path.suffix==".webp"
-    new=model or path.stem=="row"
+    model = path.suffix == ".webp"
+    new = model or path.stem == "row"
     with Image.open(path) as im:
         for i in range(im.n_frames):
             im.seek(i)
             im.load()
         files[path.name] = dict(
-            size=list(im.size),bytes=path.stat().st_size,frames=im.n_frames,
-            format=im.format,animated=im.n_frames>1,
+            size=list(im.size),
+            bytes=path.stat().st_size,
+            frames=im.n_frames,
+            format=im.format,
+            animated=im.n_frames > 1,
             source="tools/atlas" if new else "v0.5-verified",
-            license=("render originale da componenti CC0" if model else "schema originale") if new else "preesistente, licenza non verificata",
-            review="variante da chiarire" if path.stem in pending else "controllo visivo, da validare con trainer",
+            license=(
+                ("render originale da componenti CC0" if model else "schema originale")
+                if new
+                else "preesistente, licenza non verificata"
+            ),
+            review=(
+                "variante da chiarire"
+                if path.stem in pending
+                else "controllo visivo, da validare con trainer"
+            ),
         )
-assert len(files)==113
+assert len(files) == 113
 data = dict(
     exercises=catalog,
     assets=files,
@@ -74,15 +85,25 @@ rows = [
     "| ID | Variante | Copertura | Schema 2D | Base 3D | Uomo | Donna | Riferimento o domanda per la trainer |",
     "|---|---|---|---:|---:|---:|---:|---|",
 ]
-for key in sorted(set(sources)|set(pending)):
+for key in sorted(set(sources) | set(pending)):
+
     def total(tag):
-        stem=key+tag
-        return sum(files.get(stem+s,{}).get("bytes",0) for s in [".webp","-loop.webp"]) or "—"
-    gif=files.get(key+".gif",{}).get("bytes","—")
+        stem = key + tag
+        return (
+            sum(
+                files.get(stem + s, {}).get("bytes", 0) for s in [".webp", "-loop.webp"]
+            )
+            or "—"
+        )
+
+    gif = files.get(key + ".gif", {}).get("bytes", "—")
     if key in sources:
-        label=f"[Da validare]({sources[key]})"
-        assert all(total(tag)!="—" for tag in ["","-uomo","-donna"])
-    else:label=pending[key]
-    coverage=4 if key in sources else int(gif!="—")
-    rows.append(f"| {key} | {titles[key]} | {coverage}/4 | {gif} | {total('')} | {total('-uomo')} | {total('-donna')} | {label} |")
-Path("INVENTARIO.md").write_text("\n".join(rows)+"\n")
+        label = f"[Da validare]({sources[key]})"
+        assert all(total(tag) != "—" for tag in ["", "-uomo", "-donna"])
+    else:
+        label = pending[key]
+    coverage = 4 if key in sources else int(gif != "—")
+    rows.append(
+        f"| {key} | {titles[key]} | {coverage}/4 | {gif} | {total('')} | {total('-uomo')} | {total('-donna')} | {label} |"
+    )
+Path("INVENTARIO.md").write_text("\n".join(rows) + "\n")

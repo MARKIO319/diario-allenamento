@@ -50,9 +50,9 @@ def diagram(i):
 def loop(name):
     if name in ["plank", "side"]:
         return [0]
-    order = list(range(17)) + list(range(15, 0, -1))
+    order = list(range(33)) + list(range(31, 0, -1))
     if name == "deadbug":
-        order += [0] + [i + 16 for i in order[1:]]
+        order += [0] + [i + 32 for i in order[1:]]
     return order
 
 
@@ -70,14 +70,14 @@ def pack(name, model):
             str(path) + "-loop.webp",
             save_all=True,
             append_images=seq[1:],
-            duration=90,
+            duration=45,
             loop=0,
             quality=76,
             method=4,
             minimize_size=True,
         )
     if name == "row" and model == "base":
-        pics = [diagram(i) for i in order]
+        pics = [diagram(i) for i in order[::2]]
         pics[0].save(
             root / "media/row.gif",
             save_all=True,

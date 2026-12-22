@@ -75,7 +75,7 @@ def view(name, data):
     ]:
         width, height = 396, 456
         scale = {
-            "curlstand": 1.46,
+            "curlstand": 1.83,
             "curlincline": 1.85,
             "pushdown": 2.07,
             "affondi": 1.85,
@@ -87,8 +87,6 @@ def view(name, data):
             "row": 2.05,
             "curlleg": 2.25,
         }[name]
-        if name == "curlstand":
-            scale = 1.83
     if name in ["row", "curlleg"]:
         width, height = 456, 366
     return width, height, scale, np.array(target), np.stack([x, y, z], 1)
@@ -97,7 +95,7 @@ def view(name, data):
 def render(name, i, m):
     data = json.loads(Path(f"poses/{name}{i:02}.json").read_text())
     w, h, s, t, R = view(name, data)
-    v = m.pose(data, name, (1 - np.cos(np.pi * i / 16)) / 2)
+    v = m.pose(data, name, (1 - np.cos(np.pi * i / 32)) / 2)
     parts = [geo(fit(v), f, c) for fit, f, c in m.parts] + [
         prop(*p) for p in data["props"]
     ]

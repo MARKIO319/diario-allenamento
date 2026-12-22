@@ -89,22 +89,22 @@ def row(u):
 out = Path("poses")
 out.mkdir(exist_ok=True)
 for name in names:
-    for i in range(1 if name in ["plank", "side"] else 33 if name == "deadbug" else 17):
+    for i in range(1 if name in ["plank", "side"] else 65 if name == "deadbug" else 33):
         data = dict(arms=[], legs=[], props=[], weights=[])
-        u = (1 - cos(pi * i / 16)) / 2
+        u = (1 - cos(pi * i / 32)) / 2
         if name == "row":
             data["camera"] = row(u)
         elif name in ["pressa", "deadbug", "side"]:
             pilot.scene(
                 name,
                 (
-                    i
+                    i / 2
                     if name != "deadbug"
-                    else i * 1.25 if i <= 16 else 40 + (i - 16) * 1.25
+                    else i * 0.625 if i <= 32 else 40 + (i - 32) * 0.625
                 ),
             )
         else:
-            data["camera"] = series.render(name, i * 14 / 16)
+            data["camera"] = series.render(name, i * 14 / 32)
         if name == "side":
             for legpath in data["legs"]:
                 legpath[2].z -= 0.028
