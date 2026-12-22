@@ -64,16 +64,69 @@ function target(e,i,j){const r=e.r[state.week-1];return e.parts.length?r.split('
 function showTab(t){for(const x of ['plan','history','data'])$(x).classList.toggle('hidden',x!==t);for(const [x,y] of [['planTab','plan'],['histTab','history'],['dataTab','data']])$(x).classList.toggle('active',t===y);if(t==='history')renderHistory();if(t==='data')renderData();}
 function render(){const [n,total]=count(),s=session();$('plan').innerHTML=`<section><div class="row spread"><label>SETTIMANA<br><select id="week">${A(0).map((_,i)=>`<option value="${i+1}" ${state.week===i+1?'selected':''}>Settimana ${i+1}</option>`).join('')}</select></label><label>GIORNATA<br><select id="day">${names.map((x,i)=>`<option value="${i}" ${state.day===i?'selected':''}>${x}</option>`).join('')}</select></label></div><div class="progress"><span style="width:${100*n/total}%"></span></div><small id="count">${n}/${total} serie (incluse sottoserie) completate</small><p class="muted">${state.day<3?'Riscaldamento: 10 min aerobico a scelta e mobilità specifica.':'Circuito addominale previsto dalla scheda.'}</p>${s.completed?'<p class="tag">SESSIONE ARCHIVIATA</p>':''}</section><section id="exerciseList"><h2>${names[state.day]}</h2>${all[state.day].map(e=>exercise(e)).join('')}</section><section><label>Note della sessione<textarea id="notes" placeholder="Sensazioni, tecnica, difficoltà…">${esc(s.notes)}</textarea></label><p class="muted">Cardio previsto: 2–3 sedute settimanali, 30–40 minuti moderati (camminata in salita, cyclette o ellittica).</p><button class="primary" id="finish">${s.completed?'Sessione archiviata':'Concludi e archivia sessione'}</button> <button id="next">Vai alla prossima giornata</button></section>`;
 $('week').onchange=e=>{state.week=+e.target.value;state.open='';save();render();};$('day').onchange=e=>{state.day=+e.target.value;state.open='';save();render();};$('notes').oninput=e=>{session().notes=e.target.value;save();};$('finish').onclick=()=>{const [a,b]=count();if(a!==b&&!confirm('Ci sono serie non completate. Archiviare comunque?'))return;session().completed=new Date().toISOString();session().date ||=session().completed;save();render();};$('next').onclick=()=>{if(state.day<2)state.day++;else if(state.day===2&&state.week<7){state.week++;state.day=0;}else if(state.day>=3)state.day=0;else return;state.open='';save();render();};
-for(const el of document.querySelectorAll('details[data-e]'))el.addEventListener('toggle',()=>{if(el.open && el.isConnected && state.open!==el.dataset.e){state.open=el.dataset.e;save();}});
-for(const el of document.querySelectorAll('[data-field]')){const e=all[state.day].find(e=>e.id===el.dataset.e),i=+el.dataset.i,j=+el.dataset.j;el.addEventListener(el.type==='checkbox'?'change':'input',()=>{const r=record(e,i,j);r[el.dataset.field]=el.type==='checkbox'?el.checked:el.value;session().date ||=new Date().toISOString();state.open=e.id;save();const [a,b]=count();$('count').textContent=`${a}/${b} serie (incluse sottoserie) completate`;document.querySelector('.progress span').style.width=100*a/b+'%';if(el.type==='checkbox'&&el.checked&&e.t&&j===Math.max(1,e.parts.length)-1)startTimer(e.t);});}
+for(const panel of document.querySelectorAll('details[data-e]')){
+  updateProgress(panel);
+  panel.addEventListener('toggle',()=>{
+    if(!panel.isConnected)return;
+    const id=panel.dataset.e;
+    if(panel.open && state.open!==id){
+      state.open=id;
+      save();
+    }else if(!panel.open && state.open===id){
+      state.open='';
+      save();
+    }
+  });
+}
+for(const el of document.querySelectorAll('[data-field]')){
+  const e=all[state.day].find(e=>e.id===el.dataset.e),i=+el.dataset.i,j=+el.dataset.j;
+  const checkbox=el.type==='checkbox';
+  el.addEventListener(checkbox?'change':'input',()=>{
+    const r=record(e,i,j);
+    r[el.dataset.field]=checkbox?el.checked:el.value;
+    session().date ||=new Date().toISOString();
+    state.open=e.id;
+    if(checkbox){
+      const [a,b]=count();
+      $('count').textContent=`${a}/${b} serie (incluse sottoserie) completate`;
+      document.querySelector('.progress span').style.width=100*a/b+'%';
+      if(el.checked&&e.t&&j===Math.max(1,e.parts.length)-1)startTimer(e.t);
+      const panel=el.closest('details');
+      if(updateProgress(panel) && el.checked)advance(panel);
+    }
+    save();
+  });
+}
 for(const el of document.querySelectorAll('[data-rest]'))el.onclick=()=>startTimer(+el.dataset.rest);
 for(const el of document.querySelectorAll('[data-prev]'))el.onclick=()=>{const e=all[state.day].find(x=>x.id===el.dataset.prev);for(let i=0;i<e.s[state.week-1];i++)for(let j=0;j<Math.max(1,e.parts.length);j++){const r=record(e,i,j),p=prev(e,i,j);if(p&&r.kg==='')r.kg=p.kg;}state.open=e.id;save();render();};
 }
+function updateProgress(panel){
+  const checks=panel.querySelectorAll('[data-field="done"]');
+  const done=Array.from(checks).filter(input=>input.checked).length;
+  const complete=done===checks.length;
+  panel.querySelector('.seriesStatus').textContent=complete?'Completato':done+'/'+checks.length+' fatte';
+  return complete;
+}
+
+// Solo una nuova spunta può avanzare. Non tornare all'inizio della giornata.
+function advance(panel){
+  let next=panel.nextElementSibling;
+  while(next && !next.querySelector('[data-field="done"]:not(:checked)')){
+    next=next.nextElementSibling;
+  }
+  panel.open=false;
+  state.open=next?.dataset.e || '';
+  if(next)next.open=true;
+  const heading=(next || panel).querySelector('summary');
+  heading.focus({preventScroll:true});
+  heading.scrollIntoView({block:'start'});
+}
+
 function exercise(e){const w=state.week-1,parts=Math.max(1,e.parts.length);let rows='';for(let i=0;i<e.s[w];i++)for(let j=0;j<parts;j++){const r=record(e,i,j),p=prev(e,i,j),attr=`data-e="${e.id}" data-i="${i}" data-j="${j}"`;const label=esc(e.n)+' · serie '+(i+1)+(e.parts.length?' · '+esc(e.parts[j]):'');
 const historyId='prev-'+e.id+'-'+i+'-'+j;
 if(e.parts.length)rows+=`<div class="sub">Serie ${i+1} · ${esc(e.parts[j])}</div>`;rows+=`<div class="sets"><small>${i+1}${parts>1?String.fromCharCode(65+j):''}</small><input ${attr} data-field="kg" inputmode="decimal" aria-label="Kg · ${label}" ${p?'aria-describedby="'+historyId+'"':''} value="${esc(r.kg)}" placeholder="—"><input ${attr} data-field="reps" aria-label="Ripetizioni effettive · ${label}" value="${esc(r.reps)}" placeholder="${esc(target(e,i,j))}"><input type="checkbox" ${attr} data-field="done" aria-label="Completa · ${label}" ${r.done?'checked':''}>
 ${p?`<small class="previous" id="${historyId}">Precedente · ${esc(p.kg)} kg · settimana ${p.week}</small>`:''}</div>`;}
-return `<details data-e="${e.id}" ${state.open===e.id?'open':''}><summary><strong>${esc(e.n)}</strong><small>${e.s[w]} × ${esc(e.r[w])} · ${e.t?e.t+' s recupero':'recupero non indicato'} ${e.p.includes(w+1)?' · ↑ aumento kg previsto':''}</small></summary>${demo(e)}<p>${esc(e.how)}</p><div class="row spread"><button data-prev="${e.id}">Copia kg precedenti</button>${e.t?`<button data-rest="${e.t}">Timer ${e.t}s</button>`:''}</div><div class="sets"><small>Serie</small><small>Kg</small><small>Rip./sec</small><small>Fatto</small></div>${rows}<small>La copia riempie solo i kg vuoti. Usa sempre la stessa convenzione (per manubrio o totale). Inserisci le ripetizioni effettive: se lasci il campo vuoto, resta non registrato.</small></details>`;}
+return `<details data-e="${e.id}" ${state.open===e.id?'open':''}><summary><strong>${esc(e.n)}</strong> <span class="seriesStatus tag"></span><small>${e.s[w]} × ${esc(e.r[w])} · ${e.t?e.t+' s recupero':'recupero non indicato'} ${e.p.includes(w+1)?' · ↑ aumento kg previsto':''}</small></summary>${demo(e)}<p>${esc(e.how)}</p><div class="row spread"><button data-prev="${e.id}">Copia kg precedenti</button>${e.t?`<button data-rest="${e.t}">Timer ${e.t}s</button>`:''}</div><div class="sets"><small>Serie</small><small>Kg</small><small>Rip./sec</small><small>Fatto</small></div>${rows}<small>La copia riempie solo i kg vuoti. Usa sempre la stessa convenzione (per manubrio o totale). Inserisci le ripetizioni effettive: se lasci il campo vuoto, resta non registrato.</small></details>`;}
 function renderHistory(){const items=Object.entries(state.sessions).filter(([k,s])=>s.date||s.completed||s.notes||Object.values(s.sets).some(r=>r.done||r.kg||r.reps)).sort((a,b)=>(b[1].date||'').localeCompare(a[1].date||''));$('history').innerHTML=`<section><h2>Storico</h2>${items.length?items.map(([k,s])=>{const [,w,d]=k.split(':'),done=Object.values(s.sets).filter(r=>r.done).length;return `<div class="hist"><strong>Settimana ${esc(w)} · ${esc(names[+d])}</strong><p><small>${s.date?new Date(s.date).toLocaleDateString('it-IT'):'Senza data'} · ${done} serie · ${s.completed?'archiviata':'in corso'}</small></p><button data-load="${esc(k)}">Apri sessione</button></div>`;}).join(''):'<p class="muted">Nessun allenamento registrato.</p>'}</section>`;for(const el of document.querySelectorAll('[data-load]'))el.onclick=()=>{const [,w,d]=el.dataset.load.split(':');state.week=+w;state.day=+d;state.open='';save();render();showTab('plan');};}
 function download(name,content,type){const url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);}
 function renderData(){$('data').innerHTML=`<section><h2>Backup e ripristino</h2><p>Il database rimane sul dispositivo. Esporta periodicamente un backup JSON e salvalo in File o iCloud Drive. L’importazione sostituisce l’archivio corrente: esportalo prima.</p><div class="row"><button id="export" class="primary">Esporta backup JSON</button><button id="csv">Esporta CSV</button></div><p><label>Ripristina da backup<br><input type="file" id="import" accept=".json,application/json"></label></p><p id="lastExport"></p><button id="undo">Ripristina copia precedente</button><p id="message" role="status"></p></section><section><h2>Compatibilità</h2><p>Apri il sito HTTPS in Safari e aggiungilo alla schermata Home. Prima di allenarti senza connessione, apri l’app installata online e attendi la conferma della disponibilità offline. Verifica periodicamente il backup JSON.</p><p>IndexedDB 2 · Backup JSON 2 · Importazione v0.3 supportata. Il mesociclo 2 richiede una nuova versione del programma compatibile con i backup.</p></section>`;bindBackup();$('csv').onclick=()=>{const q=v=>'"'+String(v??'').replaceAll('"','""')+'"';let rows=[['Mesociclo','Settimana','Giorno','Data','Esercizio','Serie','Sottoserie','Kg','Ripetizioni','Completata']];for(const [k,s] of Object.entries(state.sessions)){const [,w,d]=k.split(':');for(const [rk,r] of Object.entries(s.sets)){if(!r.done&&!r.kg&&!r.reps)continue;const [id,i,j]=rk.split(':'),e=all[+d].find(x=>x.id===id);rows.push(['1',w,names[+d],s.date,e?.parts?.[+j]||e?.n||id,+i+1,+j+1,r.kg,r.reps,r.done?'Sì':'No']);}}download('diario-meso.csv','\ufeff'+rows.map(r=>r.map(q).join(';')).join('\r\n'),'text/csv;charset=utf-8');};}
