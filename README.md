@@ -1,4 +1,4 @@
-# Diario allenamento Meso 1 — v0.4 (in collaudo)
+# Diario allenamento Meso 1 — v0.5 (in sviluppo)
 
 PWA anonima, 7 settimane, 3 giorni, 2 circuiti addome. Nessuna libreria esterna. Dati e backup personali non inclusi.
 
