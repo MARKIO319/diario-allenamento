@@ -119,6 +119,7 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
                     demo.locator('[data-switch]').tap()
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
             card.locator('summary').click()
+            page.wait_for_function("!state.open")
         saved()
     assert seen=={path.stem for path in Path('media').glob('*.gif')}
     page.select_option('#day','0')
