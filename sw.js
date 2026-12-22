@@ -1,6 +1,6 @@
-const VERSION = 'a86a0ca973bafb31';
+const VERSION = 'b9d5ae539e53725d';
 const ASSETS = {
-  "index.html": "75966950a703c1c8ba5eac39e53427b7f9636384ac13ed055f4cd5a3350363e5",
+  "index.html": "18d2198b506b7d43c0bee1feb98efe5df00f8c1566aa8ca186bf1c899ccd63e2",
   "archive.js": "d16538973e3dcfdfbae6875fa71c1c30a260c443d164bb87de6767f46a5312ef",
   "manifest.webmanifest": "b0ce75741f352ae42f24c965472acaaa1f6105d44773c7f7ebd1235e812901cf",
   "icon-192.png": "384710dcd7de3aa1f595223ab914c597d8559fde7fd217be4546512db937e0a9",
