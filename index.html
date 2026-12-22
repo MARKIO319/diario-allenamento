@@ -20,8 +20,8 @@ input[type=checkbox]{width:44px;height:44px;margin:0;cursor:pointer}
 :focus-visible{outline:3px solid #1563bb;outline-offset:2px}
 .tabs .active{text-decoration:underline;text-underline-offset:4px}
 [role=status]:empty{display:none}
-.demo[data-media="curlstand"] img{max-height:min(52vh,400px)}
-</style></head><body><main><header><small>DIARIO PERSONALE · MESOCICLO 01</small><h1>Allenamento</h1><p>7 settimane · 3 giorni · progressioni originali</p><small id="status">Apertura archivio…</small><p><small id="offlineStatus">Verifica disponibilità offline…</small></p></header><noscript><section>Questa anteprima non esegue JavaScript. Apri la versione web installabile tramite Safari per utilizzare il diario.</section></noscript><div class="row tabs"><button id="planTab" class="active">Scheda</button><button id="histTab" disabled>Storico</button><button id="dataTab" disabled>Dati</button></div><div id="plan"></div><div id="history" class="hidden"></div><div id="data" class="hidden"></div><div id="timer" class="timer hidden"><div class="row spread"><span id="timerLabel" role="status">Recupero</span><strong id="clock">01:30</strong><button id="stop">Chiudi</button></div></div><p class="footer">Versione 0.6.1 · anteprima · Dati sul dispositivo · Nessun invio a server. Scheda originale del 10/12/2026.</p></main><script src="./media-map.js"></script><script src="./archive.js"></script><script>
+.demo [data-caption]{display:block;margin:6px 0}.demo img{max-height:min(52vh,400px)}
+</style></head><body><main><header><small>DIARIO PERSONALE · MESOCICLO 01</small><h1>Allenamento</h1><p>7 settimane · 3 giorni · progressioni originali</p><small id="status">Apertura archivio…</small><p><small id="offlineStatus">Verifica disponibilità offline…</small></p></header><noscript><section>Questa anteprima non esegue JavaScript. Apri la versione web installabile tramite Safari per utilizzare il diario.</section></noscript><div class="row tabs"><button id="planTab" class="active">Scheda</button><button id="histTab" disabled>Storico</button><button id="dataTab" disabled>Dati</button></div><div id="plan"></div><div id="history" class="hidden"></div><div id="data" class="hidden"></div><div id="timer" class="timer hidden"><div class="row spread"><span id="timerLabel" role="status">Recupero</span><strong id="clock">01:30</strong><button id="stop">Chiudi</button></div></div><p class="footer">Versione 0.6.2 · anteprima · Dati sul dispositivo · Nessun invio a server. Scheda originale del 10/12/2026.</p></main><script src="./media-map.js"></script><script src="./archive.js"></script><script>
 'use strict';
 const E=(id,n,s,r,t,p,how,parts=[])=>({id,n,s,r,t,p,how,parts});
 const A=(n)=>Array(7).fill(n);
@@ -58,98 +58,99 @@ function demo(e){
     const [,name,how]=demoParts[e.id]?.[index] || [id,e.n,''];
     const model=Object.hasOwn(mediaMap.models,id);
     const animated=mediaMap.assets[id+'.gif'].animated;
-    const defer=!model && animated && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const label=model?'Modello 3D in valutazione':id==='row'?'Dimostrazione generata':'Schema 2D orientativo';
     return `<div class="demo" data-media="${id}">
-      <img loading="lazy" ${defer?'hidden data-src':'src'}="${model?modelPath(id):'media/'+id+'.gif'}" alt="${esc(name)}">
-      <small>${label}${animated?'':' · posizione da mantenere'}</small>
-      ${model?`<div class="row">
-        ${animated?'<button data-play>Riproduci</button>':''}
-        <button data-switch>Mostra schema</button>
-      </div>`:defer?'<button data-gif>Mostra animazione</button>':''}
-      ${id==='curlstand'?modelPicker():''}
       ${how?`<p><strong>${esc(name)}</strong> · ${esc(how)}</p>`:''}
+      ${model?modelPicker(id):''}
+      <small data-caption role="status"></small>
+      <img loading="lazy" hidden alt="${esc(name)}">
+      ${animated?'<button data-play>Riproduci</button>':''}
     </div>`;
   }).join('');
 }
-
 const modelKey='meso.demo.model';
-const choices={standard:'Standard',uomo:'Uomo',donna:'Donna'};
-let preferred='standard';
-try{
-  const value=localStorage.getItem(modelKey);
-  if(Object.hasOwn(choices,value))preferred=value;
-}catch{}
-function modelPicker(){
-  return `<label class="row">Modello 3D
-    <select data-model>${Object.entries(choices).map(([key,name])=>
-      `<option value="${key}" ${key===preferred?'selected':''}>${name}</option>`).join('')}
-    </select></label><small>Scelta sul dispositivo per il curl in piedi. Gli altri esercizi mantengono la dimostrazione standard.</small>
+const choices={standard:'Base 3D',uomo:'Uomo',donna:'Donna',gif:'Schema 2D'};
+function readChoice(key,initial){
+  try{
+    const value=localStorage.getItem(key);
+    if(Object.hasOwn(choices,value))return value;
+  }catch{}
+  return initial;
+}
+let preferred=readChoice(modelKey,'standard');
+const overrides=new Map();
+function modelPicker(id=''){
+  if(id&&!overrides.has(id))overrides.set(id,readChoice(modelKey+'.'+id,''));
+  const selected=id?overrides.get(id):preferred;
+  return `<label class="row">${id?'Per questo esercizio':'Modello predefinito'}
+    <select data-model="${id}">
+      ${id?`<option value="">Predefinito · ${choices[preferred]}</option>`:''}
+      ${Object.entries(choices).map(([key,name])=>
+        `<option value="${key}" ${key===selected?'selected':''}>${name}</option>`).join('')}
+    </select></label>
+    ${id?'':'<small>Le scelte sui singoli esercizi hanno precedenza. Dove manca il 3D resta lo schema disponibile.</small>'}
     <small data-model-status role="status"></small>`;
 }
-function modelPath(id,moving=false){
-  const path=id==='curlstand' && preferred!=='standard'?'variants/'+id+'-'+preferred:'media/'+id;
-  return path+(moving?'-loop.webp':'.webp');
+function setDemo(card,mode,fallback=''){
+  const id=card.dataset.media;
+  const model=Object.hasOwn(mediaMap.models,id);
+  if(fallback)card.dataset.fallback=fallback;
+  fallback=card.dataset.fallback||'';
+  const choice=fallback||(model?(overrides.get(id)||preferred):'gif');
+  const animated=mediaMap.assets[id+'.gif'].animated;
+  const moving=animated&&mode==='loop';
+  const img=card.querySelector('img'),play=card.querySelector('[data-play]');
+  card.dataset.mode=moving?'loop':'still';
+  card.dataset.choice=choice;
+  const prefix=choice==='standard'?'media/'+id:'variants/'+id+'-'+choice;
+  const path=choice==='gif'?'media/'+id+'.gif':prefix+(moving?'-loop':'')+'.webp';
+  const defer=choice==='gif'&&animated&&!moving;
+  img.hidden=defer;
+  if(defer)img.removeAttribute('src');
+  else if(img.getAttribute('src')!==path)img.src=path;
+  card.querySelector('[data-caption]').textContent=
+    (fallback?'File non disponibile · ':'')+choices[choice]+
+    (!model?' · variante 3D da confermare':'')+(!animated?' · posizione da mantenere':'');
+  if(play)play.textContent=moving?(choice==='gif'?'Nascondi schema':'Torna alla posa'):'Riproduci';
 }
 document.addEventListener('change',event=>{
   const input=event.target;
-  if(!input.matches('[data-model]') || !Object.hasOwn(choices,input.value))return;
-  preferred=input.value;
-  let status='';
-  try{localStorage.setItem(modelKey,preferred);}
-  catch{status='Preferenza valida solo per questa apertura.';}
-  document.querySelectorAll('[data-model]').forEach(select=>select.value=preferred);
-  document.querySelectorAll('[data-model-status]').forEach(el=>el.textContent=status);
-  document.querySelectorAll('[data-media="curlstand"]').forEach(card=>setDemo(card,'still'));
+  if(!input.matches('[data-model]'))return;
+  const id=input.dataset.model,value=input.value;
+  if(!Object.hasOwn(choices,value)&&!(id&&value===''))return;
+  if(id)overrides.set(id,value);
+  else preferred=value;
+  const key=modelKey+(id?'.'+id:'');
+  const status=input.parentElement.parentElement.querySelector('[data-model-status]');
+  try{
+    if(value)localStorage.setItem(key,value);
+    else localStorage.removeItem(key);
+    status.textContent='';
+  }catch{status.textContent='Preferenza valida solo per questa apertura.';}
+  document.querySelectorAll('.demo [data-model]').forEach(select=>{
+    select.options[0].textContent='Predefinito · '+choices[preferred];
+    if(id===select.dataset.model||(!id&&!select.value)){
+      const card=select.closest('.demo');
+      delete card.dataset.fallback;
+      setDemo(card,'still');
+    }
+  });
 });
-
-function setDemo(card,mode,standard=false){
-  const id=card.dataset.media;
-  const img=card.querySelector('img');
-  const play=card.querySelector('[data-play]');
-  const toggle=card.querySelector('[data-switch]');
-  const fallback=mode==='gif';
-  const moving=mode==='loop';
-  card.dataset.mode=mode;
-  img.src=fallback?'media/'+id+'.gif':standard?'media/'+id+'.webp':modelPath(id,moving);
-  tagDemo(card,fallback);
-  if(play){
-    play.hidden=fallback;
-    play.textContent=moving?'Torna alla posa':'Riproduci';
-  }
-  toggle.textContent=fallback?'Mostra modello 3D':'Mostra schema';
-}
-
-function tagDemo(card,fallback){
-  const id=card.dataset.media;
-  card.querySelector('small').textContent=(fallback?'Schema 2D orientativo':'Modello 3D in valutazione')+
-    (mediaMap.assets[id+'.gif'].animated?'':' · posizione da mantenere');
-}
-
 document.getElementById('plan').addEventListener('click',event=>{
-  const button=event.target.closest('[data-play],[data-switch],[data-gif]');
+  const button=event.target.closest('[data-play]');
   if(!button)return;
   const card=button.closest('.demo');
-  if(button.hasAttribute('data-gif')){
-    const img=card.querySelector('img');
-    if(img.hidden)img.src=img.dataset.src;
-    else img.removeAttribute('src');
-    img.hidden=!img.hidden;
-    button.textContent=img.hidden?'Mostra animazione':'Nascondi animazione';
-    return;
-  }
-  const mode=button.hasAttribute('data-play')?'loop':'gif';
-  setDemo(card,card.dataset.mode===mode?'still':mode);
+  setDemo(card,card.dataset.mode==='loop'?'still':'loop');
 });
 document.getElementById('plan').addEventListener('error',event=>{
   const card=event.target.closest('.demo');
-  if(!card || !card.querySelector('[data-switch]') || card.dataset.mode==='gif')return;
-  if(event.target.getAttribute('src')?.startsWith('variants/')){
-    setDemo(card,'still',true);
-    card.querySelector('small').textContent='Variante non disponibile · posa standard';
+  if(!card)return;
+  const choice=card.dataset.choice;
+  if(choice==='gif'){
+    event.target.hidden=true;
+    card.querySelector('[data-caption]').textContent='Schema non disponibile. Segui le istruzioni della scheda.';
     return;
   }
-  setDemo(card,'gif');
+  setDemo(card,'still',choice==='standard'?'gif':'standard');
 },true);
 const all=[...days,...extra], names=['Giorno 1','Giorno 2','Giorno 3','Addome A','Addome B'];
 const $=id=>document.getElementById(id); const key='meso.diario.v1';
@@ -165,6 +166,7 @@ function target(e,i,j){const r=e.r[state.week-1];return e.parts.length?r.split('
 function showTab(t){for(const x of ['plan','history','data'])$(x).classList.toggle('hidden',x!==t);for(const [x,y] of [['planTab','plan'],['histTab','history'],['dataTab','data']])$(x).classList.toggle('active',t===y);if(t==='history')renderHistory();if(t==='data')renderData();}
 function render(){const [n,total]=count(),s=session();$('plan').innerHTML=`<section><div class="row spread"><label>SETTIMANA<br><select id="week">${A(0).map((_,i)=>`<option value="${i+1}" ${state.week===i+1?'selected':''}>Settimana ${i+1}</option>`).join('')}</select></label><label>GIORNATA<br><select id="day">${names.map((x,i)=>`<option value="${i}" ${state.day===i?'selected':''}>${x}</option>`).join('')}</select></label></div><div class="progress"><span style="width:${100*n/total}%"></span></div><small id="count">${n}/${total} serie (incluse sottoserie) completate</small><p class="muted">${state.day<3?'Riscaldamento: 10 min aerobico a scelta e mobilità specifica.':'Circuito addominale previsto dalla scheda.'}</p>${s.completed?'<p class="tag">SESSIONE ARCHIVIATA</p>':''}</section><section id="exerciseList"><h2>${names[state.day]}</h2>${all[state.day].map(e=>exercise(e)).join('')}</section><section><label>Note della sessione<textarea id="notes" placeholder="Sensazioni, tecnica, difficoltà…">${esc(s.notes)}</textarea></label><p class="muted">Cardio previsto: 2–3 sedute settimanali, 30–40 minuti moderati (camminata in salita, cyclette o ellittica).</p><button class="primary" id="finish">${s.completed?'Sessione archiviata':'Concludi e archivia sessione'}</button> <button id="next">Vai alla prossima giornata</button></section>`;
 $('week').onchange=e=>{state.week=+e.target.value;state.open='';save();render();};$('day').onchange=e=>{state.day=+e.target.value;state.open='';save();render();};$('notes').oninput=e=>{session().notes=e.target.value;save();};$('finish').onclick=()=>{const [a,b]=count();if(a!==b&&!confirm('Ci sono serie non completate. Archiviare comunque?'))return;session().completed=new Date().toISOString();session().date ||=session().completed;save();render();};$('next').onclick=()=>{if(state.day<2)state.day++;else if(state.day===2&&state.week<7){state.week++;state.day=0;}else if(state.day>=3)state.day=0;else return;state.open='';save();render();};
+document.querySelectorAll('.demo').forEach(card=>setDemo(card,'still'));
 for(const panel of document.querySelectorAll('details[data-e]')){
   updateProgress(panel);
   panel.addEventListener('toggle',()=>{
