@@ -1,6 +1,14 @@
 # Diario Allenamento · Registro
 
-## 0.6.2 · revisione su dev/v0.6.2
+## 0.6.3 · sviluppo su dev/v0.6.3
+
+Checkpoint v0.6.2-published sul merge bd8d1d1cb783b019b249cf0cd93b35b878c13070. [PR #5 integrata](https://github.com/MARKIO319/diario-allenamento/pull/5) e [deploy 0.6.2](https://github.com/MARKIO319/diario-allenamento/actions/runs/51186382948). Dopo la prova l’utente ha richiesto di ripristinare l’aspetto del curl in palestra e mantenere la selezione soltanto in Dati. Nessuna attestazione di collaudo completo della 0.6.2.
+
+- 592bbd9 ripristina i quattro WebP del curl in piedi Uomo e Donna dal tag v0.6.1-verified. [Confronto prima e dopo](confronto-063.jpg) con rematore e plank. 8344781 salva la prima tranche in palestra e gli strumenti di rendering.
+- Dati → Dimostrazioni governa l’intera scheda. La chiave meso.demo.model resta invariata. Le chiavi per singolo movimento sono ignorate e rimangono intatte. In assenza o errore del file scelto si prova Base 3D, poi Schema 2D, poi le sole istruzioni. La preferenza resta invariata. Nessuna selezione nelle schede.
+- In corso completamento dei render e controlli finali. Le 7 varianti incerte conservano lo schema. Crunch L e Tavolo isometrico restano senza immagini. Nessuna modifica a programmazione, timer o archivio. Restano da verificare la qualità visiva con l’utente e la tecnica con la trainer. Nessun rilascio autorizzato.
+
+## 0.6.2 · registro storico prima del rilascio
 
 Base 4f508045c2b31b068b390c4cd31c722a04b50ad8, tag v0.6.1-verified. [PR #4 integrata](https://github.com/MARKIO319/diario-allenamento/pull/4) e [deploy 0.6.1](https://github.com/MARKIO319/diario-allenamento/actions/runs/51180822886). L’utente ha confermato bip con audio attivo e silenzio con audio spento, funzionamento di backup e ripristino e valutazione positiva del pilot con richiesta di uniformare i modelli. Nessuna attestazione di altri test fisici.
 

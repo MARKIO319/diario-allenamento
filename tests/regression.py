@@ -169,10 +169,9 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     assert n==61 and latest!=key
     print('Cache 0.6.1',total,'delta',total-new_bytes,'secondi',time.monotonic()-start)
     p.evaluate("localStorage.setItem('meso.demo.model','donna')")
-    for folder in ['media','variants']:
-        shutil.copytree(folder,site/folder,dirs_exist_ok=True)
-    for path in ['index.html','media-map.js','sw.js']:
-        shutil.copy(path,site)
+    subprocess.run(['git','archive','--format=tar','v0.6.2-published','media','variants','media-map.js','index.html','sw.js'],
+                   check=True,stdout=(Path(tmp)/'published.tar').open('wb'))
+    subprocess.run(['tar','xf',str(Path(tmp)/'published.tar'),'-C',str(site)],check=True)
     start=time.monotonic()
     p.evaluate("async()=> (await navigator.serviceWorker.getRegistration()).update().then(()=>true)")
     p.wait_for_function("async()=>!!(await navigator.serviceWorker.getRegistration()).waiting")
@@ -186,6 +185,26 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     current,n,payload=cache_info()
     assert n==119 and current!=latest
     print('Cache 0.6.2',payload,'delta',payload-total,'secondi',time.monotonic()-start)
+    p.evaluate("localStorage.setItem('meso.demo.model.pressa','gif')")
+    for folder in ['media','variants']:
+        shutil.copytree(folder,site/folder,dirs_exist_ok=True)
+    for path in ['index.html','media-map.js','sw.js']:
+        shutil.copy(path,site)
+    start=time.monotonic()
+    p.evaluate("async()=> (await navigator.serviceWorker.getRegistration()).update().then(()=>true)")
+    p.wait_for_function("async()=>!!(await navigator.serviceWorker.getRegistration()).waiting")
+    assert '0.6.2' in p.inner_text('.footer')
+    p.close()
+    wait_active(current)
+    p=visit('index.html')
+    p.wait_for_function("offlineStatus.textContent.includes('installate')")
+    assert '0.6.3' in p.inner_text('.footer')
+    assert p.evaluate('state')==previous['data'] and p.evaluate('preferred')=='donna'
+    assert p.locator('[data-media=pressa] img').get_attribute('src')=='variants/pressa-donna.webp'
+    assert not p.locator('#plan [data-model]').count()
+    final,n,size=cache_info()
+    assert n==119 and final!=current
+    print('Cache 0.6.3',size,'delta',size-payload,'secondi',time.monotonic()-start)
     p.click('#dataTab')
     restore(p,previous,'completato')
     p.click('#planTab')
