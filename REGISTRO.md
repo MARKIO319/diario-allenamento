@@ -1,14 +1,40 @@
 # Diario Allenamento · Registro
 
-## 0.6 · pilot in revisione
+## 0.6 · anteprima in revisione
 
-Base v0.5-verified su 5acf58a. Solo il branch dev/v0.6. [Provino, riferimenti e limiti](PILOT.md). Nessun rilascio autorizzato.
+Base v0.5-verified su 5acf58a. Solo dev/v0.6 e [PR #3](https://github.com/MARKIO319/diario-allenamento/pull/3). Stile del pilot approvato. Validazione tecnica, prova fisica iPhone e approvazione al rilascio ancora pendenti.
 
-- Due cicli WebP a 10 fotogrammi/s e tre pose iniziali a 520 × 312. Pressa 32 fotogrammi, 180.334 + 13.614 byte. Dead bug 80 fotogrammi, 192.690 + 5.474 byte. Side plank statico 7.388 byte. Mappa media-map.js di 8.965 byte. Modelli originali. Le 23 GIF restano identiche, incluso il rematore.
-- La posa iniziale resta ferma fino alla richiesta esplicita. Il pulsante di ritorno alla posa interrompe il movimento. Chiusura della card e riapertura non riavviano il ciclo. Schema precedente disponibile anche in caso di errore WebP.
-- Verificati con tests/mobile.py in Chromium e WebKit Linux a server spento tutti gli abbinamenti, decodifica e selezione dei file, superserie in ordine, hip condiviso e assenza di immagini per crunchl e tavolo. Ripetuti test di input, navigazione e timer.
-- tests/regression.py in Chromium ha verificato la catena dalla 0.3 alla 0.6, dati sintetici, backup, errori e recupero. Alla prima installazione della nuova cache con la 0.5 attiva, i corpi delle risorse sono passati da 28 file e 1.409.109 byte a 34 e 1.819.353 byte (+29,1%). Durante l’aggiornamento possono coesistere entrambi gli insiemi. Misure senza header o overhead del browser.
-- Pendenti valutazione tecnica, collaudo iPhone e decisione sul budget per i prossimi asset. Nessuna validazione anatomica professionale. Non estendere il pilot senza confronto su qualità e varianti.
+[Anteprima delle 15 dimostrazioni](anteprima.jpg) · [Inventario completo con fonti, licenze e pesi](INVENTARIO.md) · [Pilot iniziale](PILOT.md)
+
+- Ai tre modelli iniziali sono seguiti plank, manubri e superserie bicipiti (a1548fa), macchine e pushdown (9ca750d), affondi, Y e crunch (a8ddf4d). Il catalogo 42e9ece associa gli ID originali a 13 cicli e 2 tenute. Tutte le 23 GIF sono invariate. Il rematore resta il riferimento esistente. Sette schemi sono in attesa di dettagli. Crunch L e Tavolo isometrico restano senza immagini.
+- Posa iniziale ferma, riproduzione facoltativa, ritorno alla posa e schema alternativo. Con Riduci movimento anche gli schemi animati senza modello attendono un gesto. Corretto il CSS che rendeva visibile il segnaposto nascosto.
+- Verificati abbinamenti, decodifica e comandi sulle card da index.html, a server spento, in Chromium e WebKit Linux con viewport mobile. Incluse entrambe le parti delle due superserie, hip condiviso e i due casi privi di media. Ripetuti test di input, navigazione e timer.
+- La regressione Chromium copre 0.3 → 0.4 → 0.5 → 0.6, persistenza, backup v1 e v2, scritture interrotte e recupero. I corpi delle risorse passano da 28 file e 1.409.109 byte a 57 e 2.535.601 byte (+79,9%). Durante l’aggiornamento le due cache possono occupare insieme 3.944.710 byte oltre ai metadati. Hash dei 57 file verificati. Nessuna modifica allo schema, al programma o alle durate.
+- I fotogrammi campionati includono partenza, intermedio, estremo e ritorno. La verifica visiva riguarda la coerenza della rappresentazione. Mani, macchine e appoggi sono semplificati. I riferimenti tecnici descrivono movimenti generali, senza certificare l'esatta macchina o la tecnica personale. La pendenza della Y e del curl inclinato segue la scheda. La ripetizione di affondo rappresenta un lato e non fissa il conteggio. Il crunch mostra il disco al petto. Il tempo dei cicli è illustrativo.
+
+### Collaudo iPhone e revisione trainer
+
+1. Su una copia di prova isolata con dati sintetici verificare aggiornamento, storico, settimana e carichi dopo la riapertura. Conservare privatamente il backup della versione precedente.
+2. Provare Riproduci, Torna alla posa e Mostra schema, con e senza Riduci movimento. Controllare i due plank statici e la leggibilità dei nomi.
+3. Confrontare con la trainer appoggi, traiettorie, presa e attrezzi. Controllare in particolare le due macchine per le anche, il perno del leg curl, la corda, le panche e il disco. Risolvere i dubbi elencati nell’inventario prima di sostituire altri schemi.
+4. Dopo la conferma offline riaprire in modalità aereo, controllare le superserie e l’hip thrust nelle due giornate, timer e salvataggio. Esportare e verificare il file privato.
+
+### Riproducibilità
+
+Usare i comandi del pilot per le prime tre scene. Per le altre dalla radice, in Bash con Blender e Pillow in ambiente di sviluppo, eseguire i comandi seguenti. Generare il catalogo completo dopo tutte le scene. I due provini JPG sono esclusi dalla cache. Nessuna libreria aggiunta all'app.
+
+```sh
+mkdir -p /tmp/frames
+ids="plank curlstand curlincline laterali rdl curlleg pushdown abductor adductor affondi y crunch"
+blender -b -t 2 --python-exit-code 1 -P tools/series.py -- all $ids
+python tools/encode.py $ids
+python tools/catalog.py
+python tools/proof.py
+python tests/assets.py
+python tests/regression.py
+python tests/mobile.py
+python tests/mobile.py webkit
+```
 
 ## 0.5 · pubblicata e collaudata
 

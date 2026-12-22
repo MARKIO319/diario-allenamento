@@ -14,6 +14,8 @@ La scheda determina esercizio e istruzione. I riferimenti esterni servono a veri
 
 ## Produzione
 
+Per la serie estesa generare prima le dodici scene aggiuntive e i relativi WebP seguendo [il registro](REGISTRO.md). Lo script del pilot aggiorna anche il catalogo, che richiede la serie completa.
+
 Geometrie originali procedurali in Blender 4.3.2 e Cycles. Eseguire dalla radice in Bash con Pillow installato per la codifica. Nessuna dipendenza runtime. Il file pilot.jpg è un provino per il repository e non entra nella cache.
 
 ```sh
