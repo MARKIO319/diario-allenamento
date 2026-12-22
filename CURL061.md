@@ -1,6 +1,6 @@
 # Curl in piedi con manubri · prova 0.6.1
 
-[Uomo in movimento](variants/curlstand-uomo-loop.webp) · [Donna in movimento](variants/curlstand-donna-loop.webp) · [Modello precedente](media/curlstand-loop.webp) · [Rematore di riferimento](media/row.gif)
+[Uomo in movimento](https://github.com/MARKIO319/diario-allenamento/blob/v0.6.1-verified/variants/curlstand-uomo-loop.webp) · [Donna in movimento](https://github.com/MARKIO319/diario-allenamento/blob/v0.6.1-verified/variants/curlstand-donna-loop.webp) · [Modello precedente](https://github.com/MARKIO319/diario-allenamento/blob/v0.6.1-verified/media/curlstand-loop.webp) · [Rematore di riferimento](https://github.com/MARKIO319/diario-allenamento/blob/v0.6.1-verified/media/row.gif)
 
 ![Confronto del riferimento, modello precedente e tre pose dei due nuovi modelli](confronto-061.jpg)
 

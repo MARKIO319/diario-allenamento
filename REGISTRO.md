@@ -1,6 +1,25 @@
 # Diario Allenamento · Registro
 
-## 0.6.1 · sviluppo su dev/v0.6.1
+## 0.6.2 · revisione su dev/v0.6.2
+
+Base 4f508045c2b31b068b390c4cd31c722a04b50ad8, tag v0.6.1-verified. [PR #4 integrata](https://github.com/MARKIO319/diario-allenamento/pull/4) e [deploy 0.6.1](https://github.com/MARKIO319/diario-allenamento/actions/runs/51180822886). L’utente ha confermato bip con audio attivo e silenzio con audio spento, funzionamento di backup e ripristino e valutazione positiva del pilot con richiesta di uniformare i modelli. Nessuna attestazione di altri test fisici.
+
+[Confronto visivo](confronto-062.jpg) · [Inventario per movimento](INVENTARIO.md) · [Riproducibilità e licenze](ATLANTE.md)
+
+- ec11a47 introduce il rendering su mesh articolate, 697cf98 e cceec1d aggiornano i gruppi di esercizi, 77b49bd collega selettori, catalogo e cache. Successivamente la cadenza è passata da 32 a 64 fotogrammi per ripetizione a durata invariata. Controllati anche ritorno e passaggio fra cicli. Il rematore a 32° segue ora lo stesso stile degli altri modelli e dispone di uno schema originale. [Scheda tecnica della pressa](https://www.panattasport.com/it/freeweight-one/leg-press-45/).
+- 16 movimenti su 25 hanno tutte e quattro le modalità. Per 7 resta lo schema e per 2 solo il testo. Ogni dubbio è esplicitato nell’inventario. Nessuna modifica a programmazione, timer, identificativi, archivio o formato dei backup.
+- Verifica automatica in Chromium Linux dalla 0.3 fino alla 0.6.2, incluse 0.6 e 0.6.1 effettive da tag. Testate migrazione, preferenza precedente, backup, ripristino, errori di scrittura, recupero, concorrenza, cache corrotta, installabilità, 21 giornate e 14 circuiti. Solo dati sintetici. In Chromium e WebKit Linux, viewport mobile e server spento, verificate tutte le card, superserie, scelta globale e locale, fallback simulato, riapertura, timer e decodifica di 113 media. Verificati tutti i fotogrammi compressi e gli hash delle 119 risorse.
+- Corpi delle risorse da 2.769.115 a 7.926.406 byte. Le due cache possono coesistere per 10.695.521 byte più metadati durante l’aggiornamento. In una prova locale Chromium a freddo la scheda era pronta in 0,99 s e le risorse in 2,03 s. Nella regressione l’aggiornamento ha richiesto 3,21 s. Attesa di img.decode() al 95° percentile nelle prove offline di 6,8 ms in Chromium e 103 ms in WebKit, massimo 42,5 e 349 ms rispettivamente. Sono misure locali del primo fotogramma, senza garanzia sulla fluidità su iPhone.
+- Resta da verificare la validità tecnica con la trainer. Il test su iPhone di questa versione è pendente. Nessuna pubblicazione autorizzata.
+
+### Collaudo iPhone dopo eventuale via libera
+
+1. Esportare il backup e conservare il file. Aggiornare dall’icona senza rimuovere l’app. Controllare versione, storico, carichi e scelta precedente.
+2. Impostare Donna in Dati. In Giorno 2, Rematore panca 32°, provare Uomo, Base 3D e Schema 2D. Riaprire e verificare la scelta locale. Tornare a Predefinito e controllare che ritorni Donna.
+3. Dopo la conferma offline attivare modalità aereo. Verificare le due superserie del Giorno 3, dead bug, tenute, schemi residui e riproduzione. Controllare eventuali scatti o rallentamenti.
+4. Verificare il recupero con e senza audio. Esportare un nuovo backup locale.
+
+## 0.6.1 · registro storico prima del rilascio
 
 Checkpoint v0.6-published su 773bf100f376c2e74d44447c030550f80bdc9966. [PR #3](https://github.com/MARKIO319/diario-allenamento/pull/3) integrata e 0.6 pubblicata. Confermati dall’utente il funzionamento e le sette GIF conservate per le varianti dubbie. Nessuna conferma specifica di backup 0.6 o di collaudo fisico completo.
 
