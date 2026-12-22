@@ -893,11 +893,11 @@ const mediaMap = {
     },
     "affondi-uomo-loop.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 239066,
-      "frames": 64,
+      "bytes": 103940,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -906,10 +906,10 @@ const mediaMap = {
     },
     "affondi-uomo.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 4312,
+      "bytes": 4522,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -1335,11 +1335,11 @@ const mediaMap = {
     },
     "pushdown-uomo-loop.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 124726,
-      "frames": 64,
+      "bytes": 62240,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -1348,10 +1348,10 @@ const mediaMap = {
     },
     "pushdown-uomo.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 5910,
+      "bytes": 5850,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -1387,11 +1387,11 @@ const mediaMap = {
     },
     "rdl-uomo-loop.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 219334,
-      "frames": 64,
+      "bytes": 89160,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -1400,10 +1400,10 @@ const mediaMap = {
     },
     "rdl-uomo.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 4460,
+      "bytes": 6152,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -1517,11 +1517,11 @@ const mediaMap = {
     },
     "y-uomo-loop.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 122076,
-      "frames": 64,
+      "bytes": 70630,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -1530,10 +1530,10 @@ const mediaMap = {
     },
     "y-uomo.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 5846,
+      "bytes": 5530,
       "frames": 1,
       "format": "WEBP",
       "animated": false,

@@ -1,4 +1,4 @@
-const VERSION = '78cc7e3308ee3667';
+const VERSION = '73997a603074c92c';
 const ASSETS = {
   "index.html": "0591d33b624dea3c4ae8231f06fc373ce4d81c632d4a40f38af20bde2a2324b4",
   "archive.js": "d16538973e3dcfdfbae6875fa71c1c30a260c443d164bb87de6767f46a5312ef",
@@ -28,7 +28,7 @@ const ASSETS = {
   "media/side.gif": "e9de947aaa254be35f87af1b04996223803357318bc9b3cc8d24519aa7267969",
   "media/slanci.gif": "9dc137cfcbcf2ccd5697c7657e0cad613647a91e21718416a3b88ae8135283d0",
   "media/y.gif": "00738ffe54bd5a524bfa1c41bbf8817394b5f033fa834dac1e94bd783683d69a",
-  "media-map.js": "17740ff744f9e53ee8acca2b6ce926c5476bee072b6766ba3eb5b0cfdefa4225",
+  "media-map.js": "4e00bea3b352ecff537d0f4b60dc312c4e0692f35a32ddec77913d76bc175e42",
   "media/abductor-loop.webp": "449d4b8284dd23e57cfacd3006a9ce06c009ca1969555a5f07a688cb3d4ec829",
   "media/abductor.webp": "f3275c80c0e498ccf6c3d9aa3738aa0d0a85415d694e720f0f42cec824a9f9e9",
   "media/adductor-loop.webp": "98c1cd05b11258cc3303d8299a34281a11446042cee90c1e7807c2c67e3efb21",
@@ -69,8 +69,8 @@ const ASSETS = {
   "variants/adductor-uomo.webp": "1b9f28a4c9340b790c3d15b60fe9c7ffc7bf70c4df8aa7d4845f5378e40fbd71",
   "variants/affondi-donna-loop.webp": "b3a159eed35a41cb27cdadc4ce2cb69b1b311ac724d8b01cd05e050245c95f58",
   "variants/affondi-donna.webp": "e222ad7c93aa665888890e64a9c10899d9a059ed6a94e12d939a86b0d2a6832d",
-  "variants/affondi-uomo-loop.webp": "6e48f49a87bb21b87de0425620def978cba2945f59727794017cff03356d3b71",
-  "variants/affondi-uomo.webp": "3cd47791a02763103a601784ccbc1c738fded69e3bdab44f84f51297e11ebcc0",
+  "variants/affondi-uomo-loop.webp": "3dd23a210dcc5187660f23893d543c913562e13e194d1a91e9906e40674e64c1",
+  "variants/affondi-uomo.webp": "949ca1576090d5c72e7bc2d3d46fc1ed0b475c6ed2c96f8ddae4801d81bbe4c0",
   "variants/crunch-donna-loop.webp": "4ca1af6b3bf7f7795d593c6cd307e11e4b3c8a48c35d774152b90f18c38123cb",
   "variants/crunch-donna.webp": "7f1e5874ce3689df189c926bf8583ffbc5d4c064b3c7b9d8602779f6c5d658c2",
   "variants/crunch-uomo-loop.webp": "29b0a4e99fa7748a6bbfe979bb321f47f48f023eaea113bc9349bafbc10d9741",
@@ -103,12 +103,12 @@ const ASSETS = {
   "variants/pressa-uomo.webp": "da38eb52b9d1b472fb9a46c2fe07efc6fc1efc60355afa03c8cc047adacad2ca",
   "variants/pushdown-donna-loop.webp": "78c97cad764fb03913122b7aa1181e404773cb0552ccd2c6d85a8797f8be4bcf",
   "variants/pushdown-donna.webp": "a38a6ac2d4d1142252692aba2b76bdf7689ecde466264b100bee1511ff203d9f",
-  "variants/pushdown-uomo-loop.webp": "41bc175cf3d062071d05e8bbcc74afe0484c4fccca99ee84359726cde246d375",
-  "variants/pushdown-uomo.webp": "a34a6c0411da51105422663e2ed30c9f18f38c6a5f0f739b2a454554597d1ebc",
+  "variants/pushdown-uomo-loop.webp": "661c66ef0296e3c15b53d80413096b558a3dda3ab8baf07147e8fea49d91d573",
+  "variants/pushdown-uomo.webp": "6ec3a71943c38e41d6a7eaf3102b66f024ca15dd3dcc408606f7b79f8c90f3fc",
   "variants/rdl-donna-loop.webp": "ca0fc8cb984127a1a65159b464b7c918b3baa92d3279cb82944bef5f2ce5e451",
   "variants/rdl-donna.webp": "c4cca55a79a99bf9a2f17fa50174e7daabcca0880087b330b30f96e62c73fba6",
-  "variants/rdl-uomo-loop.webp": "4ef2dcf30b305867766abae3b819b11ae9589f2c93ebb060e3bf686d2472621e",
-  "variants/rdl-uomo.webp": "0a2bb218f0ed3b666b7c7e26c6a95040b89482c5e048c25834b0acfd878a5f2f",
+  "variants/rdl-uomo-loop.webp": "1bd4c068f87b2ccc7f080b6cd21e5c3d83a4f4f519e767d32d21be96daa78cd5",
+  "variants/rdl-uomo.webp": "8f7f706d39f557594be2bd5922ad8849fba95e09f18fc578449ce3526211c44c",
   "variants/row-donna-loop.webp": "11f96cb611430d4f8cf0a8d93bc1b84c3daf5a0e25c776776b75effcc405fd56",
   "variants/row-donna.webp": "49c2149116fc47aff632233943134faafb7cdb320d42c9085159aa2e1c4c8740",
   "variants/row-uomo-loop.webp": "8fa61c6df115dae0d980db2624b19791680ebd281b492e705b3ec2cccda2753a",
@@ -117,8 +117,8 @@ const ASSETS = {
   "variants/side-uomo.webp": "e0f420e403b98591626d28cd11cfbb4b30f74f3f0a64f9a535067dfd78f5dfc4",
   "variants/y-donna-loop.webp": "d45ab1e5edd1117d5c385f0ad874b2fdb7258db5ef26c6939dccae2b8b4b2b45",
   "variants/y-donna.webp": "380e2374b9de93ab1b2616eee2642f15ea7a97719121a8dc78795765cdb827aa",
-  "variants/y-uomo-loop.webp": "57eb9756b5418ace864ae3244c9d894b818492e53961727169f72046c8f42f07",
-  "variants/y-uomo.webp": "ec2c8a42050197cc3688caf395b175e93ac10bf1f10d266d1bec5a75f7aadaf9"
+  "variants/y-uomo-loop.webp": "8947765a83ac02b97047841c38d02ec62f412696ca66d87209b294d819b16d55",
+  "variants/y-uomo.webp": "249e3a6ad201c59060442017af32d1b3931e4dead0c30815ca008eeee05cd0c8"
 };
 // Worker
 const prefix = 'diario-meso:' + self.registration.scope + ':';
