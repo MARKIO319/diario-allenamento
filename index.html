@@ -58,5 +58,44 @@ function renderData(){$('data').innerHTML=`<section><h2>Backup e ripristino</h2>
 function startTimer(s){timerEnd=Date.now()+s*1000;$('timer').classList.remove('hidden');$('timerLabel').textContent='Recupero';clearInterval(timerId);const tick=()=>{const left=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));$('clock').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');if(!left){clearInterval(timerId);$('timerLabel').textContent='Recupero terminato';try{navigator.vibrate?.(200);}catch{}}};tick();timerId=setInterval(tick,250);}
 $('stop').onclick=()=>{clearInterval(timerId);$('timer').classList.add('hidden');};$('planTab').onclick=()=>showTab('plan');$('histTab').onclick=()=>showTab('history');$('dataTab').onclick=()=>showTab('data');
 function bounded(p,ms=2000){let t;return Promise.race([p,new Promise((_,no)=>{t=setTimeout(()=>no(Error('Timeout archivio')),ms);})]).finally(()=>clearTimeout(t));}
-(async()=>{await initialize();render();showStatus();if((location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')&&'serviceWorker'in navigator){try{await navigator.serviceWorker.register('./sw.js');await bounded(navigator.serviceWorker.ready,30000);$('offlineStatus').textContent='Risorse offline installate · verifica in modalità aereo';}catch{$('offlineStatus').textContent='Offline non confermato · riprova online';}}else $('offlineStatus').textContent='Offline non disponibile da questa anteprima';})().catch(err=>{$('status').textContent='Errore di avvio: '+err.message;$('status').className='warn';});
+async function setupOffline() {
+  const status = $('offlineStatus');
+  try {
+    const reg = await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
+    const pending = ()=>{ status.textContent='Aggiornamento pronto · attendi il salvataggio, chiudi tutte le finestre e riapri'; };
+    const watch = ()=>{
+      const worker = reg.installing;
+      worker?.addEventListener('statechange',()=>{
+        if (worker.state==='installed' && reg.active) pending();
+        if (worker.state==='redundant') status.textContent='Aggiornamento non riuscito · riprova online';
+      });
+    };
+    reg.addEventListener('updatefound',watch);
+    watch();
+    await bounded(navigator.serviceWorker.ready,30000);
+    const channel = new MessageChannel();
+    const ready = await bounded(new Promise(resolve=>{
+      channel.port1.onmessage = event=>resolve(event.data);
+      reg.active.postMessage('check',[channel.port2]);
+    }),5000);
+    if (!ready) throw Error();
+    status.textContent='Risorse offline installate · verifica in modalità aereo';
+    if (reg.waiting) pending();
+    document.addEventListener('visibilitychange',()=>{
+      if (!document.hidden && navigator.onLine) reg.update().catch(()=>{});
+    });
+  } catch {
+    status.textContent='Offline non confermato · riprova online';
+  }
+}
+setupOffline();
+initialize().then(()=>{
+  render();
+  showStatus();
+}).catch(()=>{
+  $('status').textContent='Archivio non disponibile o incompatibile. Chiudi le altre finestre e riprova senza cancellare i dati.';
+  $('status').className='warn';
+  $('dataTab').disabled=true;
+  $('histTab').disabled=true;
+});
 </script></body></html>
