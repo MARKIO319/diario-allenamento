@@ -1,8 +1,46 @@
 # Diario Allenamento · Registro
 
-## 0.5 · sviluppo su dev/v0.5
+## 0.6 · anteprima in revisione
 
-Base v0.4-verified, commit 588af1478060853e1667465d01e9db75a8203d5f. In attesa di collaudo iPhone e nuova approvazione per merge e rilascio.
+Base v0.5-verified su 5acf58a. Solo dev/v0.6 e [PR #3](https://github.com/MARKIO319/diario-allenamento/pull/3). Stile del pilot approvato. Validazione tecnica, prova fisica iPhone e approvazione al rilascio ancora pendenti.
+
+[Anteprima delle 15 dimostrazioni](anteprima.jpg) · [Inventario completo con fonti, licenze e pesi](INVENTARIO.md) · [Pilot iniziale](PILOT.md)
+
+- Ai tre modelli iniziali sono seguiti plank, manubri e superserie bicipiti (a1548fa), macchine e pushdown (9ca750d), affondi, Y e crunch (a8ddf4d). Il catalogo 42e9ece associa gli ID originali a 13 cicli e 2 tenute. Tutte le 23 GIF sono invariate. Il rematore resta il riferimento esistente. Sette schemi sono in attesa di dettagli. Crunch L e Tavolo isometrico restano senza immagini.
+- Posa iniziale ferma, riproduzione facoltativa, ritorno alla posa e schema alternativo. Con Riduci movimento anche gli schemi animati senza modello attendono un gesto. Corretto il CSS che rendeva visibile il segnaposto nascosto.
+- Verificati abbinamenti, decodifica e comandi sulle card da index.html, a server spento, in Chromium e WebKit Linux con viewport mobile. Incluse entrambe le parti delle due superserie, hip condiviso e i due casi privi di media. Ripetuti test di input, navigazione e timer.
+- La regressione Chromium copre 0.3 → 0.4 → 0.5 → 0.6, persistenza, backup v1 e v2, scritture interrotte e recupero. I corpi delle risorse passano da 28 file e 1.409.109 byte a 57 e 2.535.601 byte (+79,9%). Durante l’aggiornamento le due cache possono occupare insieme 3.944.710 byte oltre ai metadati. Hash dei 57 file verificati. Nessuna modifica allo schema, al programma o alle durate.
+- I fotogrammi campionati includono partenza, intermedio, estremo e ritorno. La verifica visiva riguarda la coerenza della rappresentazione. Mani, macchine e appoggi sono semplificati. I riferimenti tecnici descrivono movimenti generali, senza certificare l'esatta macchina o la tecnica personale. La pendenza della Y e del curl inclinato segue la scheda. La ripetizione di affondo rappresenta un lato e non fissa il conteggio. Il crunch mostra il disco al petto. Il tempo dei cicli è illustrativo.
+
+### Collaudo iPhone e revisione trainer
+
+1. Su una copia di prova isolata con dati sintetici verificare aggiornamento, storico, settimana e carichi dopo la riapertura. Conservare privatamente il backup della versione precedente.
+2. Provare Riproduci, Torna alla posa e Mostra schema, con e senza Riduci movimento. Controllare i due plank statici e la leggibilità dei nomi.
+3. Confrontare con la trainer appoggi, traiettorie, presa e attrezzi. Controllare in particolare le due macchine per le anche, il perno del leg curl, la corda, le panche e il disco. Risolvere i dubbi elencati nell’inventario prima di sostituire altri schemi.
+4. Dopo la conferma offline riaprire in modalità aereo, controllare le superserie e l’hip thrust nelle due giornate, timer e salvataggio. Esportare e verificare il file privato.
+
+### Riproducibilità
+
+Usare i comandi del pilot per le prime tre scene. Per le altre dalla radice, in Bash con Blender e Pillow in ambiente di sviluppo, eseguire i comandi seguenti. Generare il catalogo completo dopo tutte le scene. I due provini JPG sono esclusi dalla cache. Nessuna libreria aggiunta all'app.
+
+```sh
+mkdir -p /tmp/frames
+ids="plank curlstand curlincline laterali rdl curlleg pushdown abductor adductor affondi y crunch"
+blender -b -t 2 --python-exit-code 1 -P tools/series.py -- all $ids
+python tools/encode.py $ids
+python tools/catalog.py
+python tools/proof.py
+python tests/assets.py
+python tests/regression.py
+python tests/mobile.py
+python tests/mobile.py webkit
+```
+
+## 0.5 · pubblicata e collaudata
+
+[PR #2](https://github.com/MARKIO319/diario-allenamento/pull/2) integrata su 5acf58a. [Deploy Pages riuscito](https://github.com/MARKIO319/diario-allenamento/actions/runs/51126214770). Conferma utente positiva dei cinque passaggi su iPhone, inclusi versione e conservazione dati, carichi precedenti, chiusura e apertura esercizi, suono timer, offline e nuovo backup. Nessuna attestazione separata di altri casi limite.
+
+Base v0.4-verified, commit 588af1478060853e1667465d01e9db75a8203d5f.
 
 - ad55b9f · Scheda compatta, aree sicure e controlli da almeno 44 px. Il confronto usa l'ultima serie corrispondente completata con kg compilati. Le settimane senza carico vengono saltate. La copia resta manuale e preserva i valori già inseriti.
 - c362bc9 · L'ultima spunta chiude l'esercizio e sposta il focus al successivo incompleto. In assenza di successivi il focus resta sul titolo appena chiuso. Nessun ritorno automatico a inizio giornata. Riapertura, correzioni e archiviazione restano manuali.
@@ -15,7 +53,7 @@ Con Python e Playwright dalla radice, solo dati sintetici su loopback e percorso
 
 `python tests/mobile.py` e `python tests/mobile.py webkit` verificano layout a 320, 375 e 430 px, interazioni touch, carichi e copia, focus, superserie, circuiti, riapertura, storico e timer. Il server viene spento dopo l'installazione. WebKit Linux ha dato un errore interno con l'emulazione offline di Playwright, quindi per quel motore si usa solo lo spegnimento del server. Il test audio anticipa la scadenza in memoria e osserva l'avvio dell'oscillatore. Volume, udibilità, sospensione e modalità silenziosa richiedono un iPhone.
 
-### Collaudo fisico 0.5 ancora da eseguire
+### Checklist storica 0.5
 
 1. Prima di un aggiornamento autorizzato, salvare un backup 0.4 e verificarlo in File. Mantenere icona e dati. Usare dati fittizi in ambiente separato per le prove di modifica.
 2. Verificare versione 0.5, storico e dati invariati. Controllare i bordi dello schermo e la leggibilità. Confrontare una serie con la settimana precedente e copiare lasciando un campo già compilato.

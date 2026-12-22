@@ -10,6 +10,7 @@ button,select,input,textarea,.timer button{font-size:16px;min-height:44px;max-wi
 button,select{padding:7px 9px}.tabs{gap:5px}
 details{padding:0}summary{min-height:44px;padding:9px 0;scroll-margin-top:12px}
 summary strong{font-size:16px}summary small{line-height:1.35}
+.demo [hidden]{display:none!important}
 .demo img{max-height:200px;object-fit:contain;background:#f3f7f7}
 .sets{gap:5px;margin:4px 0;grid-template-columns:35px minmax(0,1fr) minmax(0,1fr) 44px}
 input[type=checkbox]{width:44px;height:44px;margin:0;cursor:pointer}
@@ -19,7 +20,7 @@ input[type=checkbox]{width:44px;height:44px;margin:0;cursor:pointer}
 :focus-visible{outline:3px solid #1563bb;outline-offset:2px}
 .tabs .active{text-decoration:underline;text-underline-offset:4px}
 [role=status]:empty{display:none}
-</style></head><body><main><header><small>DIARIO PERSONALE · MESOCICLO 01</small><h1>Allenamento</h1><p>7 settimane · 3 giorni · progressioni originali</p><small id="status">Apertura archivio…</small><p><small id="offlineStatus">Verifica disponibilità offline…</small></p></header><noscript><section>Questa anteprima non esegue JavaScript. Apri la versione web installabile tramite Safari per utilizzare il diario.</section></noscript><div class="row tabs"><button id="planTab" class="active">Scheda</button><button id="histTab" disabled>Storico</button><button id="dataTab" disabled>Dati</button></div><div id="plan"></div><div id="history" class="hidden"></div><div id="data" class="hidden"></div><div id="timer" class="timer hidden"><div class="row spread"><span id="timerLabel" role="status">Recupero</span><strong id="clock">01:30</strong><button id="stop">Chiudi</button></div></div><p class="footer">Versione 0.5 · Dati sul dispositivo · Nessun invio a server. Scheda originale del 10/12/2026.</p></main><script src="./archive.js"></script><script>
+</style></head><body><main><header><small>DIARIO PERSONALE · MESOCICLO 01</small><h1>Allenamento</h1><p>7 settimane · 3 giorni · progressioni originali</p><small id="status">Apertura archivio…</small><p><small id="offlineStatus">Verifica disponibilità offline…</small></p></header><noscript><section>Questa anteprima non esegue JavaScript. Apri la versione web installabile tramite Safari per utilizzare il diario.</section></noscript><div class="row tabs"><button id="planTab" class="active">Scheda</button><button id="histTab" disabled>Storico</button><button id="dataTab" disabled>Dati</button></div><div id="plan"></div><div id="history" class="hidden"></div><div id="data" class="hidden"></div><div id="timer" class="timer hidden"><div class="row spread"><span id="timerLabel" role="status">Recupero</span><strong id="clock">01:30</strong><button id="stop">Chiudi</button></div></div><p class="footer">Versione 0.6 · anteprima · Dati sul dispositivo · Nessun invio a server. Scheda originale del 10/12/2026.</p></main><script src="./media-map.js"></script><script src="./archive.js"></script><script>
 'use strict';
 const E=(id,n,s,r,t,p,how,parts=[])=>({id,n,s,r,t,p,how,parts});
 const A=(n)=>Array(7).fill(n);
@@ -49,7 +50,70 @@ const extra=[[
 E('crunch','Crunch disco',A(3),A('15'),60,[],'Solleva le scapole contraendo l’addome, senza tirare il collo.'),E('crunchl','Crunch L',A(3),A('12'),60,[],'Variante esatta da confermare con la trainer; controlla la flessione del busto senza tirare il collo.'),E('deadbug','Dead bug',A(3),A('8–10/lato'),null,[],'Estendi lentamente braccio e gamba opposti, senza perdere il controllo del bacino.')
 ],[E('plank','Plank',A(3),A('40 s'),60,[],'Mantieni il corpo allineato e l’addome attivo.'),E('side','Side plank',A(3),A('20–40 s/lato'),null,[],'Mantieni bacino e tronco allineati, su entrambi i lati.'),E('tavolo','Tavolo isometrico',A(3),A('20 s'),60,[],'Variante esatta da confermare con la trainer; mantieni la posizione isometrica prescritta.')]];
 const demoParts={biceps:[['curlstand','Curl in piedi manubri','Gomiti vicini al busto: fletti le braccia senza oscillare, poi scendi lentamente.'],['curlincline','Curl panca 45° manubri','Schiena appoggiata, braccia pendenti: fletti i gomiti senza spostare le spalle.']],triceps:[['french','French press panca','Mantieni le braccia stabili: piega i gomiti e riestendili senza slanci.'],['pushdown','Pushdown corda','Gomiti vicini ai fianchi: spingi la corda verso il basso, poi risali con controllo.']]};
-function demo(e){const figs=demoParts[e.id]||[[e.id==='hip1'||e.id==='hip3'?'hip':e.id,e.n,'']];if(['crunchl','tavolo'].includes(e.id))return '<p class="muted">Dimostrazione in attesa di conferma della variante da parte della trainer.</p>';return figs.map(([id,n,how])=>`<div class="demo"><img loading="lazy" src="media/${id}.gif" alt="${esc(n)}: ${id==='row'?'animazione dimostrativa':'schema illustrativo del movimento'}"><small>${id==='row'?'Dimostrazione generata':'Schema animato 2D orientativo, non guida anatomica'}${['plank','side'].includes(id)?' · posizione da mantenere':''}</small>${how?`<p><strong>${esc(n)}</strong> · ${esc(how)}</p>`:''}</div>`).join('');}
+function demo(e){
+  const ids=mediaMap.exercises[e.id];
+  if(!ids.length)return '<p class="muted">Dimostrazione in attesa di conferma della variante da parte della trainer.</p>';
+  return ids.map((id,index)=>{
+    const [,name,how]=demoParts[e.id]?.[index] || [id,e.n,''];
+    const model=Object.hasOwn(mediaMap.models,id);
+    const animated=mediaMap.assets[id+'.gif'].animated;
+    const defer=!model && animated && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const label=model?'Modello 3D in valutazione':id==='row'?'Dimostrazione generata':'Schema 2D orientativo';
+    return `<div class="demo" data-media="${id}">
+      <img loading="lazy" ${defer?'hidden data-src':'src'}="media/${id}.${model?'webp':'gif'}" alt="${esc(name)}">
+      <small>${label}${animated?'':' · posizione da mantenere'}</small>
+      ${model?`<div class="row">
+        ${animated?'<button data-play>Riproduci</button>':''}
+        <button data-switch>Mostra schema</button>
+      </div>`:defer?'<button data-gif>Mostra animazione</button>':''}
+      ${how?`<p><strong>${esc(name)}</strong> · ${esc(how)}</p>`:''}
+    </div>`;
+  }).join('');
+}
+
+function setDemo(card,mode){
+  const id=card.dataset.media;
+  const img=card.querySelector('img');
+  const play=card.querySelector('[data-play]');
+  const toggle=card.querySelector('[data-switch]');
+  const fallback=mode==='gif';
+  const moving=mode==='loop';
+  card.dataset.mode=mode;
+  img.src='media/'+id+(fallback?'.gif':moving?'-loop.webp':'.webp');
+  tagDemo(card,fallback);
+  if(play){
+    play.hidden=fallback;
+    play.textContent=moving?'Torna alla posa':'Riproduci';
+  }
+  toggle.textContent=fallback?'Mostra modello 3D':'Mostra schema';
+}
+
+function tagDemo(card,fallback){
+  const id=card.dataset.media;
+  card.querySelector('small').textContent=(fallback?'Schema 2D orientativo':'Modello 3D in valutazione')+
+    (mediaMap.assets[id+'.gif'].animated?'':' · posizione da mantenere');
+}
+
+document.getElementById('plan').addEventListener('click',event=>{
+  const button=event.target.closest('[data-play],[data-switch],[data-gif]');
+  if(!button)return;
+  const card=button.closest('.demo');
+  if(button.hasAttribute('data-gif')){
+    const img=card.querySelector('img');
+    if(img.hidden)img.src=img.dataset.src;
+    else img.removeAttribute('src');
+    img.hidden=!img.hidden;
+    button.textContent=img.hidden?'Mostra animazione':'Nascondi animazione';
+    return;
+  }
+  const mode=button.hasAttribute('data-play')?'loop':'gif';
+  setDemo(card,card.dataset.mode===mode?'still':mode);
+});
+document.getElementById('plan').addEventListener('error',event=>{
+  const card=event.target.closest('.demo');
+  if(!card || !card.querySelector('[data-switch]') || card.dataset.mode==='gif')return;
+  setDemo(card,'gif');
+},true);
 const all=[...days,...extra], names=['Giorno 1','Giorno 2','Giorno 3','Addome A','Addome B'];
 const $=id=>document.getElementById(id); const key='meso.diario.v1';
 const fresh=()=>({version:1,program:'meso1',week:1,day:0,open:'',sessions:{},updated:0});let state=fresh(),db=null,storage='memoria temporanea',timerEnd=0,timerId=null,queue=Promise.resolve();
@@ -68,6 +132,7 @@ for(const panel of document.querySelectorAll('details[data-e]')){
   updateProgress(panel);
   panel.addEventListener('toggle',()=>{
     if(!panel.isConnected)return;
+    if(!panel.open)panel.querySelectorAll('[data-mode="loop"]').forEach(card=>setDemo(card,'still'));
     const id=panel.dataset.e;
     if(panel.open && state.open!==id){
       state.open=id;
