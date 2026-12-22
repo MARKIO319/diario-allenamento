@@ -1,8 +1,20 @@
 # Diario Allenamento · Registro
 
-## 0.5 · sviluppo su dev/v0.5
+## 0.6 · pilot in revisione
 
-Base v0.4-verified, commit 588af1478060853e1667465d01e9db75a8203d5f. In attesa di collaudo iPhone e nuova approvazione per merge e rilascio.
+Base v0.5-verified su 5acf58a. Solo il branch dev/v0.6. [Provino, riferimenti e limiti](PILOT.md). Nessun rilascio autorizzato.
+
+- Due cicli WebP a 10 fotogrammi/s e tre pose iniziali a 520 × 312. Pressa 32 fotogrammi, 180.334 + 13.614 byte. Dead bug 80 fotogrammi, 192.690 + 5.474 byte. Side plank statico 7.388 byte. Mappa media-map.js di 8.965 byte. Modelli originali. Le 23 GIF restano identiche, incluso il rematore.
+- La posa iniziale resta ferma fino alla richiesta esplicita. Il pulsante di ritorno alla posa interrompe il movimento. Chiusura della card e riapertura non riavviano il ciclo. Schema precedente disponibile anche in caso di errore WebP.
+- Verificati con tests/mobile.py in Chromium e WebKit Linux a server spento tutti gli abbinamenti, decodifica e selezione dei file, superserie in ordine, hip condiviso e assenza di immagini per crunchl e tavolo. Ripetuti test di input, navigazione e timer.
+- tests/regression.py in Chromium ha verificato la catena dalla 0.3 alla 0.6, dati sintetici, backup, errori e recupero. Alla prima installazione della nuova cache con la 0.5 attiva, i corpi delle risorse sono passati da 28 file e 1.409.109 byte a 34 e 1.819.353 byte (+29,1%). Durante l’aggiornamento possono coesistere entrambi gli insiemi. Misure senza header o overhead del browser.
+- Pendenti valutazione tecnica, collaudo iPhone e decisione sul budget per i prossimi asset. Nessuna validazione anatomica professionale. Non estendere il pilot senza confronto su qualità e varianti.
+
+## 0.5 · pubblicata e collaudata
+
+[PR #2](https://github.com/MARKIO319/diario-allenamento/pull/2) integrata su 5acf58a. [Deploy Pages riuscito](https://github.com/MARKIO319/diario-allenamento/actions/runs/51126214770). Conferma utente positiva dei cinque passaggi su iPhone, inclusi versione e conservazione dati, carichi precedenti, chiusura e apertura esercizi, suono timer, offline e nuovo backup. Nessuna attestazione separata di altri casi limite.
+
+Base v0.4-verified, commit 588af1478060853e1667465d01e9db75a8203d5f.
 
 - ad55b9f · Scheda compatta, aree sicure e controlli da almeno 44 px. Il confronto usa l'ultima serie corrispondente completata con kg compilati. Le settimane senza carico vengono saltate. La copia resta manuale e preserva i valori già inseriti.
 - c362bc9 · L'ultima spunta chiude l'esercizio e sposta il focus al successivo incompleto. In assenza di successivi il focus resta sul titolo appena chiuso. Nessun ritorno automatico a inizio giornata. Riapertura, correzioni e archiviazione restano manuali.
@@ -15,7 +27,7 @@ Con Python e Playwright dalla radice, solo dati sintetici su loopback e percorso
 
 `python tests/mobile.py` e `python tests/mobile.py webkit` verificano layout a 320, 375 e 430 px, interazioni touch, carichi e copia, focus, superserie, circuiti, riapertura, storico e timer. Il server viene spento dopo l'installazione. WebKit Linux ha dato un errore interno con l'emulazione offline di Playwright, quindi per quel motore si usa solo lo spegnimento del server. Il test audio anticipa la scadenza in memoria e osserva l'avvio dell'oscillatore. Volume, udibilità, sospensione e modalità silenziosa richiedono un iPhone.
 
-### Collaudo fisico 0.5 ancora da eseguire
+### Checklist storica 0.5
 
 1. Prima di un aggiornamento autorizzato, salvare un backup 0.4 e verificarlo in File. Mantenere icona e dati. Usare dati fittizi in ambiente separato per le prove di modifica.
 2. Verificare versione 0.5, storico e dati invariati. Controllare i bordi dello schermo e la leggibilità. Confrontare una serie con la settimana precedente e copiare lasciando un campo già compilato.
