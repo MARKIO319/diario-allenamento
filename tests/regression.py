@@ -11,15 +11,23 @@ from playwright.sync_api import sync_playwright
 root = Path.cwd()
 legacy = subprocess.check_output(['git','show','v0.3-verified:index.html']).decode()
 html = Path('index.html').read_text()
-for start,end in [('const all=', 'function esc'),('function startTimer','function bounded'),
-                  ('for(const el of document.querySelectorAll(\'[data-field]','function renderHistory')]:
-    assert legacy[legacy.index(start):legacy.index(end)] in html
+def timer(source):
+    return source[source.index('function startTimer'):source.index('function bounded')]
+
+
+assert timer(html).replace('prepareAudio();','').replace('chime();','') == timer(legacy)
+assert "if(el.checked&&e.t&&j===Math.max(1,e.parts.length)-1)startTimer(e.t);" in html
+assert Path('archive.js').read_bytes()==subprocess.check_output(['git','show','v0.4-verified:archive.js'])
 assert legacy.split('<script>')[1].split('function esc')[0] in html
 
 
 class Server(SimpleHTTPRequestHandler):
     def __init__(self,*args,**kwargs):
         super().__init__(*args,directory=tmp,**kwargs)
+
+    def end_headers(self):
+        self.send_header("Cache-Control","no-store")
+        super().end_headers()
 
     def log_message(self,*args):
         pass
@@ -73,7 +81,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     assert old['version']==1
     print('0.3 OK')
     for path in ['archive.js','index.html','sw.js']:
-        shutil.copy(path,site)
+        (site/path).write_bytes(subprocess.check_output(['git','show','v0.4-verified:'+path]))
     p.evaluate("""async()=>{const r=await navigator.serviceWorker.getRegistration();
         await r.update()}""")
     p.wait_for_function("async()=>!!(await navigator.serviceWorker.getRegistration()).waiting")
@@ -81,7 +89,18 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     observer = context.new_page()
     observer.goto(url+'../')
     p.close()
-    observer.wait_for_function("async url=>{const r=await navigator.serviceWorker.getRegistration(url);return r?.active?.state==='activated' && !r.waiting && !(await caches.has('meso-diario-v3'))}",arg=url,timeout=10000)
+    def wait_active(previous_cache):
+        for _ in range(100):
+            if observer.evaluate('''async ([url,key])=>{
+                const reg=await navigator.serviceWorker.getRegistration(url);
+                return reg?.active?.state==='activated' && !reg.waiting &&
+                  !(await caches.keys()).includes(key);
+            }''',[url,previous_cache]):
+                return
+            observer.wait_for_timeout(200)
+        raise AssertionError('Worker non attivo')
+
+    wait_active('meso-diario-v3')
     # Nessun client aperto durante il passaggio.
     p = visit('index.html')
     p.wait_for_function("offlineStatus.textContent.includes('installate')")
@@ -89,6 +108,24 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     assert p.evaluate('db.version')==2
     assert p.evaluate("localStorage.getItem(key)===JSON.stringify(state)")
     assert p.locator(kg).first.input_value()=='12,5'
+    previous = export(p)
+    assert previous['schema']==2
+    old_cache = p.evaluate('caches.keys().then(keys=>keys.find(k=>k.startsWith("diario-meso:")))')
+    for path in ['archive.js','index.html','sw.js']:
+        shutil.copy(path,site)
+    p.evaluate("async()=> (await navigator.serviceWorker.getRegistration()).update().then(()=>true)")
+    p.wait_for_function("async()=>!!(await navigator.serviceWorker.getRegistration()).waiting")
+    assert '0.4' in p.inner_text('.footer')
+    p.close()
+    wait_active(old_cache)
+    p = visit()
+    p.wait_for_function("offlineStatus.textContent.includes('installate')")
+    assert '0.5' in p.inner_text('.footer')
+    assert p.evaluate('db.version')==2
+    assert p.evaluate('state')==previous['data']
+    p.click('#dataTab')
+    restore(p,previous,'completato')
+    p.click('#planTab')
     manifest = context.new_cdp_session(p)
     assert not manifest.send('Page.getAppManifest')['errors']
     issues = manifest.send('Page.getInstallabilityErrors')['installabilityErrors']

@@ -1,0 +1,162 @@
+"""Python + Playwright. Argomento facoltativo webkit per il secondo motore."""
+from functools import partial
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from threading import Thread
+import shutil
+import sys
+from playwright.sync_api import sync_playwright
+
+
+class Handler(SimpleHTTPRequestHandler):
+    def log_message(self,*args):
+        pass
+
+
+def finish_timer():
+    page.evaluate('timerEnd=Date.now()')
+    page.wait_for_function("timerLabel.textContent==='Recupero terminato'")
+    page.click('#stop')
+
+
+def saved():
+    page.evaluate('queue')
+    assert not page.evaluate('dirty')
+
+
+with TemporaryDirectory() as tmp, sync_playwright() as pw:
+    site = Path(tmp)/'diario-allenamento'
+    site.mkdir()
+    for f in ['index.html','archive.js','sw.js','manifest.webmanifest','icon-192.png','icon-512.png']:
+        shutil.copy(f,site)
+    shutil.copytree('media',site/'media')
+    server = ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=tmp))
+    Thread(target=server.serve_forever,daemon=True).start()
+    url = f'http://127.0.0.1:{server.server_port}/diario-allenamento/'
+    webkit = 'webkit' in sys.argv
+    browser = pw.webkit.launch() if webkit else pw.chromium.launch(executable_path=shutil.which('chromium'))
+    context = browser.new_context(viewport={'width':375,'height':812},is_mobile=True,has_touch=True)
+    page = context.new_page()
+    page.set_default_timeout(9000)
+    errors = []
+    page.on('pageerror',lambda e: errors.append(str(e)))
+    page.add_init_script("""window.tones=0;
+        const original=OscillatorNode.prototype.start;
+        OscillatorNode.prototype.start=function(...args){
+          const result=original.apply(this,args);window.tones++;return result;
+        }""")
+    page.goto(url)
+    page.wait_for_selector('#week')
+    page.wait_for_function("offlineStatus.textContent.includes('installate')",timeout=30000)
+    server.shutdown()
+    server.server_close()
+    if not webkit:
+        context.set_offline(True)
+    page.goto(url+'index.html')
+    page.wait_for_selector('#week')
+    panel = page.locator('#exerciseList details')
+    first = panel.first
+    checks = first.locator('[data-field=done]')
+    loads = first.locator('[data-field=kg]')
+    first.locator('summary').tap()
+    for width in [320,375,430]:
+        page.set_viewport_size({'width':width,'height':812})
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        assert checks.first.bounding_box()['height']>=44
+    first.locator('[data-rest]').tap()
+    assert page.inner_text('#clock')=='01:30'
+    finish_timer()
+    assert page.evaluate('tones')==0
+    page.click('#dataTab')
+    assert not page.is_checked('#sound')
+    page.tap('#sound')
+    page.click('#planTab')
+    loads.first.fill('17,5')
+    loads.nth(1).fill('8')
+    checks.first.tap()
+    page.wait_for_function("audioContext?.state==='running'")
+    finish_timer()
+    assert page.evaluate('tones')==1
+    checks.nth(1).tap()
+    assert first.evaluate('d=>d.open')
+    checks.last.tap()
+    assert not first.evaluate('d=>d.open')
+    assert panel.nth(1).evaluate("d=>d.open && d.querySelector('summary')===document.activeElement")
+    assert page.inner_text('#clock')=='01:30'
+    saved()
+    page.reload()
+    page.wait_for_selector('#week')
+    assert not page.is_visible('#timer')
+    assert panel.nth(1).evaluate('d=>d.open')
+    assert page.evaluate('soundEnabled')
+    first.locator('summary').tap()
+    checks.first.tap()
+    assert first.evaluate('d=>d.open') and not page.is_visible('#timer')
+    assert loads.first.input_value()=='17,5'
+    checks.first.tap()
+    page.tap('#stop')
+    page.select_option('#week','3')
+    first.locator('summary').tap()
+    assert '17,5 kg · settimana 1' in first.inner_text()
+    assert loads.first.input_value()==''
+    loads.first.fill('20')
+    first.locator('[data-prev]').tap()
+    assert loads.first.input_value()=='20' and loads.nth(1).input_value()=='8'
+    page.click('#dataTab')
+    page.tap('#sound')
+    page.click('#planTab')
+    page.select_option('#day','2')
+    page.evaluate("""window.starts=[];const originalTimer=startTimer;
+      startTimer=s=>{starts.push(s);originalTimer(s)};void 0""")
+    pair = page.locator('details[data-e=biceps]')
+    pair.locator('summary').tap()
+    parts = pair.locator('[data-field=done]')
+    for i in range(6):
+        parts.nth(i).tap()
+        assert pair.evaluate('d=>d.open')==(i<5)
+        assert page.evaluate('starts.length')==(i+1)//2,(i,page.evaluate('starts'),parts.nth(i).is_checked())
+    finish_timer()
+    assert page.evaluate('tones')==0
+    for day in ['3','4']:
+        page.select_option('#day',day)
+        last = panel.last
+        last.locator('summary').tap()
+        for box in last.locator('[data-field=done]').all():
+            box.tap()
+        assert not last.evaluate('d=>d.open')
+        assert page.input_value('#day')==day and page.evaluate("session().completed===''")
+        first.locator('summary').tap()
+        for box in first.locator('[data-field=done]').all():
+            box.tap()
+        middle = panel.nth(1)
+        assert middle.evaluate('d=>d.open')
+        for box in middle.locator('[data-field=done]').all():
+            box.tap()
+        assert page.evaluate("!state.open && !session().completed")
+    saved()
+    page.reload()
+    page.wait_for_selector('#week')
+    assert page.locator('details[open]').count()==0
+    assert not page.is_visible('#timer')
+    # Riproduzione impedita dal browser. Il conto alla rovescia deve funzionare.
+    page.evaluate('window.AudioContext=window.webkitAudioContext=undefined')
+    page.tap('#dataTab')
+    page.tap('#sound')
+    assert 'non disponibile' in page.inner_text('#soundStatus')
+    page.tap('#planTab')
+    first.locator('summary').tap()
+    first.locator('[data-rest]').tap()
+    assert page.inner_text('#clock')=='01:00'
+    finish_timer()
+    assert page.evaluate('tones')==0
+    page.tap('#finish')
+    saved()
+    page.tap('#histTab')
+    page.locator('[data-load="meso1:3:4"]').tap()
+    assert page.locator('details[open]').count()==0
+    assert 'SESSIONE ARCHIVIATA' in page.inner_text('#plan')
+    assert not errors,errors
+    print(browser.browser_type.name,'OK')
+    browser.close()
+    server.shutdown()
