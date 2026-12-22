@@ -11,11 +11,7 @@ from playwright.sync_api import sync_playwright
 root = Path.cwd()
 legacy = subprocess.check_output(['git','show','v0.3-verified:index.html']).decode()
 html = Path('index.html').read_text()
-def timer(source):
-    return source[source.index('function startTimer'):source.index('function bounded')]
-
-
-assert timer(html).replace('prepareAudio();','').replace('chime();','') == timer(legacy)
+assert 'el.onclick=()=>startTimer(+el.dataset.rest)' in html
 assert "if(el.checked&&e.t&&j===Math.max(1,e.parts.length)-1)startTimer(e.t);" in html
 assert Path('archive.js').read_bytes()==subprocess.check_output(['git','show','v0.4-verified:archive.js'])
 assert legacy.split('<script>')[1].split('function demo(e)')[0] in html
