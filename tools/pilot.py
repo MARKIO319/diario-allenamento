@@ -340,6 +340,9 @@ def scene(name, frame):
         target = Z * 0.69 - 0.01 * X
         camera = V((-2.05, -6, 1.75))
         scale = 2.62
+    shoot(name,frame,target,camera,scale)
+
+def shoot(name,frame,target,camera,scale):
     b.ops.object.camera_add(location=target + camera)
     sc.camera = b.context.object
     sc.camera.rotation_euler = (-camera).to_track_quat("-Z", "Y").to_euler()
@@ -352,6 +355,7 @@ def scene(name, frame):
     b.ops.render.render(write_still=True)
 
 
-args = sys.argv[sys.argv.index("--") + 1 :]
-for f in args[1:]:
-    scene(args[0], int(f))
+if __name__=="__main__":
+    args = sys.argv[sys.argv.index("--") + 1 :]
+    for f in args[1:]:
+        scene(args[0], int(f))
