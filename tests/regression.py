@@ -62,6 +62,9 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     for path in ['manifest.webmanifest','icon-192.png','icon-512.png']:
         shutil.copy(path,site)
     shutil.copytree('media',site/'media',ignore=shutil.ignore_patterns('*.webp'))
+    def baseline(path):
+        (site/path).write_bytes(subprocess.check_output(['git','show','v0.6.1-verified:'+str(path)]))
+    baseline('media/row.gif')
     server = ThreadingHTTPServer(('127.0.0.1',0),Server)
     threading.Thread(target=server.serve_forever,daemon=True).start()
     url = f'http://127.0.0.1:{server.server_port}/diario-allenamento/'
@@ -133,7 +136,8 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     for path in ['media-map.js','index.html','sw.js']:
         (site/path).write_bytes(subprocess.check_output(['git','show','v0.6-published:'+path]))
     for path in Path('media').glob('*.webp'):
-        shutil.copy(path,site/'media')
+        if not path.stem.startswith('row'):
+            baseline(path)
     p.evaluate("async()=> (await navigator.serviceWorker.getRegistration()).update().then(()=>true)")
     p.wait_for_function("async()=>!!(await navigator.serviceWorker.getRegistration()).waiting")
     assert '0.5' in p.inner_text('.footer')
@@ -146,9 +150,11 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     key,n,new_bytes=cache_info()
     assert n==57 and key!=old_cache
     print('Cache 0.5 / 0.6',baseline_bytes,new_bytes)
-    shutil.copytree('variants',site/'variants')
+    (site/'variants').mkdir()
+    for path in Path('variants').glob('curlstand*.webp'):
+        baseline(path)
     for path in ['index.html','sw.js']:
-        shutil.copy(path,site)
+        baseline(path)
     start=time.monotonic()
     p.evaluate("async()=> (await navigator.serviceWorker.getRegistration()).update().then(()=>true)")
     p.wait_for_function("async()=>!!(await navigator.serviceWorker.getRegistration()).waiting")
@@ -162,6 +168,24 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     latest,n,total=cache_info()
     assert n==61 and latest!=key
     print('Cache 0.6.1',total,'delta',total-new_bytes,'secondi',time.monotonic()-start)
+    p.evaluate("localStorage.setItem('meso.demo.model','donna')")
+    for folder in ['media','variants']:
+        shutil.copytree(folder,site/folder,dirs_exist_ok=True)
+    for path in ['index.html','media-map.js','sw.js']:
+        shutil.copy(path,site)
+    start=time.monotonic()
+    p.evaluate("async()=> (await navigator.serviceWorker.getRegistration()).update().then(()=>true)")
+    p.wait_for_function("async()=>!!(await navigator.serviceWorker.getRegistration()).waiting")
+    assert '0.6.1' in p.inner_text('.footer')
+    p.close()
+    wait_active(latest)
+    p=visit('index.html')
+    p.wait_for_function("offlineStatus.textContent.includes('installate')")
+    assert '0.6.2' in p.inner_text('.footer')
+    assert p.evaluate('state')==previous['data'] and p.evaluate('preferred')=='donna'
+    current,n,payload=cache_info()
+    assert n==119 and current!=latest
+    print('Cache 0.6.2',payload,'delta',payload-total,'secondi',time.monotonic()-start)
     p.click('#dataTab')
     restore(p,previous,'completato')
     p.click('#planTab')

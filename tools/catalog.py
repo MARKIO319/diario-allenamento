@@ -19,8 +19,8 @@ pending = {
     "hyper": "Da distinguere panca inclinata e orizzontale e confermare la posizione del disco.",
     "slanci": "Da confermare direzione della diagonale e orientamento rispetto al cavo.",
     "french": "Da confermare attrezzo e presa sulla panca.",
-    "crunchl": "Variante da confermare con la trainer.",
-    "tavolo": "Variante da confermare con la trainer.",
+    "crunchl": "La L indica anche e ginocchia a 90° o gambe tese verticali? Quale tratto si solleva?",
+    "tavolo": "Quali appoggi, quale orientamento del tronco e quali angoli di anche e ginocchia?",
 }
 catalog = {}
 for path in sorted(out.glob("*.gif")):
@@ -35,41 +35,34 @@ for group, parts in dict(
         del catalog[part]
 
 files = {}
-for path in sorted(out.iterdir()):
+for path in sorted([*out.iterdir(), *Path("variants").glob("*.webp")]):
     if path.suffix not in (".gif", ".webp"):
         continue
-    pilot = path.suffix == ".webp"
+    model = path.suffix == ".webp"
+    new = model or path.stem == "row"
     with Image.open(path) as im:
+        for i in range(im.n_frames):
+            im.seek(i)
+            im.load()
         files[path.name] = dict(
             size=list(im.size),
             bytes=path.stat().st_size,
             frames=im.n_frames,
             format=im.format,
             animated=im.n_frames > 1,
-            source=(
-                (
-                    "tools/pilot.py"
-                    if path.stem.split("-")[0] in ("pressa", "side", "deadbug")
-                    else "tools/series.py"
-                )
-                if pilot
-                else "v0.5-verified"
-            ),
+            source="tools/atlas" if new else "v0.5-verified",
             license=(
-                "originale, diritti riservati"
-                if pilot
+                ("render originale da componenti CC0" if model else "schema originale")
+                if new
                 else "preesistente, licenza non verificata"
             ),
             review=(
-                "controllo visivo, da validare con trainer"
-                if pilot
-                else (
-                    "riferimento"
-                    if path.stem == "row"
-                    else "schema in attesa" if path.stem in pending else "fallback"
-                )
+                "variante da chiarire"
+                if path.stem in pending
+                else "controllo visivo, da validare con trainer"
             ),
         )
+assert len(files) == 113
 data = dict(
     exercises=catalog,
     assets=files,
@@ -85,22 +78,32 @@ Path("media-map.js").write_text(
 assert set(catalog) == set(re.findall(r"E\('([^']+)'", plan))
 assert set(sources) == {p.stem for p in out.glob("*.webp") if "-loop" not in p.name}
 rows = [
-    "# Inventario 0.6",
+    "# Inventario 0.6.2",
     "",
-    "Le fonti riguardano la tecnica. I rendering sono originali, con diritti riservati. Le GIF provengono da v0.5-verified, licenza esterna non accertata. Nessuna certificazione professionale. Dimensioni in byte dei file compressi.",
+    "Byte compressi per modalità, posa e ciclo sommati. Le fonti descrivono i gesti generali. Gli angoli specifici seguono la scheda. [Metodo e diritti](ATLANTE.md).",
     "",
-    "| ID | Variante | GIF | WebP posa | WebP ciclo | Stato |",
-    "|---|---|---:|---:|---:|---|",
+    "| ID | Variante | Copertura | Schema 2D | Base 3D | Uomo | Donna | Riferimento o domanda per la trainer |",
+    "|---|---|---|---:|---:|---:|---:|---|",
 ]
-for key in sorted(set(sources) | set(pending) | {"row"}):
+for key in sorted(set(sources) | set(pending)):
 
-    def size(suffix):
-        return files.get(key + suffix, {}).get("bytes", "—")
+    def total(tag):
+        stem = key + tag
+        return (
+            sum(
+                files.get(stem + s, {}).get("bytes", 0) for s in [".webp", "-loop.webp"]
+            )
+            or "—"
+        )
 
-    label = pending.get(key, "Riferimento conservato")
+    gif = files.get(key + ".gif", {}).get("bytes", "—")
     if key in sources:
-        label = f"[3D da validare]({sources[key]})"
+        label = f"[Da validare]({sources[key]})"
+        assert all(total(tag) != "—" for tag in ["", "-uomo", "-donna"])
+    else:
+        label = pending[key]
+    coverage = 4 if key in sources else int(gif != "—")
     rows.append(
-        f"| {key} | {titles[key]} | {size('.gif')} | {size('.webp')} | {size('-loop.webp')} | {label} |"
+        f"| {key} | {titles[key]} | {coverage}/4 | {gif} | {total('')} | {total('-uomo')} | {total('-donna')} | {label} |"
     )
 Path("INVENTARIO.md").write_text("\n".join(rows) + "\n")
