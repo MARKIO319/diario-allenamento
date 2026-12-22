@@ -1,6 +1,6 @@
-const VERSION = '54a4e91071c0eca5';
+const VERSION = 'f8d95e3cb45010a9';
 const ASSETS = {
-  "index.html": "b70af656af2e4d8563b3f1143ca5828b482b287d239b12f1755fa56a8c524f65",
+  "index.html": "85e9f79c39160878f8585382c80bf17df09fe93483bf67ad8f39eb12b2501675",
   "archive.js": "d16538973e3dcfdfbae6875fa71c1c30a260c443d164bb87de6767f46a5312ef",
   "manifest.webmanifest": "b0ce75741f352ae42f24c965472acaaa1f6105d44773c7f7ebd1235e812901cf",
   "icon-192.png": "384710dcd7de3aa1f595223ab914c597d8559fde7fd217be4546512db937e0a9",
@@ -56,7 +56,11 @@ const ASSETS = {
   "media/rdl.webp": "42cfe0e9781343389d18c0bf572cd597113a13833e2d781ff016054c724f1f98",
   "media/side.webp": "675e63cf6f5c35d2ddd68ea5ea49b21d8867f34a036e74d5e33ea27102d539e0",
   "media/y-loop.webp": "0a51a99f6364a0601d989c2e3bc7108d1874b2fc00a992c736c499de8c50918e",
-  "media/y.webp": "86d5366d9e46d89563a2c86a879a189f7880e4b03380f349d80ed27854de987c"
+  "media/y.webp": "86d5366d9e46d89563a2c86a879a189f7880e4b03380f349d80ed27854de987c",
+  "variants/curlstand-uomo.webp": "c9c32ffd1d6894f0d1dc30bb47544371510092d54b345d1b0f731fdcca1a98ba",
+  "variants/curlstand-uomo-loop.webp": "4644987c328b1d5f76a81ca5f56fb21acedc6252436686133fc9d8f5584dc452",
+  "variants/curlstand-donna.webp": "593d00a9403fdbaebf33537de2bd60c2812b1fabfa937aaba11b36ee599ce3b3",
+  "variants/curlstand-donna-loop.webp": "13ba76b4d372a77aec97a4b6e27cf5e2d008b59802ab318de145be7a4393b87b"
 };
 // Worker
 const prefix = 'diario-meso:' + self.registration.scope + ':';

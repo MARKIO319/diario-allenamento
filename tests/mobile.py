@@ -20,6 +20,7 @@ def finish_timer():
 
 
 def saved():
+    page.wait_for_function('!dirty')
     page.evaluate('queue')
     assert not page.evaluate('dirty')
 
@@ -29,6 +30,7 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
     site.mkdir()
     for f in ['index.html','archive.js','media-map.js','sw.js','manifest.webmanifest','icon-192.png','icon-512.png']:
         shutil.copy(f,site)
+    shutil.copytree('variants',site/'variants')
     shutil.copytree('media',site/'media')
     server = ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=tmp))
     Thread(target=server.serve_forever,daemon=True).start()
@@ -78,6 +80,30 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
                 img.evaluate('async i=>{i.loading="eager";await i.decode()}')
                 if ext=='webp':
                     demo=card.locator(f'[data-media="{asset}"]')
+                    if asset=='curlstand':
+                        saved()
+                        before=page.evaluate('state')
+                        for model in ['uomo','donna']:
+                            demo.locator('select').select_option(model)
+                            for suffix in ['','-loop']:
+                                if suffix:
+                                    demo.locator('[data-play]').tap()
+                                assert img.get_attribute('src')==f'variants/curlstand-{model}{suffix}.webp'
+                                print(model,suffix,'decode ms',img.evaluate('async i=>{const t=performance.now();await i.decode();return performance.now()-t}'))
+                            assert card.locator('[data-media=curlincline] img').get_attribute('src')=='media/curlincline.webp'
+                        assert page.evaluate('state')==before
+                        page.reload()
+                        page.wait_for_selector('#week')
+                        assert demo.locator('select').input_value()=='donna'
+                        assert img.get_attribute('src')=='variants/curlstand-donna.webp'
+                        img.evaluate("i=>i.dispatchEvent(new Event('error'))")
+                        page.wait_for_selector('img[src="media/curlstand.webp"]')
+                        page.tap('#dataTab')
+                        assert page.input_value('#data [data-model]')=='donna'
+                        page.select_option('#data [data-model]','standard')
+                        page.tap('#planTab')
+                        assert demo.locator('select').input_value()=='standard'
+                        assert page.evaluate('state')==before
                     play=demo.locator('[data-play]')
                     if asset in ('side','plank'):
                         assert not play.count()
@@ -120,6 +146,9 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
     page.wait_for_function("audioContext?.state==='running'")
     finish_timer()
     assert page.evaluate('tones')==1
+    page.evaluate('startTimer(4)')
+    page.wait_for_function("timer.classList.contains('hidden')")
+    assert page.evaluate('tones')==5
     checks.nth(1).tap()
     assert first.evaluate('d=>d.open')
     checks.last.tap()
