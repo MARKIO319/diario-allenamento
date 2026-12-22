@@ -18,7 +18,7 @@ def timer(source):
 assert timer(html).replace('prepareAudio();','').replace('chime();','') == timer(legacy)
 assert "if(el.checked&&e.t&&j===Math.max(1,e.parts.length)-1)startTimer(e.t);" in html
 assert Path('archive.js').read_bytes()==subprocess.check_output(['git','show','v0.4-verified:archive.js'])
-assert legacy.split('<script>')[1].split('function esc')[0] in html
+assert legacy.split('<script>')[1].split('function demo(e)')[0] in html
 
 
 class Server(SimpleHTTPRequestHandler):
@@ -64,7 +64,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
         (site/path).write_bytes(subprocess.check_output(['git','show','v0.3-verified:'+path]))
     for path in ['manifest.webmanifest','icon-192.png','icon-512.png']:
         shutil.copy(path,site)
-    shutil.copytree('media',site/'media')
+    shutil.copytree('media',site/'media',ignore=shutil.ignore_patterns('*.webp'))
     server = ThreadingHTTPServer(('127.0.0.1',0),Server)
     threading.Thread(target=server.serve_forever,daemon=True).start()
     url = f'http://127.0.0.1:{server.server_port}/diario-allenamento/'
@@ -112,7 +112,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     assert previous['schema']==2
     old_cache = p.evaluate('caches.keys().then(keys=>keys.find(k=>k.startsWith("diario-meso:")))')
     for path in ['archive.js','index.html','sw.js']:
-        shutil.copy(path,site)
+        (site/path).write_bytes(subprocess.check_output(['git','show','v0.5-verified:'+path]))
     p.evaluate("async()=> (await navigator.serviceWorker.getRegistration()).update().then(()=>true)")
     p.wait_for_function("async()=>!!(await navigator.serviceWorker.getRegistration()).waiting")
     assert '0.4' in p.inner_text('.footer')
@@ -123,6 +123,32 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     assert '0.5' in p.inner_text('.footer')
     assert p.evaluate('db.version')==2
     assert p.evaluate('state')==previous['data']
+    # Aggiornamento a cache vuota per la nuova versione, con la 0.5 attiva.
+    def cache_info():
+        return p.evaluate("""async()=>{
+          const key=(await caches.keys()).find(k=>k.startsWith('diario-meso:'));
+          const c=await caches.open(key), paths=await c.keys();
+          const sizes=await Promise.all(paths.map(async r=>(await (await c.match(r)).arrayBuffer()).byteLength));
+          return [key,paths.length,sizes.reduce((a,b)=>a+b,0)]
+        }""")
+    old_cache,n,baseline_bytes=cache_info()
+    assert n==28
+    for path in ['media-map.js','index.html','sw.js']:
+        shutil.copy(path,site)
+    for path in Path('media').glob('*.webp'):
+        shutil.copy(path,site/'media')
+    p.evaluate("async()=> (await navigator.serviceWorker.getRegistration()).update().then(()=>true)")
+    p.wait_for_function("async()=>!!(await navigator.serviceWorker.getRegistration()).waiting")
+    assert '0.5' in p.inner_text('.footer')
+    p.close()
+    wait_active(old_cache)
+    p=visit('index.html')
+    p.wait_for_function("offlineStatus.textContent.includes('installate')")
+    assert '0.6' in p.inner_text('.footer')
+    assert p.evaluate('state')==previous['data']
+    key,n,new_bytes=cache_info()
+    assert n==34 and key!=old_cache
+    print('Cache 0.5 / 0.6',baseline_bytes,new_bytes)
     p.click('#dataTab')
     restore(p,previous,'completato')
     p.click('#planTab')

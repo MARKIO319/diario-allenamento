@@ -1,6 +1,6 @@
-const VERSION = '5ded3182c1d1c1e7';
+const VERSION = '38539aace7bde997';
 const ASSETS = {
-  "index.html": "c40ed2d9ec827588e1f8bd320b7d54b45df5631e3d0507444412c4ae381f7b82",
+  "index.html": "12bff9f4a647bcfa4e351cb26b5d382a09f677026c12aa8b56fdfa699a0e2380",
   "archive.js": "d16538973e3dcfdfbae6875fa71c1c30a260c443d164bb87de6767f46a5312ef",
   "manifest.webmanifest": "b0ce75741f352ae42f24c965472acaaa1f6105d44773c7f7ebd1235e812901cf",
   "icon-192.png": "384710dcd7de3aa1f595223ab914c597d8559fde7fd217be4546512db937e0a9",
@@ -27,7 +27,13 @@ const ASSETS = {
   "media/shoulder.gif": "375ebf00027c1b59957f78caa0ccf34d291c838d86bbaf0c87321c188f073c0a",
   "media/side.gif": "e9de947aaa254be35f87af1b04996223803357318bc9b3cc8d24519aa7267969",
   "media/slanci.gif": "9dc137cfcbcf2ccd5697c7657e0cad613647a91e21718416a3b88ae8135283d0",
-  "media/y.gif": "00738ffe54bd5a524bfa1c41bbf8817394b5f033fa834dac1e94bd783683d69a"
+  "media/y.gif": "00738ffe54bd5a524bfa1c41bbf8817394b5f033fa834dac1e94bd783683d69a",
+  "media-map.js": "c0c53b1785f3ae7790b7f236b73270b9598de29792559078ac5b8880173537f3",
+  "media/deadbug-loop.webp": "0461c47aa26030a342dd3784724b4f0d012bc1478342e64ffa411b135bac62c8",
+  "media/deadbug.webp": "61a30910e424e9c1763c378025d967b46fbddca921881fdbff35280205c70546",
+  "media/pressa-loop.webp": "777d0b2bed9bed2c5c10a09d2db46d2f8123487d9bea619874748260df918994",
+  "media/pressa.webp": "169788066ab68962f51da7a2d2350166923b7684adc76a132b4943e8dcb1a6cb",
+  "media/side.webp": "675e63cf6f5c35d2ddd68ea5ea49b21d8867f34a036e74d5e33ea27102d539e0"
 };
 // Worker
 const prefix = 'diario-meso:' + self.registration.scope + ':';

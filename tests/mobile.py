@@ -28,7 +28,7 @@ def saved():
 with TemporaryDirectory() as tmp, sync_playwright() as pw:
     site = Path(tmp)/'diario-allenamento'
     site.mkdir()
-    for f in ['index.html','archive.js','sw.js','manifest.webmanifest','icon-192.png','icon-512.png']:
+    for f in ['index.html','archive.js','media-map.js','sw.js','manifest.webmanifest','icon-192.png','icon-512.png']:
         shutil.copy(f,site)
     shutil.copytree('media',site/'media')
     server = ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=tmp))
@@ -55,6 +55,40 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
         context.set_offline(True)
     page.goto(url+'index.html')
     page.wait_for_selector('#week')
+    page.emulate_media(reduced_motion='reduce')
+    seen=set()
+    for day in range(5):
+        page.select_option('#day',str(day))
+        for card in page.locator('details[data-e]').all():
+            key=card.get_attribute('data-e')
+            expected={'hip1':['hip'],'hip3':['hip'],'crunchl':[],'tavolo':[],
+                      'biceps':['curlstand','curlincline'],'triceps':['french','pushdown']}.get(key,[key])
+            assert card.locator('.demo').evaluate_all('cards=>cards.map(c=>c.dataset.media)')==expected
+            card.locator('summary').click()
+            for img,asset in zip(card.locator('.demo img').all(),expected,strict=True):
+                seen.add(asset)
+                ext='webp' if asset in ('pressa','deadbug','side') else 'gif'
+                assert img.get_attribute('src')==f'media/{asset}.{ext}'
+                img.evaluate('async i=>{i.loading="eager";await i.decode()}')
+                if ext=='webp':
+                    play=card.locator('[data-play]')
+                    if asset=='side':
+                        assert not play.count()
+                    else:
+                        play.tap()
+                        assert img.get_attribute('src')==f'media/{asset}-loop.webp'
+                        img.evaluate('async i=>await i.decode()')
+                        play.tap()
+                        assert img.get_attribute('src')==f'media/{asset}.webp'
+                    card.locator('[data-switch]').tap()
+                    assert img.get_attribute('src')==f'media/{asset}.gif'
+                    img.evaluate('async i=>await i.decode()')
+                    card.locator('[data-switch]').tap()
+            card.locator('summary').click()
+        saved()
+    assert seen=={path.stem for path in Path('media').glob('*.gif')}
+    page.select_option('#day','0')
+    page.wait_for_function('!state.open')
     panel = page.locator('#exerciseList details')
     first = panel.first
     checks = first.locator('[data-field=done]')
