@@ -1,6 +1,24 @@
 # Diario Allenamento · Registro
 
-## 0.6.2 · revisione su dev/v0.6.2
+## 0.6.3 · sviluppo su dev/v0.6.3
+
+Checkpoint v0.6.2-published sul merge bd8d1d1cb783b019b249cf0cd93b35b878c13070. [PR #5 integrata](https://github.com/MARKIO319/diario-allenamento/pull/5) e [deploy 0.6.2](https://github.com/MARKIO319/diario-allenamento/actions/runs/51186382948). Dopo la prova l’utente ha richiesto di ripristinare l’aspetto del curl in palestra e mantenere la selezione soltanto in Dati. Nessuna attestazione di collaudo completo della 0.6.2.
+
+- 592bbd9 ripristina i quattro WebP del curl in piedi Uomo e Donna dal tag v0.6.1-verified. [Confronto prima e dopo](confronto-063.jpg) con rematore e plank. 8344781 salva la prima tranche in palestra e gli strumenti di rendering.
+- Dati → Dimostrazioni governa l’intera scheda. La chiave meso.demo.model resta invariata. Le chiavi per singolo movimento sono ignorate e rimangono intatte. In assenza o errore del file scelto si prova Base 3D, poi Schema 2D, poi le sole istruzioni. La preferenza resta invariata. Nessuna selezione nelle schede.
+- Completati i render della palestra con 4156ac7 e a4c78fb (Uomo), 0a8cb47 (Donna) e 4b8628f (Base 3D). [Tavola delle quattro modalità](atlante-063.jpg) · [Licenze, metodo e limiti](ATLANTE.md) · [Inventario e domande per la trainer](INVENTARIO.md). Sedici movimenti con quattro modalità. Le sette varianti incerte conservano lo schema. Crunch L e Tavolo isometrico restano senza immagini.
+- Verificati da Git i file del curl originale e l’invarianza di programmazione, timer, 23 GIF, archivio e manifest installabile. Controllati UTF-8 e diff, pacchetto CC0 e 119 impronte SHA-256. Ispezionati partenza, flessione, estremo e ritorno delle sequenze rigenerate. Corretto il contrasto del disco e liberata la vista degli appoggi a terra. Verificati tutti i fotogrammi codificati. Le immagini restano dimostrazioni da valutare con la trainer.
+- [PR #6](https://github.com/MARKIO319/diario-allenamento/pull/6) in bozza. Prove con soli dati sintetici dalla radice e da index.html, su viewport mobile. Superati tests/regression.py (Chromium), tests/mobile.py e tests/mobile.py webkit (Linux). Aggiornamenti dalla 0.3 fino alla 0.6.3 inclusa la 0.6.2 pubblicata. Verificate preferenze precedenti, 113 media offline a server spento, associazione delle schede, errori di caricamento simulati, timer, backup e ripristino, recupero, scritture concorrenti e aggiornamento corrotto. Provato anche un catalogo parziale in Chromium rimuovendo progressivamente le voci del rematore dalla sola memoria della pagina di test.
+- Cache di 5.294.086 byte, in calo di 2.632.320 byte (33,2%). Durante il cambio le due cache possono occupare 13.220.492 byte più metadati. Prova locale Chromium a freddo con scheda pronta in 1,26 s e cache completa in 2,71 s. Aggiornamento in 2,49 s nella regressione. Attesa offline di img.decode() al 95° percentile di 5 ms in Chromium e 331 ms in WebKit. La decodifica su WebKit e la minore cadenza delle nuove animazioni richiedono verifica sul telefono. Nessuna prova fisica della 0.6.3 e nessun rilascio.
+
+### Collaudo iPhone dopo eventuale autorizzazione
+
+1. Esportare prima un backup in File. Aggiornare dall’icona senza disinstallare. Controllare versione, storico, carichi e preferenza globale.
+2. In Dati → Dimostrazioni alternare Uomo e Donna. Controllare Giorno 3 → Superserie bicipiti e Giorno 2 → Rematore panca 32°. Verificare che nella scheda non ci siano selettori e che dopo la riapertura resti la scelta generale.
+3. Dopo la conferma offline provare in modalità aereo Base 3D, Schema 2D, dead bug e plank. Verificare lo schema della French press e le sole istruzioni per Crunch L e Tavolo isometrico.
+4. Controllare ritardi e fluidità, timer manuale e automatico, con e senza suono, ed esportare il nuovo backup locale.
+
+## 0.6.2 · registro storico prima del rilascio
 
 Base 4f508045c2b31b068b390c4cd31c722a04b50ad8, tag v0.6.1-verified. [PR #4 integrata](https://github.com/MARKIO319/diario-allenamento/pull/4) e [deploy 0.6.1](https://github.com/MARKIO319/diario-allenamento/actions/runs/51180822886). L’utente ha confermato bip con audio attivo e silenzio con audio spento, funzionamento di backup e ripristino e valutazione positiva del pilot con richiesta di uniformare i modelli. Nessuna attestazione di altri test fisici.
 

@@ -63,80 +63,90 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
     seen=set()
     times=[]
     decoded=set()
-    for day in range(5):
-        page.select_option('#day',str(day))
-        for card in page.locator('details[data-e]').all():
-            key=card.get_attribute('data-e')
-            expected={'hip1':['hip'],'hip3':['hip'],'crunchl':[],'tavolo':[],
-                      'biceps':['curlstand','curlincline'],'triceps':['french','pushdown']}.get(key,[key])
-            assert card.locator('.demo').evaluate_all('cards=>cards.map(c=>c.dataset.media)')==expected
-            card.locator('summary').click()
-            for img,asset in zip(card.locator('.demo img').all(),expected,strict=True):
-                seen.add(asset)
-                demo=card.locator(f'[data-media="{asset}"]')
-                picker=demo.locator('select')
-                play=demo.locator('[data-play]')
-                static=asset in ('plank','side')
-                assert picker.count()==int(asset in models)
-                assert play.count()==int(not static)
-                img.evaluate("i=>i.loading='eager'")
-                def verify(path):
-                    assert img.get_attribute('src')==path,(asset,path,img.get_attribute('src'))
-                    duration=img.evaluate("""async i=>{const t=performance.now();await i.decode();
-                        if(!i.naturalWidth)throw Error(i.src);return performance.now()-t}""")
-                    decoded.add(path)
-                    times.append(duration)
-                if asset in models:
-                    assert picker.input_value()==''
-                    saved()
-                    before=page.evaluate('state')
-                    for choice in ['standard','uomo','donna']:
+    def choose(value):
+        page.tap('#dataTab')
+        picker=page.locator('#data [data-model]')
+        assert picker.locator('option').all_text_contents()==['Base 3D','Uomo','Donna','Schema 2D']
+        picker.select_option(value)
+        page.tap('#planTab')
+        assert not page.locator('#plan [data-model]').count()
+
+    for choice in ['standard','uomo','donna','gif']:
+        choose(choice)
+        for day in range(5):
+            page.select_option('#day',str(day))
+            for card in page.locator('details[data-e]').all():
+                key=card.get_attribute('data-e')
+                expected={'hip1':['hip'],'hip3':['hip'],'crunchl':[],'tavolo':[],
+                          'biceps':['curlstand','curlincline'],'triceps':['french','pushdown']}.get(key,[key])
+                assert card.locator('.demo').evaluate_all('cards=>cards.map(c=>c.dataset.media)')==expected
+                assert not card.locator('select').count()
+                if not expected:
+                    assert not card.locator('img').count()
+                    continue
+                card.locator('summary').click()
+                page.wait_for_function('key=>state.open===key',arg=key)
+                for asset in expected:
+                    seen.add(asset)
+                    demo=card.locator(f'[data-media="{asset}"]')
+                    img=demo.locator('img')
+                    play=demo.locator('[data-play]')
+                    static=asset in ('plank','side')
+                    assert play.count()==int(not static)
+                    img.evaluate("i=>i.loading='eager'")
+                    def verify(path):
+                        assert img.get_attribute('src')==path,(asset,path,img.get_attribute('src'))
+                        duration=img.evaluate("""async i=>{const t=performance.now();await i.decode();
+                            if(!i.naturalWidth)throw Error(i.src);return performance.now()-t}""")
+                        decoded.add(path)
+                        times.append(duration)
+                    if asset in models and choice!='gif':
                         prefix='media/'+asset if choice=='standard' else f'variants/{asset}-{choice}'
-                        picker.select_option(choice)
                         verify(prefix+'.webp')
                         if not static:
                             play.tap()
                             verify(prefix+'-loop.webp')
                             play.tap()
                             verify(prefix+'.webp')
-                    if asset=='curlstand':
+                    else:
+                        if asset not in models:
+                            assert 'da confermare' in demo.locator('[data-caption]').inner_text()
+                        if not static:
+                            assert not img.is_visible()
+                            play.tap()
+                        verify('media/'+asset+'.gif')
+                        if not static:
+                            play.tap()
+                            assert not img.is_visible()
+                    if asset=='curlstand' and choice=='donna':
+                        saved()
+                        before=page.evaluate('state')
+                        page.evaluate("localStorage.setItem('meso.demo.model.curlstand','uomo')")
                         page.reload()
                         page.wait_for_selector('#week')
-                        assert picker.input_value()=='donna'
                         verify('variants/curlstand-donna.webp')
-                        img.evaluate("i=>i.dispatchEvent(new Event('error'))")
+                        assert card.locator('[data-media=curlincline] img').get_attribute('src')=='variants/curlincline-donna.webp'
+                        fail="i=>i.dispatchEvent(new Event('error'))"
+                        img.evaluate(fail)
                         verify('media/curlstand.webp')
                         assert 'Base 3D' in demo.locator('[data-caption]').inner_text()
-                        page.tap('#dataTab')
-                        page.select_option('#data [data-model]','uomo')
-                        page.tap('#planTab')
-                        assert picker.input_value()=='donna'
-                        assert card.locator('[data-media=curlincline] img').get_attribute('src')=='variants/curlincline-uomo.webp'
-                        picker.select_option('')
+                        img.evaluate(fail)
+                        play.tap()
+                        verify('media/curlstand.gif')
+                        img.evaluate(fail)
+                        assert not img.is_visible() and not play.is_visible()
+                        assert 'istruzioni' in demo.locator('[data-caption]').inner_text()
+                        assert page.evaluate('preferred')=='donna'
+                        choose('uomo')
                         verify('variants/curlstand-uomo.webp')
-                        page.reload()
-                        page.wait_for_selector('#week')
-                        verify('variants/curlstand-uomo.webp')
-                        page.tap('#dataTab')
-                        page.select_option('#data [data-model]','standard')
-                        page.tap('#planTab')
-                    assert page.evaluate('state')==before
-                    picker.select_option('gif')
-                else:
-                    assert 'da confermare' in demo.locator('[data-caption]').inner_text()
-                if not static:
-                    assert not img.is_visible()
-                    play.tap()
-                verify('media/'+asset+'.gif')
-                if not static:
-                    play.tap()
-                    assert not img.is_visible()
-                if asset in models:
-                    picker.select_option('')
-            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-            card.locator('summary').click()
-            page.wait_for_function("!state.open")
-        saved()
+                        choose('donna')
+                        verify('variants/curlstand-donna.webp')
+                        assert page.evaluate('state')==before
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                card.locator('summary').click()
+                page.wait_for_function("!state.open")
+            saved()
+    choose('standard')
     assert decoded=={str(p) for d in ['variants','media'] for p in Path(d).iterdir() if p.suffix in ('.gif','.webp')}
     print('Decodifica offline',len(decoded),'p95 ms',sorted(times)[int(len(times)*.95)],'max',max(times))
     assert seen=={path.stem for path in Path('media').glob('*.gif')}

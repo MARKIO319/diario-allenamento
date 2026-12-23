@@ -74,11 +74,11 @@ const mediaMap = {
   "assets": {
     "abductor-loop.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 199222,
-      "frames": 64,
+      "bytes": 69816,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -100,10 +100,10 @@ const mediaMap = {
     },
     "abductor.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 5874,
+      "bytes": 6116,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -113,11 +113,11 @@ const mediaMap = {
     },
     "adductor-loop.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 193766,
-      "frames": 64,
+      "bytes": 70130,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -139,10 +139,10 @@ const mediaMap = {
     },
     "adductor.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 6900,
+      "bytes": 6800,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -152,11 +152,11 @@ const mediaMap = {
     },
     "affondi-loop.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 219630,
-      "frames": 64,
+      "bytes": 104140,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -178,10 +178,10 @@ const mediaMap = {
     },
     "affondi.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 3772,
+      "bytes": 4120,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -191,11 +191,11 @@ const mediaMap = {
     },
     "crunch-loop.webp": {
       "size": [
-        480,
-        300
+        440,
+        308
       ],
-      "bytes": 119680,
-      "frames": 64,
+      "bytes": 97884,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -217,10 +217,10 @@ const mediaMap = {
     },
     "crunch.webp": {
       "size": [
-        480,
-        300
+        440,
+        308
       ],
-      "bytes": 5908,
+      "bytes": 9996,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -230,11 +230,11 @@ const mediaMap = {
     },
     "curlincline-loop.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 85822,
-      "frames": 64,
+      "bytes": 86808,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -256,10 +256,10 @@ const mediaMap = {
     },
     "curlincline.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 7084,
+      "bytes": 9058,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -269,11 +269,11 @@ const mediaMap = {
     },
     "curlleg-loop.webp": {
       "size": [
-        456,
-        366
+        440,
+        308
       ],
-      "bytes": 84208,
-      "frames": 64,
+      "bytes": 74664,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -295,10 +295,10 @@ const mediaMap = {
     },
     "curlleg.webp": {
       "size": [
-        456,
-        366
+        440,
+        308
       ],
-      "bytes": 7510,
+      "bytes": 9664,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -308,11 +308,11 @@ const mediaMap = {
     },
     "curlstand-loop.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 96140,
-      "frames": 64,
+      "bytes": 63512,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -334,10 +334,10 @@ const mediaMap = {
     },
     "curlstand.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 4250,
+      "bytes": 7326,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -347,11 +347,11 @@ const mediaMap = {
     },
     "deadbug-loop.webp": {
       "size": [
-        480,
-        300
+        440,
+        308
       ],
-      "bytes": 222098,
-      "frames": 128,
+      "bytes": 229844,
+      "frames": 64,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -373,10 +373,10 @@ const mediaMap = {
     },
     "deadbug.webp": {
       "size": [
-        480,
-        300
+        440,
+        308
       ],
-      "bytes": 4986,
+      "bytes": 10272,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -438,11 +438,11 @@ const mediaMap = {
     },
     "laterali-loop.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 134582,
-      "frames": 64,
+      "bytes": 74268,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -464,10 +464,10 @@ const mediaMap = {
     },
     "laterali.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 4550,
+      "bytes": 5100,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -490,10 +490,10 @@ const mediaMap = {
     },
     "plank.webp": {
       "size": [
-        480,
-        300
+        440,
+        308
       ],
-      "bytes": 5452,
+      "bytes": 11930,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -503,11 +503,11 @@ const mediaMap = {
     },
     "pressa-loop.webp": {
       "size": [
-        480,
-        300
+        440,
+        308
       ],
-      "bytes": 217138,
-      "frames": 64,
+      "bytes": 118998,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -529,10 +529,10 @@ const mediaMap = {
     },
     "pressa.webp": {
       "size": [
-        480,
-        300
+        440,
+        308
       ],
-      "bytes": 12026,
+      "bytes": 9318,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -555,11 +555,11 @@ const mediaMap = {
     },
     "pushdown-loop.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 111420,
-      "frames": 64,
+      "bytes": 58598,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -581,10 +581,10 @@ const mediaMap = {
     },
     "pushdown.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 5460,
+      "bytes": 5564,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -594,11 +594,11 @@ const mediaMap = {
     },
     "rdl-loop.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 188534,
-      "frames": 64,
+      "bytes": 83346,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -620,10 +620,10 @@ const mediaMap = {
     },
     "rdl.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 4016,
+      "bytes": 5882,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -633,11 +633,11 @@ const mediaMap = {
     },
     "row-loop.webp": {
       "size": [
-        456,
-        366
+        440,
+        308
       ],
-      "bytes": 134526,
-      "frames": 64,
+      "bytes": 64814,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -659,10 +659,10 @@ const mediaMap = {
     },
     "row.webp": {
       "size": [
-        456,
-        366
+        440,
+        308
       ],
-      "bytes": 7104,
+      "bytes": 6256,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -698,10 +698,10 @@ const mediaMap = {
     },
     "side.webp": {
       "size": [
-        480,
-        300
+        440,
+        308
       ],
-      "bytes": 5796,
+      "bytes": 10374,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -724,11 +724,11 @@ const mediaMap = {
     },
     "y-loop.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 102184,
-      "frames": 64,
+      "bytes": 66462,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -750,10 +750,10 @@ const mediaMap = {
     },
     "y.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 5334,
+      "bytes": 5560,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -763,11 +763,11 @@ const mediaMap = {
     },
     "abductor-donna-loop.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 208384,
-      "frames": 64,
+      "bytes": 72754,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -776,10 +776,10 @@ const mediaMap = {
     },
     "abductor-donna.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 6336,
+      "bytes": 6382,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -789,11 +789,11 @@ const mediaMap = {
     },
     "abductor-uomo-loop.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 202038,
-      "frames": 64,
+      "bytes": 72724,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -802,10 +802,10 @@ const mediaMap = {
     },
     "abductor-uomo.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 6362,
+      "bytes": 6676,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -815,11 +815,11 @@ const mediaMap = {
     },
     "adductor-donna-loop.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 199688,
-      "frames": 64,
+      "bytes": 75130,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -828,10 +828,10 @@ const mediaMap = {
     },
     "adductor-donna.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 7292,
+      "bytes": 6960,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -841,11 +841,11 @@ const mediaMap = {
     },
     "adductor-uomo-loop.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 196516,
-      "frames": 64,
+      "bytes": 73612,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -854,10 +854,10 @@ const mediaMap = {
     },
     "adductor-uomo.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 7360,
+      "bytes": 7088,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -867,11 +867,11 @@ const mediaMap = {
     },
     "affondi-donna-loop.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 240216,
-      "frames": 64,
+      "bytes": 114338,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -880,10 +880,10 @@ const mediaMap = {
     },
     "affondi-donna.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 4344,
+      "bytes": 4526,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -893,11 +893,11 @@ const mediaMap = {
     },
     "affondi-uomo-loop.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 239066,
-      "frames": 64,
+      "bytes": 103940,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -906,476 +906,8 @@ const mediaMap = {
     },
     "affondi-uomo.webp": {
       "size": [
-        396,
-        456
-      ],
-      "bytes": 4312,
-      "frames": 1,
-      "format": "WEBP",
-      "animated": false,
-      "source": "tools/atlas",
-      "license": "render originale da componenti CC0",
-      "review": "controllo visivo, da validare con trainer"
-    },
-    "crunch-donna-loop.webp": {
-      "size": [
-        480,
-        300
-      ],
-      "bytes": 136666,
-      "frames": 64,
-      "format": "WEBP",
-      "animated": true,
-      "source": "tools/atlas",
-      "license": "render originale da componenti CC0",
-      "review": "controllo visivo, da validare con trainer"
-    },
-    "crunch-donna.webp": {
-      "size": [
-        480,
-        300
-      ],
-      "bytes": 6236,
-      "frames": 1,
-      "format": "WEBP",
-      "animated": false,
-      "source": "tools/atlas",
-      "license": "render originale da componenti CC0",
-      "review": "controllo visivo, da validare con trainer"
-    },
-    "crunch-uomo-loop.webp": {
-      "size": [
-        480,
-        300
-      ],
-      "bytes": 145670,
-      "frames": 64,
-      "format": "WEBP",
-      "animated": true,
-      "source": "tools/atlas",
-      "license": "render originale da componenti CC0",
-      "review": "controllo visivo, da validare con trainer"
-    },
-    "crunch-uomo.webp": {
-      "size": [
-        480,
-        300
-      ],
-      "bytes": 6624,
-      "frames": 1,
-      "format": "WEBP",
-      "animated": false,
-      "source": "tools/atlas",
-      "license": "render originale da componenti CC0",
-      "review": "controllo visivo, da validare con trainer"
-    },
-    "curlincline-donna-loop.webp": {
-      "size": [
-        396,
-        456
-      ],
-      "bytes": 91230,
-      "frames": 64,
-      "format": "WEBP",
-      "animated": true,
-      "source": "tools/atlas",
-      "license": "render originale da componenti CC0",
-      "review": "controllo visivo, da validare con trainer"
-    },
-    "curlincline-donna.webp": {
-      "size": [
-        396,
-        456
-      ],
-      "bytes": 7404,
-      "frames": 1,
-      "format": "WEBP",
-      "animated": false,
-      "source": "tools/atlas",
-      "license": "render originale da componenti CC0",
-      "review": "controllo visivo, da validare con trainer"
-    },
-    "curlincline-uomo-loop.webp": {
-      "size": [
-        396,
-        456
-      ],
-      "bytes": 91794,
-      "frames": 64,
-      "format": "WEBP",
-      "animated": true,
-      "source": "tools/atlas",
-      "license": "render originale da componenti CC0",
-      "review": "controllo visivo, da validare con trainer"
-    },
-    "curlincline-uomo.webp": {
-      "size": [
-        396,
-        456
-      ],
-      "bytes": 7598,
-      "frames": 1,
-      "format": "WEBP",
-      "animated": false,
-      "source": "tools/atlas",
-      "license": "render originale da componenti CC0",
-      "review": "controllo visivo, da validare con trainer"
-    },
-    "curlleg-donna-loop.webp": {
-      "size": [
-        456,
-        366
-      ],
-      "bytes": 82752,
-      "frames": 64,
-      "format": "WEBP",
-      "animated": true,
-      "source": "tools/atlas",
-      "license": "render originale da componenti CC0",
-      "review": "controllo visivo, da validare con trainer"
-    },
-    "curlleg-donna.webp": {
-      "size": [
-        456,
-        366
-      ],
-      "bytes": 7956,
-      "frames": 1,
-      "format": "WEBP",
-      "animated": false,
-      "source": "tools/atlas",
-      "license": "render originale da componenti CC0",
-      "review": "controllo visivo, da validare con trainer"
-    },
-    "curlleg-uomo-loop.webp": {
-      "size": [
-        456,
-        366
-      ],
-      "bytes": 87296,
-      "frames": 64,
-      "format": "WEBP",
-      "animated": true,
-      "source": "tools/atlas",
-      "license": "render originale da componenti CC0",
-      "review": "controllo visivo, da validare con trainer"
-    },
-    "curlleg-uomo.webp": {
-      "size": [
-        456,
-        366
-      ],
-      "bytes": 7768,
-      "frames": 1,
-      "format": "WEBP",
-      "animated": false,
-      "source": "tools/atlas",
-      "license": "render originale da componenti CC0",
-      "review": "controllo visivo, da validare con trainer"
-    },
-    "curlstand-donna-loop.webp": {
-      "size": [
-        396,
-        456
-      ],
-      "bytes": 106542,
-      "frames": 64,
-      "format": "WEBP",
-      "animated": true,
-      "source": "tools/atlas",
-      "license": "render originale da componenti CC0",
-      "review": "controllo visivo, da validare con trainer"
-    },
-    "curlstand-donna.webp": {
-      "size": [
-        396,
-        456
-      ],
-      "bytes": 4748,
-      "frames": 1,
-      "format": "WEBP",
-      "animated": false,
-      "source": "tools/atlas",
-      "license": "render originale da componenti CC0",
-      "review": "controllo visivo, da validare con trainer"
-    },
-    "curlstand-uomo-loop.webp": {
-      "size": [
-        396,
-        456
-      ],
-      "bytes": 106250,
-      "frames": 64,
-      "format": "WEBP",
-      "animated": true,
-      "source": "tools/atlas",
-      "license": "render originale da componenti CC0",
-      "review": "controllo visivo, da validare con trainer"
-    },
-    "curlstand-uomo.webp": {
-      "size": [
-        396,
-        456
-      ],
-      "bytes": 4618,
-      "frames": 1,
-      "format": "WEBP",
-      "animated": false,
-      "source": "tools/atlas",
-      "license": "render originale da componenti CC0",
-      "review": "controllo visivo, da validare con trainer"
-    },
-    "deadbug-donna-loop.webp": {
-      "size": [
-        480,
-        300
-      ],
-      "bytes": 240042,
-      "frames": 128,
-      "format": "WEBP",
-      "animated": true,
-      "source": "tools/atlas",
-      "license": "render originale da componenti CC0",
-      "review": "controllo visivo, da validare con trainer"
-    },
-    "deadbug-donna.webp": {
-      "size": [
-        480,
-        300
-      ],
-      "bytes": 5712,
-      "frames": 1,
-      "format": "WEBP",
-      "animated": false,
-      "source": "tools/atlas",
-      "license": "render originale da componenti CC0",
-      "review": "controllo visivo, da validare con trainer"
-    },
-    "deadbug-uomo-loop.webp": {
-      "size": [
-        480,
-        300
-      ],
-      "bytes": 247060,
-      "frames": 128,
-      "format": "WEBP",
-      "animated": true,
-      "source": "tools/atlas",
-      "license": "render originale da componenti CC0",
-      "review": "controllo visivo, da validare con trainer"
-    },
-    "deadbug-uomo.webp": {
-      "size": [
-        480,
-        300
-      ],
-      "bytes": 5436,
-      "frames": 1,
-      "format": "WEBP",
-      "animated": false,
-      "source": "tools/atlas",
-      "license": "render originale da componenti CC0",
-      "review": "controllo visivo, da validare con trainer"
-    },
-    "laterali-donna-loop.webp": {
-      "size": [
-        396,
-        456
-      ],
-      "bytes": 145398,
-      "frames": 64,
-      "format": "WEBP",
-      "animated": true,
-      "source": "tools/atlas",
-      "license": "render originale da componenti CC0",
-      "review": "controllo visivo, da validare con trainer"
-    },
-    "laterali-donna.webp": {
-      "size": [
-        396,
-        456
-      ],
-      "bytes": 4864,
-      "frames": 1,
-      "format": "WEBP",
-      "animated": false,
-      "source": "tools/atlas",
-      "license": "render originale da componenti CC0",
-      "review": "controllo visivo, da validare con trainer"
-    },
-    "laterali-uomo-loop.webp": {
-      "size": [
-        396,
-        456
-      ],
-      "bytes": 147848,
-      "frames": 64,
-      "format": "WEBP",
-      "animated": true,
-      "source": "tools/atlas",
-      "license": "render originale da componenti CC0",
-      "review": "controllo visivo, da validare con trainer"
-    },
-    "laterali-uomo.webp": {
-      "size": [
-        396,
-        456
-      ],
-      "bytes": 4978,
-      "frames": 1,
-      "format": "WEBP",
-      "animated": false,
-      "source": "tools/atlas",
-      "license": "render originale da componenti CC0",
-      "review": "controllo visivo, da validare con trainer"
-    },
-    "plank-donna.webp": {
-      "size": [
-        480,
-        300
-      ],
-      "bytes": 6332,
-      "frames": 1,
-      "format": "WEBP",
-      "animated": false,
-      "source": "tools/atlas",
-      "license": "render originale da componenti CC0",
-      "review": "controllo visivo, da validare con trainer"
-    },
-    "plank-uomo.webp": {
-      "size": [
-        480,
-        300
-      ],
-      "bytes": 6054,
-      "frames": 1,
-      "format": "WEBP",
-      "animated": false,
-      "source": "tools/atlas",
-      "license": "render originale da componenti CC0",
-      "review": "controllo visivo, da validare con trainer"
-    },
-    "pressa-donna-loop.webp": {
-      "size": [
-        480,
-        300
-      ],
-      "bytes": 223306,
-      "frames": 64,
-      "format": "WEBP",
-      "animated": true,
-      "source": "tools/atlas",
-      "license": "render originale da componenti CC0",
-      "review": "controllo visivo, da validare con trainer"
-    },
-    "pressa-donna.webp": {
-      "size": [
-        480,
-        300
-      ],
-      "bytes": 12466,
-      "frames": 1,
-      "format": "WEBP",
-      "animated": false,
-      "source": "tools/atlas",
-      "license": "render originale da componenti CC0",
-      "review": "controllo visivo, da validare con trainer"
-    },
-    "pressa-uomo-loop.webp": {
-      "size": [
-        480,
-        300
-      ],
-      "bytes": 226990,
-      "frames": 64,
-      "format": "WEBP",
-      "animated": true,
-      "source": "tools/atlas",
-      "license": "render originale da componenti CC0",
-      "review": "controllo visivo, da validare con trainer"
-    },
-    "pressa-uomo.webp": {
-      "size": [
-        480,
-        300
-      ],
-      "bytes": 12826,
-      "frames": 1,
-      "format": "WEBP",
-      "animated": false,
-      "source": "tools/atlas",
-      "license": "render originale da componenti CC0",
-      "review": "controllo visivo, da validare con trainer"
-    },
-    "pushdown-donna-loop.webp": {
-      "size": [
-        396,
-        456
-      ],
-      "bytes": 128568,
-      "frames": 64,
-      "format": "WEBP",
-      "animated": true,
-      "source": "tools/atlas",
-      "license": "render originale da componenti CC0",
-      "review": "controllo visivo, da validare con trainer"
-    },
-    "pushdown-donna.webp": {
-      "size": [
-        396,
-        456
-      ],
-      "bytes": 5870,
-      "frames": 1,
-      "format": "WEBP",
-      "animated": false,
-      "source": "tools/atlas",
-      "license": "render originale da componenti CC0",
-      "review": "controllo visivo, da validare con trainer"
-    },
-    "pushdown-uomo-loop.webp": {
-      "size": [
-        396,
-        456
-      ],
-      "bytes": 124726,
-      "frames": 64,
-      "format": "WEBP",
-      "animated": true,
-      "source": "tools/atlas",
-      "license": "render originale da componenti CC0",
-      "review": "controllo visivo, da validare con trainer"
-    },
-    "pushdown-uomo.webp": {
-      "size": [
-        396,
-        456
-      ],
-      "bytes": 5910,
-      "frames": 1,
-      "format": "WEBP",
-      "animated": false,
-      "source": "tools/atlas",
-      "license": "render originale da componenti CC0",
-      "review": "controllo visivo, da validare con trainer"
-    },
-    "rdl-donna-loop.webp": {
-      "size": [
-        396,
-        456
-      ],
-      "bytes": 215610,
-      "frames": 64,
-      "format": "WEBP",
-      "animated": true,
-      "source": "tools/atlas",
-      "license": "render originale da componenti CC0",
-      "review": "controllo visivo, da validare con trainer"
-    },
-    "rdl-donna.webp": {
-      "size": [
-        396,
-        456
+        352,
+        440
       ],
       "bytes": 4522,
       "frames": 1,
@@ -1385,13 +917,481 @@ const mediaMap = {
       "license": "render originale da componenti CC0",
       "review": "controllo visivo, da validare con trainer"
     },
+    "crunch-donna-loop.webp": {
+      "size": [
+        440,
+        308
+      ],
+      "bytes": 102798,
+      "frames": 32,
+      "format": "WEBP",
+      "animated": true,
+      "source": "tools/atlas",
+      "license": "render originale da componenti CC0",
+      "review": "controllo visivo, da validare con trainer"
+    },
+    "crunch-donna.webp": {
+      "size": [
+        440,
+        308
+      ],
+      "bytes": 10114,
+      "frames": 1,
+      "format": "WEBP",
+      "animated": false,
+      "source": "tools/atlas",
+      "license": "render originale da componenti CC0",
+      "review": "controllo visivo, da validare con trainer"
+    },
+    "crunch-uomo-loop.webp": {
+      "size": [
+        440,
+        308
+      ],
+      "bytes": 107936,
+      "frames": 32,
+      "format": "WEBP",
+      "animated": true,
+      "source": "tools/atlas",
+      "license": "render originale da componenti CC0",
+      "review": "controllo visivo, da validare con trainer"
+    },
+    "crunch-uomo.webp": {
+      "size": [
+        440,
+        308
+      ],
+      "bytes": 10206,
+      "frames": 1,
+      "format": "WEBP",
+      "animated": false,
+      "source": "tools/atlas",
+      "license": "render originale da componenti CC0",
+      "review": "controllo visivo, da validare con trainer"
+    },
+    "curlincline-donna-loop.webp": {
+      "size": [
+        352,
+        440
+      ],
+      "bytes": 89280,
+      "frames": 32,
+      "format": "WEBP",
+      "animated": true,
+      "source": "tools/atlas",
+      "license": "render originale da componenti CC0",
+      "review": "controllo visivo, da validare con trainer"
+    },
+    "curlincline-donna.webp": {
+      "size": [
+        352,
+        440
+      ],
+      "bytes": 9272,
+      "frames": 1,
+      "format": "WEBP",
+      "animated": false,
+      "source": "tools/atlas",
+      "license": "render originale da componenti CC0",
+      "review": "controllo visivo, da validare con trainer"
+    },
+    "curlincline-uomo-loop.webp": {
+      "size": [
+        352,
+        440
+      ],
+      "bytes": 85116,
+      "frames": 32,
+      "format": "WEBP",
+      "animated": true,
+      "source": "tools/atlas",
+      "license": "render originale da componenti CC0",
+      "review": "controllo visivo, da validare con trainer"
+    },
+    "curlincline-uomo.webp": {
+      "size": [
+        352,
+        440
+      ],
+      "bytes": 8782,
+      "frames": 1,
+      "format": "WEBP",
+      "animated": false,
+      "source": "tools/atlas",
+      "license": "render originale da componenti CC0",
+      "review": "controllo visivo, da validare con trainer"
+    },
+    "curlleg-donna-loop.webp": {
+      "size": [
+        440,
+        308
+      ],
+      "bytes": 76840,
+      "frames": 32,
+      "format": "WEBP",
+      "animated": true,
+      "source": "tools/atlas",
+      "license": "render originale da componenti CC0",
+      "review": "controllo visivo, da validare con trainer"
+    },
+    "curlleg-donna.webp": {
+      "size": [
+        440,
+        308
+      ],
+      "bytes": 9976,
+      "frames": 1,
+      "format": "WEBP",
+      "animated": false,
+      "source": "tools/atlas",
+      "license": "render originale da componenti CC0",
+      "review": "controllo visivo, da validare con trainer"
+    },
+    "curlleg-uomo-loop.webp": {
+      "size": [
+        440,
+        308
+      ],
+      "bytes": 77408,
+      "frames": 32,
+      "format": "WEBP",
+      "animated": true,
+      "source": "tools/atlas",
+      "license": "render originale da componenti CC0",
+      "review": "controllo visivo, da validare con trainer"
+    },
+    "curlleg-uomo.webp": {
+      "size": [
+        440,
+        308
+      ],
+      "bytes": 9906,
+      "frames": 1,
+      "format": "WEBP",
+      "animated": false,
+      "source": "tools/atlas",
+      "license": "render originale da componenti CC0",
+      "review": "controllo visivo, da validare con trainer"
+    },
+    "curlstand-donna-loop.webp": {
+      "size": [
+        432,
+        540
+      ],
+      "bytes": 102966,
+      "frames": 40,
+      "format": "WEBP",
+      "animated": true,
+      "source": "tools/curl061",
+      "license": "render originale da componenti CC0",
+      "review": "controllo visivo, da validare con trainer"
+    },
+    "curlstand-donna.webp": {
+      "size": [
+        432,
+        540
+      ],
+      "bytes": 10262,
+      "frames": 1,
+      "format": "WEBP",
+      "animated": false,
+      "source": "tools/curl061",
+      "license": "render originale da componenti CC0",
+      "review": "controllo visivo, da validare con trainer"
+    },
+    "curlstand-uomo-loop.webp": {
+      "size": [
+        432,
+        540
+      ],
+      "bytes": 107214,
+      "frames": 40,
+      "format": "WEBP",
+      "animated": true,
+      "source": "tools/curl061",
+      "license": "render originale da componenti CC0",
+      "review": "controllo visivo, da validare con trainer"
+    },
+    "curlstand-uomo.webp": {
+      "size": [
+        432,
+        540
+      ],
+      "bytes": 10388,
+      "frames": 1,
+      "format": "WEBP",
+      "animated": false,
+      "source": "tools/curl061",
+      "license": "render originale da componenti CC0",
+      "review": "controllo visivo, da validare con trainer"
+    },
+    "deadbug-donna-loop.webp": {
+      "size": [
+        440,
+        308
+      ],
+      "bytes": 235432,
+      "frames": 64,
+      "format": "WEBP",
+      "animated": true,
+      "source": "tools/atlas",
+      "license": "render originale da componenti CC0",
+      "review": "controllo visivo, da validare con trainer"
+    },
+    "deadbug-donna.webp": {
+      "size": [
+        440,
+        308
+      ],
+      "bytes": 9966,
+      "frames": 1,
+      "format": "WEBP",
+      "animated": false,
+      "source": "tools/atlas",
+      "license": "render originale da componenti CC0",
+      "review": "controllo visivo, da validare con trainer"
+    },
+    "deadbug-uomo-loop.webp": {
+      "size": [
+        440,
+        308
+      ],
+      "bytes": 242652,
+      "frames": 64,
+      "format": "WEBP",
+      "animated": true,
+      "source": "tools/atlas",
+      "license": "render originale da componenti CC0",
+      "review": "controllo visivo, da validare con trainer"
+    },
+    "deadbug-uomo.webp": {
+      "size": [
+        440,
+        308
+      ],
+      "bytes": 10328,
+      "frames": 1,
+      "format": "WEBP",
+      "animated": false,
+      "source": "tools/atlas",
+      "license": "render originale da componenti CC0",
+      "review": "controllo visivo, da validare con trainer"
+    },
+    "laterali-donna-loop.webp": {
+      "size": [
+        352,
+        440
+      ],
+      "bytes": 73420,
+      "frames": 32,
+      "format": "WEBP",
+      "animated": true,
+      "source": "tools/atlas",
+      "license": "render originale da componenti CC0",
+      "review": "controllo visivo, da validare con trainer"
+    },
+    "laterali-donna.webp": {
+      "size": [
+        352,
+        440
+      ],
+      "bytes": 5252,
+      "frames": 1,
+      "format": "WEBP",
+      "animated": false,
+      "source": "tools/atlas",
+      "license": "render originale da componenti CC0",
+      "review": "controllo visivo, da validare con trainer"
+    },
+    "laterali-uomo-loop.webp": {
+      "size": [
+        352,
+        440
+      ],
+      "bytes": 82726,
+      "frames": 32,
+      "format": "WEBP",
+      "animated": true,
+      "source": "tools/atlas",
+      "license": "render originale da componenti CC0",
+      "review": "controllo visivo, da validare con trainer"
+    },
+    "laterali-uomo.webp": {
+      "size": [
+        352,
+        440
+      ],
+      "bytes": 5650,
+      "frames": 1,
+      "format": "WEBP",
+      "animated": false,
+      "source": "tools/atlas",
+      "license": "render originale da componenti CC0",
+      "review": "controllo visivo, da validare con trainer"
+    },
+    "plank-donna.webp": {
+      "size": [
+        440,
+        308
+      ],
+      "bytes": 12376,
+      "frames": 1,
+      "format": "WEBP",
+      "animated": false,
+      "source": "tools/atlas",
+      "license": "render originale da componenti CC0",
+      "review": "controllo visivo, da validare con trainer"
+    },
+    "plank-uomo.webp": {
+      "size": [
+        440,
+        308
+      ],
+      "bytes": 11986,
+      "frames": 1,
+      "format": "WEBP",
+      "animated": false,
+      "source": "tools/atlas",
+      "license": "render originale da componenti CC0",
+      "review": "controllo visivo, da validare con trainer"
+    },
+    "pressa-donna-loop.webp": {
+      "size": [
+        440,
+        308
+      ],
+      "bytes": 122738,
+      "frames": 32,
+      "format": "WEBP",
+      "animated": true,
+      "source": "tools/atlas",
+      "license": "render originale da componenti CC0",
+      "review": "controllo visivo, da validare con trainer"
+    },
+    "pressa-donna.webp": {
+      "size": [
+        440,
+        308
+      ],
+      "bytes": 9702,
+      "frames": 1,
+      "format": "WEBP",
+      "animated": false,
+      "source": "tools/atlas",
+      "license": "render originale da componenti CC0",
+      "review": "controllo visivo, da validare con trainer"
+    },
+    "pressa-uomo-loop.webp": {
+      "size": [
+        440,
+        308
+      ],
+      "bytes": 119276,
+      "frames": 32,
+      "format": "WEBP",
+      "animated": true,
+      "source": "tools/atlas",
+      "license": "render originale da componenti CC0",
+      "review": "controllo visivo, da validare con trainer"
+    },
+    "pressa-uomo.webp": {
+      "size": [
+        440,
+        308
+      ],
+      "bytes": 9620,
+      "frames": 1,
+      "format": "WEBP",
+      "animated": false,
+      "source": "tools/atlas",
+      "license": "render originale da componenti CC0",
+      "review": "controllo visivo, da validare con trainer"
+    },
+    "pushdown-donna-loop.webp": {
+      "size": [
+        352,
+        440
+      ],
+      "bytes": 61174,
+      "frames": 32,
+      "format": "WEBP",
+      "animated": true,
+      "source": "tools/atlas",
+      "license": "render originale da componenti CC0",
+      "review": "controllo visivo, da validare con trainer"
+    },
+    "pushdown-donna.webp": {
+      "size": [
+        352,
+        440
+      ],
+      "bytes": 5706,
+      "frames": 1,
+      "format": "WEBP",
+      "animated": false,
+      "source": "tools/atlas",
+      "license": "render originale da componenti CC0",
+      "review": "controllo visivo, da validare con trainer"
+    },
+    "pushdown-uomo-loop.webp": {
+      "size": [
+        352,
+        440
+      ],
+      "bytes": 62240,
+      "frames": 32,
+      "format": "WEBP",
+      "animated": true,
+      "source": "tools/atlas",
+      "license": "render originale da componenti CC0",
+      "review": "controllo visivo, da validare con trainer"
+    },
+    "pushdown-uomo.webp": {
+      "size": [
+        352,
+        440
+      ],
+      "bytes": 5850,
+      "frames": 1,
+      "format": "WEBP",
+      "animated": false,
+      "source": "tools/atlas",
+      "license": "render originale da componenti CC0",
+      "review": "controllo visivo, da validare con trainer"
+    },
+    "rdl-donna-loop.webp": {
+      "size": [
+        352,
+        440
+      ],
+      "bytes": 95970,
+      "frames": 32,
+      "format": "WEBP",
+      "animated": true,
+      "source": "tools/atlas",
+      "license": "render originale da componenti CC0",
+      "review": "controllo visivo, da validare con trainer"
+    },
+    "rdl-donna.webp": {
+      "size": [
+        352,
+        440
+      ],
+      "bytes": 6810,
+      "frames": 1,
+      "format": "WEBP",
+      "animated": false,
+      "source": "tools/atlas",
+      "license": "render originale da componenti CC0",
+      "review": "controllo visivo, da validare con trainer"
+    },
     "rdl-uomo-loop.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 219334,
-      "frames": 64,
+      "bytes": 89160,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -1400,10 +1400,10 @@ const mediaMap = {
     },
     "rdl-uomo.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 4460,
+      "bytes": 6152,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -1413,11 +1413,11 @@ const mediaMap = {
     },
     "row-donna-loop.webp": {
       "size": [
-        456,
-        366
+        440,
+        308
       ],
-      "bytes": 149742,
-      "frames": 64,
+      "bytes": 68684,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -1426,10 +1426,10 @@ const mediaMap = {
     },
     "row-donna.webp": {
       "size": [
-        456,
-        366
+        440,
+        308
       ],
-      "bytes": 7424,
+      "bytes": 6700,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -1439,11 +1439,11 @@ const mediaMap = {
     },
     "row-uomo-loop.webp": {
       "size": [
-        456,
-        366
+        440,
+        308
       ],
-      "bytes": 152208,
-      "frames": 64,
+      "bytes": 69438,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -1452,10 +1452,10 @@ const mediaMap = {
     },
     "row-uomo.webp": {
       "size": [
-        456,
-        366
+        440,
+        308
       ],
-      "bytes": 7746,
+      "bytes": 6596,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -1465,10 +1465,10 @@ const mediaMap = {
     },
     "side-donna.webp": {
       "size": [
-        480,
-        300
+        440,
+        308
       ],
-      "bytes": 6262,
+      "bytes": 10474,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -1478,10 +1478,10 @@ const mediaMap = {
     },
     "side-uomo.webp": {
       "size": [
-        480,
-        300
+        440,
+        308
       ],
-      "bytes": 6408,
+      "bytes": 10726,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -1491,11 +1491,11 @@ const mediaMap = {
     },
     "y-donna-loop.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 114124,
-      "frames": 64,
+      "bytes": 69752,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -1504,10 +1504,10 @@ const mediaMap = {
     },
     "y-donna.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 5886,
+      "bytes": 5634,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -1517,11 +1517,11 @@ const mediaMap = {
     },
     "y-uomo-loop.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 122076,
-      "frames": 64,
+      "bytes": 70630,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -1530,10 +1530,10 @@ const mediaMap = {
     },
     "y-uomo.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 5846,
+      "bytes": 5530,
       "frames": 1,
       "format": "WEBP",
       "animated": false,

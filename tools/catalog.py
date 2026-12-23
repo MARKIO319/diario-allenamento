@@ -50,7 +50,11 @@ for path in sorted([*out.iterdir(), *Path("variants").glob("*.webp")]):
             frames=im.n_frames,
             format=im.format,
             animated=im.n_frames > 1,
-            source="tools/atlas" if new else "v0.5-verified",
+            source=(
+                "tools/curl061"
+                if path.name.startswith("curlstand-") and path.parent.name == "variants"
+                else "tools/atlas" if new else "v0.5-verified"
+            ),
             license=(
                 ("render originale da componenti CC0" if model else "schema originale")
                 if new
@@ -78,7 +82,7 @@ Path("media-map.js").write_text(
 assert set(catalog) == set(re.findall(r"E\('([^']+)'", plan))
 assert set(sources) == {p.stem for p in out.glob("*.webp") if "-loop" not in p.name}
 rows = [
-    "# Inventario 0.6.2",
+    "# Inventario 0.6.3",
     "",
     "Byte compressi per modalità, posa e ciclo sommati. Le fonti descrivono i gesti generali. Gli angoli specifici seguono la scheda. [Metodo e diritti](ATLANTE.md).",
     "",
