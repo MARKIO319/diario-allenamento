@@ -150,12 +150,13 @@ document.getElementById('plan').addEventListener('error',event=>{
   (card.failedModels ||= new Set()).add(choice);
   setDemo(card,card.dataset.mode);
 },true);
-const all=[...days,...extra], names=['Giorno 1','Giorno 2','Giorno 3','Addome A','Addome B'];
+const original={id:'meso1',title:'Mesociclo 01',weeks:7,all:[...days,...extra],names:['Giorno 1','Giorno 2','Giorno 3','Addome A','Addome B']};
+let {all,names,weeks}=original;
 const $=id=>document.getElementById(id); const key='meso.diario.v1';
 const fresh=()=>({version:1,program:'meso1',week:1,day:0,open:'',sessions:{},updated:0});let state=fresh(),db=null,storage='memoria temporanea',timerEnd=0,timerId=null,queue=Promise.resolve();
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function showStatus(){ $('status').textContent=storage+(state.updated?' · '+new Date(state.updated).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}):'');$('status').className=storage.includes('temporanea')?'warn':''; }
-const sid=(w=state.week,d=state.day)=>'meso1:'+w+':'+d;
+function showStatus(){ $('status').textContent=storage+(state?.updated?' · '+new Date(state.updated).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}):'');$('status').className=storage.includes('temporanea')?'warn':''; }
+const sid=(w=state.week,d=state.day)=>state.program+':'+w+':'+d;
 function session(){return state.sessions[sid()]||(state.sessions[sid()]={date:'',completed:'',notes:'',sets:{}});}
 function record(e,i,j=0){const s=session();return s.sets[e.id+':'+i+':'+j]||(s.sets[e.id+':'+i+':'+j]={kg:'',reps:'',done:false});}
 function prev(e,i,j){for(let w=state.week-1;w>=1;w--){const a=state.sessions[sid(w)];const r=a?.sets?.[e.id+':'+i+':'+j];if(r?.done && r.kg.trim())return {kg:r.kg,week:w};}return null;}
