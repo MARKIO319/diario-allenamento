@@ -52,6 +52,10 @@ with TemporaryDirectory() as tmp,sync_playwright() as pw:
         results=[p.evaluate(sample) for _ in range(7)]
         print(v,'median history ms, 12 filters ms, history nodes',*[round(statistics.median(x),1) for x in zip(*results)])
         p.click('#histTab')
+        p.click('#results summary')
+        p.wait_for_selector('#results tbody tr')
+        assert p.locator('#results tbody tr').count()==312
+        p.click('#results summary')
         while p.locator('#moreHistory:visible').count():p.click('#moreHistory')
         assert p.locator('[data-load]').count()==728 and before==p.evaluate('JSON.stringify(state)')
         p.locator('[data-load]').last.click()

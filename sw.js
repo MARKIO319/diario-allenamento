@@ -1,6 +1,6 @@
-const VERSION = '25ac53332e467c46';
+const VERSION = '08e325a3aa8ffa28';
 const ASSETS = {
-  "index.html": "c06016ac91e2bac2ff1da982d9376d53aa5ee0da6ad1cb00b53058169d91313f",
+  "index.html": "e66fd3af03a54924caa31b1322737a5c2a9d83e512dc9297e0e3020431f8f233",
   "archive.js": "816c1db336e2ebf2270013e2ec38de0593f44932fbe5ffc7c1d533331eaeeb60",
   "manifest.webmanifest": "b0ce75741f352ae42f24c965472acaaa1f6105d44773c7f7ebd1235e812901cf",
   "icon-192.png": "7bd8c3feb18343c2de76119cc103ae2ad7f37f6e0493db20db6631b0f52f675a",
@@ -120,25 +120,34 @@ const ASSETS = {
   "variants/y-uomo-loop.webp": "8a6bde911263c7ffc1db811e1c07e55da1bffe1b09177d29c4bf66f62655e05b",
   "variants/y-uomo.webp": "40ac7740dc6ef3a9ba4f3e4ff77af9dd1aad4db4f074dc421de3898c119beb9b",
   "apple-touch-icon.png": "06af4b0a0fd0e979c6ff44123e07b66d7750332e3d9c7cb240717d7c7f0c690d",
-  "stats.js": "16e7b3594b5c5b0b354b045f50ab98bb04e06f8111fe3b9c6472161c8f1f3839"
+  "stats.js": "e67666506cf22e8aff7d6e68b04bffa1cab0b82b2fd1e78b151ae3850707e6b5"
 };
 // Worker
 const prefix = 'diario-meso:' + self.registration.scope + ':';
 const cacheName = prefix + VERSION;
 const paths = Object.keys(ASSETS);
 
+// Ogni build usa una cache distinta. L'attivazione richiede tutti gli hash.
 self.addEventListener('install',event=>event.waitUntil((async()=>{
-  const files = await Promise.all(paths.map(async path=>{
-    const response = await fetch(path,{cache:'reload'});
-    if (!response.ok || response.redirected) throw Error(path);
-    const hash = await crypto.subtle.digest('SHA-256',await response.clone().arrayBuffer());
-    if (Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('') !== ASSETS[path])
-      throw Error(path);
-    return [path,response];
-  }));
-  const cache = await caches.open(cacheName);
-  await Promise.all(files.map(([path,response])=>cache.put(path,response)));
-  // Attendi la chiusura dei client della versione precedente.
+  const cache=await caches.open(cacheName);
+  let next=0,failure;
+  async function fill(){
+    while(!failure&&next<paths.length){
+      const path=paths[next++];
+      try{
+        const response=await fetch(path,{cache:'reload'});
+        if(!response.ok||response.redirected)throw Error(path);
+        const hash=await crypto.subtle.digest('SHA-256',await response.clone().arrayBuffer());
+        if(Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('')!==ASSETS[path])throw Error(path);
+        await cache.put(path,response);
+      }catch(err){failure=err;}
+    }
+  }
+  await Promise.all(Array.from({length:8},fill));
+  if(failure){
+    await caches.delete(cacheName);
+    throw failure;
+  }
 })()));
 
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
@@ -154,8 +163,8 @@ self.addEventListener('message',event=>{
   if (event.data !== 'check') return;
   event.waitUntil((async()=>{
     const cache = await caches.open(cacheName);
-    const present = await Promise.all(paths.map(path=>cache.match(path)));
-    event.ports[0].postMessage(present.every(Boolean));
+    const present = new Set((await cache.keys()).map(r=>r.url));
+    event.ports[0].postMessage(paths.every(p=>present.has(new URL(p,self.registration.scope).href)));
   })());
 });
 
