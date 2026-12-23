@@ -1,4 +1,4 @@
-# Diario allenamento Meso 1 — v0.6.2 (anteprima)
+# Diario allenamento Meso 1 — v0.6.3 (anteprima)
 
 PWA anonima, 7 settimane, 3 giorni, 2 circuiti addome. Nessuna libreria esterna. Dati e backup personali non inclusi.
 
@@ -12,9 +12,9 @@ Archivio IndexedDB 2 sul dispositivo, sorgenti v0.3 conservate in migrazione; ba
 In Dati abilita gli avvisi sonori. A 3, 2 e 1 secondo si sentono tre bip brevi, allo zero un tono più lungo e forte. La barra sparisce anche con audio spento. Audio soggetto alle restrizioni del browser e di iOS, solo in primo piano. Chiudere l’app interrompe il timer.
 
 ## Media
-[Confronto delle quattro modalità](confronto-062.jpg) · [Inventario e domande per la trainer](INVENTARIO.md) · [Metodo, licenze e prove](ATLANTE.md)
+[Prima e dopo](confronto-063.jpg) · [Quattro modalità](atlante-063.jpg) · [Inventario e domande per la trainer](INVENTARIO.md) · [Metodo, licenze e prove](ATLANTE.md)
 
-In Dati → Dimostrazioni scegli Uomo, Donna, Base 3D o Schema 2D. Sulla singola scheda puoi cambiare modalità oppure scegliere Predefinito per seguire la scelta generale. Le preferenze restano sul dispositivo.
+In Dati → Dimostrazioni scegli Uomo, Donna, Base 3D o Schema 2D. La scelta vale per tutta la scheda e resta sul dispositivo. Se manca una dimostrazione il diario cerca Base 3D, poi Schema 2D e infine mostra solo le istruzioni.
 
 16 movimenti completi, 7 con il solo schema in attesa di chiarimenti. Crunch L e Tavolo isometrico restano senza immagini. Le dimostrazioni sono orientative.
 
