@@ -2,7 +2,7 @@
 
 ## 0.8 · sviluppo su dev/v0.8
 
-Punto di partenza [0.7 pubblicata](https://github.com/MARKIO319/diario-allenamento/actions/runs/51319509984), commit d783b29e6ea465ca2792db7ff643f6ed923b0967, tag v0.7-published. L’utente ha confermato l’esportazione dell’archivio completo 0.7. Nessun altro controllo fisico della 0.7 è dato per acquisito. Conferma generale ricevuta sulla 0.6.3. La 0.8 richiede una nuova autorizzazione prima del rilascio.
+Punto di partenza [0.7 pubblicata](https://github.com/MARKIO319/diario-allenamento/actions/runs/51319509984), commit d783b29e6ea465ca2792db7ff643f6ed923b0967, tag v0.7-published. L’utente ha confermato l’esportazione dell’archivio completo 0.7. Nessun altro controllo fisico della 0.7 è dato per acquisito. Conferma generale ricevuta sulla 0.6.3. La [PR #8](https://github.com/MARKIO319/diario-allenamento/pull/8) è in bozza. La 0.8 richiede una nuova autorizzazione prima del rilascio.
 
 ### Funzioni e decisioni
 
@@ -18,6 +18,8 @@ Punto di partenza [0.7 pubblicata](https://github.com/MARKIO319/diario-allenamen
 
 - `python tests/progress.py` e `python tests/progress.py webkit` superati senza server dopo il primo avvio. Verificati vuoti, valori non numerici, decimali, massimo, conteggio, filtri, confronto fra cicli, esclusione delle varianti diverse, sottoserie, persistenza e isolamento. Verificati anche avviso, rinvio, nomi e contenuto dei download JSON e nome del CSV.
 - `python tests/regression.py` superato su Chromium con passaggi dalla 0.3 fino alla 0.8, confronto dello stato 0.7, worker, cache, recupero dopo errore, concorrenza, 21 giornate e 14 circuiti.
+- `tests/mobile.py` superato su entrambi i motori con server spento. Decodificati tutti i 113 media. Percentile 95 nella prova locale di 20,5 ms su Chromium e 301 ms su WebKit. Verificati anche associazioni, navigazione e timer 3-2-1.
+- `tests/locking.py`, `tests/migration.py` e `tests/profiles.py` superati su entrambi i motori. Confermati blocchi e revisioni concorrenti, migrazione da DB 1 e 2, isolamento, importazione legacy, trasferimento, copie di sicurezza e recupero da interruzione.
 
 Le prove automatiche usano soltanto archivi sintetici su origini isolate. La misurazione su WebKit Linux non sostituisce l’uso fisico di Safari. I suggerimenti non si trasferiscono tra dispositivi. L’app non può verificare l’esistenza di un file omonimo già presente in File.
 
