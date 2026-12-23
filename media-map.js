@@ -789,11 +789,11 @@ const mediaMap = {
     },
     "abductor-uomo-loop.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 202038,
-      "frames": 64,
+      "bytes": 72724,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -802,10 +802,10 @@ const mediaMap = {
     },
     "abductor-uomo.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 6362,
+      "bytes": 6676,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -841,11 +841,11 @@ const mediaMap = {
     },
     "adductor-uomo-loop.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 196516,
-      "frames": 64,
+      "bytes": 73612,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -854,10 +854,10 @@ const mediaMap = {
     },
     "adductor-uomo.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 7360,
+      "bytes": 7088,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -945,11 +945,11 @@ const mediaMap = {
     },
     "crunch-uomo-loop.webp": {
       "size": [
-        480,
-        300
+        440,
+        308
       ],
-      "bytes": 145670,
-      "frames": 64,
+      "bytes": 107936,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -958,10 +958,10 @@ const mediaMap = {
     },
     "crunch-uomo.webp": {
       "size": [
-        480,
-        300
+        440,
+        308
       ],
-      "bytes": 6624,
+      "bytes": 10206,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -1049,11 +1049,11 @@ const mediaMap = {
     },
     "curlleg-uomo-loop.webp": {
       "size": [
-        456,
-        366
+        440,
+        308
       ],
-      "bytes": 87296,
-      "frames": 64,
+      "bytes": 77408,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -1062,10 +1062,10 @@ const mediaMap = {
     },
     "curlleg-uomo.webp": {
       "size": [
-        456,
-        366
+        440,
+        308
       ],
-      "bytes": 7768,
+      "bytes": 9906,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -1153,11 +1153,11 @@ const mediaMap = {
     },
     "deadbug-uomo-loop.webp": {
       "size": [
-        480,
-        300
+        440,
+        308
       ],
-      "bytes": 247060,
-      "frames": 128,
+      "bytes": 242652,
+      "frames": 64,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -1166,10 +1166,10 @@ const mediaMap = {
     },
     "deadbug-uomo.webp": {
       "size": [
-        480,
-        300
+        440,
+        308
       ],
-      "bytes": 5436,
+      "bytes": 10328,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -1283,11 +1283,11 @@ const mediaMap = {
     },
     "pressa-uomo-loop.webp": {
       "size": [
-        480,
-        300
+        440,
+        308
       ],
-      "bytes": 226990,
-      "frames": 64,
+      "bytes": 119276,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -1296,10 +1296,10 @@ const mediaMap = {
     },
     "pressa-uomo.webp": {
       "size": [
-        480,
-        300
+        440,
+        308
       ],
-      "bytes": 12826,
+      "bytes": 9620,
       "frames": 1,
       "format": "WEBP",
       "animated": false,

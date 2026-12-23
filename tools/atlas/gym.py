@@ -116,7 +116,16 @@ def place(name, i):
     cam.rotation_euler = Vector(-unit).to_track_quat("-Z", "Y").to_euler()
     cam.data.dof.focus_distance = (Vector(dest) - cam.location).length
     cam.data.dof.aperture_fstop = 1.65
-    v = m.pose(data, name, (1 - math.cos(math.pi * i / 32)) / 2)
+    u = (1 - math.cos(math.pi * i / 32)) / 2
+    if name == "crunch":
+        # Keep the plate and grip together, above the T-shirt.
+        lift = np.array([math.sin(0.415 * u), 0, math.cos(0.415 * u)]) * 0.022
+        for part in data["props"][1:]:
+            part[0] = part[0] + lift
+            part[1] = part[1] + lift
+        for arm in data["arms"]:
+            arm[2] = arm[2] + lift
+    v = m.pose(data, name, u)
     for mesh, (fit, _, _) in zip(studio.meshes, m.parts):
         mesh.vertices.foreach_set("co", world(fit(v)).astype("f").ravel())
         mesh.update()
@@ -128,6 +137,8 @@ def place(name, i):
         axis = Vector(b - a)
         c = (a + b) / 2
         material = edge if color[0] > 0.9 else rack if color[0] > 0.2 else pad
+        if name == "crunch" and not h and w > 0.1:
+            material = studio.rubber
         if h:
             if h <= 0.021:
                 material = mat
@@ -158,7 +169,11 @@ def place(name, i):
 
 for name in names:
     for obj, x in background:
-        obj.location.x = x + (10 if name in ("plank", "side") else 4.3)
+        obj.location.x = x + (
+            10
+            if name in ("plank", "side", "deadbug", "pressa", "curlleg", "crunch")
+            else 4.3
+        )
     for i in map(int, keys.split(",")):
         path = out / f"{name}-{style}{i:02}.png"
         if (
