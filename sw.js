@@ -1,7 +1,7 @@
-const VERSION = '8ef4b6b1140a2ffc';
+const VERSION = 'cd167727bdcf671e';
 const ASSETS = {
-  "index.html": "358e994a5505ebff4b52b1869df6ec9a0870d3c8a11932e7559ad018b1e88ec7",
-  "archive.js": "d29ade18c49d573ea8b70042f6ae889f2ad4c7c2cd2843f6cd29dfee9f86597c",
+  "index.html": "62f32f6cb748bc8c156d3a6fe3915fe861c1acfa02261c74b63a6921cba6c307",
+  "archive.js": "816c1db336e2ebf2270013e2ec38de0593f44932fbe5ffc7c1d533331eaeeb60",
   "manifest.webmanifest": "b0ce75741f352ae42f24c965472acaaa1f6105d44773c7f7ebd1235e812901cf",
   "icon-192.png": "7bd8c3feb18343c2de76119cc103ae2ad7f37f6e0493db20db6631b0f52f675a",
   "icon-512.png": "27890e0dcf6b37a2f7ff37e79e15eaf9ba10301be1ace37468f912cfa4e86013",
@@ -28,7 +28,7 @@ const ASSETS = {
   "media/side.gif": "e9de947aaa254be35f87af1b04996223803357318bc9b3cc8d24519aa7267969",
   "media/slanci.gif": "9dc137cfcbcf2ccd5697c7657e0cad613647a91e21718416a3b88ae8135283d0",
   "media/y.gif": "00738ffe54bd5a524bfa1c41bbf8817394b5f033fa834dac1e94bd783683d69a",
-  "media-map.js": "bad0abd71ac2c536d57a30e04616d3d5960329d82de3de3ea1603624093ec4ef",
+  "media-map.js": "9a8327841af8d0fe1f6eeb3eecbbb2531d597cd061f234fa50fd2c93e13564a2",
   "media/abductor-loop.webp": "7a422f2e17d718e0421beab25c81baa6f358f6784bcd454f9c25e973fb217287",
   "media/abductor.webp": "61f300743f44a17a45826f7216af10af68d11864e789d9c17f0f2a8b55ee689b",
   "media/adductor-loop.webp": "70221b3c1560cd675c6e87956c02a61db75ab09fbbd78e0a1823dccfa855d6bf",
@@ -57,8 +57,8 @@ const ASSETS = {
   "media/row-loop.webp": "97f2a8c76cd938ccde4c6908e6c98cf64c4ca503494f6482f14171b4bb6a3f21",
   "media/row.webp": "58ab8adec15e825945381916e1a5c8ce0c83eff1318dd1ba74ce59821c9ab25a",
   "media/side.webp": "bbd617e0efc56d78dc8f26f43ca7acfa228e41272ddea21ef5c3b0f83bd6030a",
-  "media/y-loop.webp": "29731a8e804effe67f8af56c0dd5ca6783bdcbec10a33e514ef9aad5358bcc99",
-  "media/y.webp": "437af60ba6fd3b676c7f313e9975efca7f8c1de61d757882a315ced58508b363",
+  "media/y-loop.webp": "e31f6e5aa5b205d2a19c96b3e3e535705bfd20fc832a4dde2674e25c3fda79b0",
+  "media/y.webp": "7954831ea6c297eabd4693476ec2c9db17510c1b17e16fbdf662f4c2b912a030",
   "variants/abductor-donna-loop.webp": "d4fc2043fe4a723580b07810c9cc4665ade01ac937bf8932d4bce8ac75021e47",
   "variants/abductor-donna.webp": "1252f67f8299071aab244b4e00084249ee06e4461bb817db9a60fdb3952b95c1",
   "variants/abductor-uomo-loop.webp": "bca3d91743dda23823a473d34f23fa4b040587e392a3850a9fd6387134f5a628",
@@ -115,11 +115,12 @@ const ASSETS = {
   "variants/row-uomo.webp": "8f4c901514c4da79be3fb647afa4a71c1033ce187ecdedf39a3c0f356da213ba",
   "variants/side-donna.webp": "4dcf7ebaac8927929ad36ce688a5d46618bd6494ce771d2b70c7ab6b547f0894",
   "variants/side-uomo.webp": "e0f420e403b98591626d28cd11cfbb4b30f74f3f0a64f9a535067dfd78f5dfc4",
-  "variants/y-donna-loop.webp": "68337826303b35c311358745699c5f14f94afd00b1975af2aa04b749766df3fc",
-  "variants/y-donna.webp": "5ea0d05484e67352e6384458cfa0580ff834dd386259d1870e46ce24fff5324c",
-  "variants/y-uomo-loop.webp": "8947765a83ac02b97047841c38d02ec62f412696ca66d87209b294d819b16d55",
-  "variants/y-uomo.webp": "249e3a6ad201c59060442017af32d1b3931e4dead0c30815ca008eeee05cd0c8",
-  "apple-touch-icon.png": "06af4b0a0fd0e979c6ff44123e07b66d7750332e3d9c7cb240717d7c7f0c690d"
+  "variants/y-donna-loop.webp": "70ffdac8f9d4deed78e138265b4ddd3bc88b6e7dbef2498053498db0d97a1865",
+  "variants/y-donna.webp": "28285887f1a8d7d06750a368096248a161d7d9167a97617c6e7fb0f39e47e778",
+  "variants/y-uomo-loop.webp": "8a6bde911263c7ffc1db811e1c07e55da1bffe1b09177d29c4bf66f62655e05b",
+  "variants/y-uomo.webp": "40ac7740dc6ef3a9ba4f3e4ff77af9dd1aad4db4f074dc421de3898c119beb9b",
+  "apple-touch-icon.png": "06af4b0a0fd0e979c6ff44123e07b66d7750332e3d9c7cb240717d7c7f0c690d",
+  "stats.js": "16e7b3594b5c5b0b354b045f50ab98bb04e06f8111fe3b9c6472161c8f1f3839"
 };
 // Worker
 const prefix = 'diario-meso:' + self.registration.scope + ':';

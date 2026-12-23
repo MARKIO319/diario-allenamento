@@ -174,7 +174,7 @@ class Model:
                 )
             else:
                 center = w + 0.05 * d
-            if name in ("row", "rdl", "laterali"):
+            if name in ("row", "rdl", "laterali", "y"):
                 axis = sign * axis
             if name in ("plank", "side"):
                 axis = Y if name == "plank" else X
@@ -182,7 +182,7 @@ class Model:
                 axis = sign * unit(np.cross(width, d))
             if name in ("abductor", "adductor", "curlleg"):
                 axis = Z
-            if name in ("y", "side", "affondi"):
+            if name in ("side", "affondi"):
                 axis = front
             if abs(unit(axis) @ unit(d)) > 0.94:
                 axis = width if abs(width @ unit(d)) < 0.9 else Z

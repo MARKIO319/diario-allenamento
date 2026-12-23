@@ -269,8 +269,12 @@ def raise_y(u):
         start = (-Z + 0.125 * y).normalized()
         theta = math.acos(goal.dot(start))
         v = (start * sin(theta * (1 - u)) + goal * sin(theta * u)) / sin(theta)
-        arm(shoulder, shoulder + 0.303 * v, shoulder + 0.561 * v, v)
-    return 0.065 * X + 0.94 * Z, V((-5.8, -3.65, 2.25)), 3.8
+        wrist = shoulder + 0.561 * v
+        # Asse normale al piano dell'arco e centrato nella presa chiusa.
+        axis = start.cross(goal).normalized() * y.dot(Y)
+        arm(shoulder, shoulder + 0.303 * v, wrist, v, True)
+        dumbbell(wrist + 0.05 * v, axis)
+    return 0.065 * X + 0.94 * Z, V((-6.8, -0.55, 2.25)), 3.8
 
 
 def crunch(u):

@@ -1,5 +1,33 @@
 # Diario Allenamento · Registro
 
+## 0.8 · sviluppo su dev/v0.8
+
+Punto di partenza [0.7 pubblicata](https://github.com/MARKIO319/diario-allenamento/actions/runs/51319509984), commit d783b29e6ea465ca2792db7ff643f6ed923b0967, tag v0.7-published. L’utente ha confermato l’esportazione dell’archivio completo 0.7. Nessun altro controllo fisico della 0.7 è dato per acquisito. Conferma generale ricevuta sulla 0.6.3. La [PR #8](https://github.com/MARKIO319/diario-allenamento/pull/8) è in bozza. La 0.8 richiede una nuova autorizzazione prima del rilascio.
+
+### Funzioni e decisioni
+
+- 086dc57 aggiunge il suggerimento locale dopo l’ultima spunta della giornata finale o la sua archiviazione esplicita. Per la scheda originale vale il Giorno 3, per quelle importate l’ultimo giorno. L’avviso riporta le giornate completate o archiviate anche quando ne mancano. Nessuna archiviazione automatica, scadenza esterna o avviso retroattivo alla prima apertura.
+- La chiave locale profilo, ciclo e settimana identifica un singolo suggerimento. Finché resta in sospeso è visibile tornando in quella settimana. **Più tardi** lo chiude per la settimana, lasciando l’esportazione manuale in Dati. Avviare un’esportazione completa copre i suggerimenti in sospeso di tutti i profili inclusi. Il file va verificato in File. Le indicazioni di avvio non attestano il salvataggio.
+- Schema backup 3 e IndexedDB 3 invariati. Le indicazioni settimanali sono metadati locali opzionali della radice, esclusi dai backup. I nomi file includono versione visualizzata, tipo, data e ora locali al secondo. In caso di ripetizione nello stesso secondo viene aggiunto un contatore. I nomi dei profili rimangono esclusi dai nomi file.
+- 8af3e82 introduce [Progressi in Storico](progressi-08.png), anteprima sintetica a 375 px. Le settimane sono quelle del ciclo attivo scelto in Dati. Il riepilogo conta sessioni archiviate, sessioni aperte con serie o valori inseriti e serie spuntate comprese le sottoserie. Il grafico riporta il massimo settimanale per singola serie spuntata oppure il numero di serie fatte. Il registro mostra anche le righe parziali. Nessuna stima dal programma, somma di kg e tempi o aggregazione tra profili.
+- Sono ammessi decimali con punto o virgola fino a tre cifre, ripetizioni intere. I valori testuali restano nella tabella. Una settimana mancante non diventa zero. Il confronto nel ciclo usa ultima meno prima misura disponibile nell’intervallo. Tra cicli importati il confronto abbina le stesse settimane e richiede la stessa firma di esercizio, variante, difficoltà, unità, carico e istruzioni. I dati non permettono di verificare se i kg siano stati inseriti sempre per singolo manubrio oppure totali.
+- 93072f6 corregge soltanto le [alzate a Y sulla panca a 60°](alzate-y-08.jpg). Due manubri originali della palestra ancorati alle prese chiuse, camera posteriore più centrata per evitare l’occlusione di un peso. GIF 2D già corretta. Stesso rig e licenze documentati in [Atlante](ATLANTE.md). Verificati panca, traiettorie e 66 prese su 33 pose con `tests/y_pose.py` passando le due directory di pose generate prima e dopo. Controllati visivamente i tre fotogrammi iniziali e i 96 fotogrammi dei cicli WebP, 352 × 440, 88 ms ciascuno. La vista posteriore privilegia la leggibilità dei due pesi e mostra meno il profilo della panca. Nessuna validazione professionale implicita.
+- Cache verificata con 121 hash e 5.452.107 byte, 9 byte in più della 0.7. Dei 113 media cambiano solo sei WebP. Piano, timer, icone, identità e ambito PWA invariati. Nessuna dipendenza runtime aggiunta.
+
+### Verifiche e limiti
+
+- `python tests/progress.py` e `python tests/progress.py webkit` superati senza server dopo il primo avvio. Verificati vuoti, valori non numerici, decimali, massimo, conteggio, filtri, confronto fra cicli, esclusione delle varianti diverse, sottoserie, persistenza e isolamento. Verificati anche avviso, rinvio, nomi e contenuto dei download JSON e nome del CSV.
+- `python tests/regression.py` superato su Chromium con passaggi dalla 0.3 fino alla 0.8, confronto dello stato 0.7, worker, cache, recupero dopo errore, concorrenza, 21 giornate e 14 circuiti.
+- `tests/mobile.py` superato su entrambi i motori con server spento. Decodificati tutti i 113 media. Percentile 95 nella prova locale di 20,5 ms su Chromium e 301 ms su WebKit. Verificati anche associazioni, navigazione e timer 3-2-1.
+- `tests/locking.py`, `tests/migration.py` e `tests/profiles.py` superati su entrambi i motori. Confermati blocchi e revisioni concorrenti, migrazione da DB 1 e 2, isolamento, importazione legacy, trasferimento, copie di sicurezza e recupero da interruzione.
+
+Le prove automatiche usano soltanto archivi sintetici su origini isolate. La misurazione su WebKit Linux non sostituisce l’uso fisico di Safari. I suggerimenti non si trasferiscono tra dispositivi. L’app non può verificare l’esistenza di un file omonimo già presente in File.
+
+### Controllo rapido dopo un eventuale rilascio
+
+1. Riaprire da Home e controllare versione, storico e un movimento in modalità aereo, comprese le alzate a Y.
+2. Alla conclusione della settimana avviare il backup completo dal suggerimento, oppure subito da Dati. Verificare nome e presenza del JSON in File. Non cancellare dati o disinstallare l’app.
+
 ## 0.7 · sviluppo su dev/v0.7
 
 Produzione [0.6.3](https://github.com/MARKIO319/diario-allenamento/actions/runs/51313868784) su 0a810eae4bfae429b30617fe0262f9f7502f33ea, checkpoint v0.6.3-published. Collaudo fisico della 0.6.3 ancora da confermare. La [PR #7](https://github.com/MARKIO319/diario-allenamento/pull/7) resta in bozza.

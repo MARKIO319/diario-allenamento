@@ -186,8 +186,9 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     assert n==119 and current!=latest
     print('Cache 0.6.2',payload,'delta',payload-total,'secondi',time.monotonic()-start)
     p.evaluate("localStorage.setItem('meso.demo.model.pressa','gif')")
-    for folder in ['media','variants']:
-        shutil.copytree(folder,site/folder,dirs_exist_ok=True)
+    subprocess.run(['git','archive','--format=tar','v0.6.3-published','media','variants'],
+                   check=True,stdout=(Path(tmp)/'published.tar').open('wb'))
+    subprocess.run(['tar','xf',str(Path(tmp)/'published.tar'),'-C',str(site)],check=True)
     for path in ['index.html','media-map.js','sw.js']:
         (site/path).write_bytes(subprocess.check_output(['git','show','v0.6.3-published:'+path]))
     start=time.monotonic()
@@ -293,7 +294,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     context.set_offline(False)
     before=p.evaluate('state')
     for path in ['index.html','archive.js','sw.js','icon-192.png','icon-512.png','apple-touch-icon.png','manifest.webmanifest']:
-        shutil.copy(path,site)
+        (site/path).write_bytes(subprocess.check_output(['git','show','v0.7-published:'+path]))
     p.evaluate("async()=> (await navigator.serviceWorker.getRegistration()).update().then(()=>true)")
     p.wait_for_function("async()=>!!(await navigator.serviceWorker.getRegistration()).waiting")
     p.close()
@@ -306,6 +307,20 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     new,n,total=cache_info()
     assert n==120 and new!=final
     print('Cache 0.7',total,'delta',total-size)
+    for folder in ['media','variants']:
+        shutil.copytree(folder,site/folder,dirs_exist_ok=True)
+    for path in ['index.html','archive.js','stats.js','media-map.js','sw.js']:
+        shutil.copy(path,site)
+    p.evaluate("async()=> (await navigator.serviceWorker.getRegistration()).update().then(()=>true)")
+    p.wait_for_function("async()=>!!(await navigator.serviceWorker.getRegistration()).waiting")
+    p.close()
+    wait_active(new)
+    p=visit('index.html')
+    p.wait_for_function("offlineStatus.textContent.includes('installate')")
+    assert '0.8' in p.inner_text('.footer') and p.evaluate('state')==before
+    current,n,total8=cache_info()
+    assert n==121 and current!=new
+    print('Cache 0.8',total8,'delta',total8-total)
     # Origine distinta, avvio senza dati e migrazione da solo localStorage.
     for seed in [None,old,dict(old,version=99)]:
         isolated = context.browser.new_context() if context.browser else None

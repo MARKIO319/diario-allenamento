@@ -1,4 +1,4 @@
-# Inventario 0.6.3
+# Inventario 0.8
 
 Byte compressi per modalità, posa e ciclo sommati. Le fonti descrivono i gesti generali. Gli angoli specifici seguono la scheda. [Metodo e diritti](ATLANTE.md).
 
@@ -28,4 +28,4 @@ Byte compressi per modalità, posa e ciclo sommati. Le fonti descrivono i gesti 
 | side | Side plank | 4/4 | 3376 | 10374 | 10726 | 10474 | [Da validare](https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/core-strength/art-20546851) |
 | slanci | Slanci diagonali al cavo basso | 1/4 | 38843 | — | — | — | Da confermare direzione della diagonale e orientamento rispetto al cavo. |
 | tavolo | Tavolo isometrico | 0/4 | — | — | — | — | Quali appoggi, quale orientamento del tronco e quali angoli di anche e ginocchia? |
-| y | Alzate a Y panca 60° | 4/4 | 25784 | 72022 | 76160 | 75386 | [Da validare](https://nrotc.oregonstate.edu/sites/nrotc.oregonstate.edu/files/nrotc_pre-arrival_physical_training_plan.pdf#page=13) |
+| y | Alzate a Y panca 60° | 4/4 | 25784 | 67662 | 71630 | 73108 | [Da validare](https://nrotc.oregonstate.edu/sites/nrotc.oregonstate.edu/files/nrotc_pre-arrival_physical_training_plan.pdf#page=13) |
