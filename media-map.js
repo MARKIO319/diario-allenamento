@@ -763,11 +763,11 @@ const mediaMap = {
     },
     "abductor-donna-loop.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 208384,
-      "frames": 64,
+      "bytes": 72754,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -776,10 +776,10 @@ const mediaMap = {
     },
     "abductor-donna.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 6336,
+      "bytes": 6382,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -815,11 +815,11 @@ const mediaMap = {
     },
     "adductor-donna-loop.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 199688,
-      "frames": 64,
+      "bytes": 75130,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -828,10 +828,10 @@ const mediaMap = {
     },
     "adductor-donna.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 7292,
+      "bytes": 6960,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -867,11 +867,11 @@ const mediaMap = {
     },
     "affondi-donna-loop.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 240216,
-      "frames": 64,
+      "bytes": 114338,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -880,10 +880,10 @@ const mediaMap = {
     },
     "affondi-donna.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 4344,
+      "bytes": 4526,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -919,11 +919,11 @@ const mediaMap = {
     },
     "crunch-donna-loop.webp": {
       "size": [
-        480,
-        300
+        440,
+        308
       ],
-      "bytes": 136666,
-      "frames": 64,
+      "bytes": 102798,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -932,10 +932,10 @@ const mediaMap = {
     },
     "crunch-donna.webp": {
       "size": [
-        480,
-        300
+        440,
+        308
       ],
-      "bytes": 6236,
+      "bytes": 10114,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -971,11 +971,11 @@ const mediaMap = {
     },
     "curlincline-donna-loop.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 91230,
-      "frames": 64,
+      "bytes": 89280,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -984,10 +984,10 @@ const mediaMap = {
     },
     "curlincline-donna.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 7404,
+      "bytes": 9272,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -1023,11 +1023,11 @@ const mediaMap = {
     },
     "curlleg-donna-loop.webp": {
       "size": [
-        456,
-        366
+        440,
+        308
       ],
-      "bytes": 82752,
-      "frames": 64,
+      "bytes": 76840,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -1036,10 +1036,10 @@ const mediaMap = {
     },
     "curlleg-donna.webp": {
       "size": [
-        456,
-        366
+        440,
+        308
       ],
-      "bytes": 7956,
+      "bytes": 9976,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -1127,11 +1127,11 @@ const mediaMap = {
     },
     "deadbug-donna-loop.webp": {
       "size": [
-        480,
-        300
+        440,
+        308
       ],
-      "bytes": 240042,
-      "frames": 128,
+      "bytes": 235432,
+      "frames": 64,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -1140,10 +1140,10 @@ const mediaMap = {
     },
     "deadbug-donna.webp": {
       "size": [
-        480,
-        300
+        440,
+        308
       ],
-      "bytes": 5712,
+      "bytes": 9966,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -1179,11 +1179,11 @@ const mediaMap = {
     },
     "laterali-donna-loop.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 145398,
-      "frames": 64,
+      "bytes": 73420,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -1192,10 +1192,10 @@ const mediaMap = {
     },
     "laterali-donna.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 4864,
+      "bytes": 5252,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -1231,10 +1231,10 @@ const mediaMap = {
     },
     "plank-donna.webp": {
       "size": [
-        480,
-        300
+        440,
+        308
       ],
-      "bytes": 6332,
+      "bytes": 12376,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -1257,11 +1257,11 @@ const mediaMap = {
     },
     "pressa-donna-loop.webp": {
       "size": [
-        480,
-        300
+        440,
+        308
       ],
-      "bytes": 223306,
-      "frames": 64,
+      "bytes": 122738,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -1270,10 +1270,10 @@ const mediaMap = {
     },
     "pressa-donna.webp": {
       "size": [
-        480,
-        300
+        440,
+        308
       ],
-      "bytes": 12466,
+      "bytes": 9702,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -1309,11 +1309,11 @@ const mediaMap = {
     },
     "pushdown-donna-loop.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 128568,
-      "frames": 64,
+      "bytes": 61174,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -1322,10 +1322,10 @@ const mediaMap = {
     },
     "pushdown-donna.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 5870,
+      "bytes": 5706,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -1361,11 +1361,11 @@ const mediaMap = {
     },
     "rdl-donna-loop.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 215610,
-      "frames": 64,
+      "bytes": 95970,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -1374,10 +1374,10 @@ const mediaMap = {
     },
     "rdl-donna.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 4522,
+      "bytes": 6810,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -1413,11 +1413,11 @@ const mediaMap = {
     },
     "row-donna-loop.webp": {
       "size": [
-        456,
-        366
+        440,
+        308
       ],
-      "bytes": 149742,
-      "frames": 64,
+      "bytes": 68684,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -1426,10 +1426,10 @@ const mediaMap = {
     },
     "row-donna.webp": {
       "size": [
-        456,
-        366
+        440,
+        308
       ],
-      "bytes": 7424,
+      "bytes": 6700,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -1465,10 +1465,10 @@ const mediaMap = {
     },
     "side-donna.webp": {
       "size": [
-        480,
-        300
+        440,
+        308
       ],
-      "bytes": 6262,
+      "bytes": 10474,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -1491,11 +1491,11 @@ const mediaMap = {
     },
     "y-donna-loop.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 114124,
-      "frames": 64,
+      "bytes": 69752,
+      "frames": 32,
       "format": "WEBP",
       "animated": true,
       "source": "tools/atlas",
@@ -1504,10 +1504,10 @@ const mediaMap = {
     },
     "y-donna.webp": {
       "size": [
-        396,
-        456
+        352,
+        440
       ],
-      "bytes": 5886,
+      "bytes": 5634,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
