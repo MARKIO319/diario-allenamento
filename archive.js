@@ -221,6 +221,7 @@ function transact(action){
 function activate(record){
   library=validateLibrary(record.book);
   revision=record.revision;
+  weekly=record.weekly||{};
   recovery=record.copies||{};
   exportsByScope=record.exports;
   profile=library.profiles.find(p=>p.id===library.active);
@@ -258,7 +259,8 @@ async function changeBook(edit,protect=false){
   });
   activate(result);
 }
-function save(){
+function save(finalAction=false){
+  const suggest=finalAction&&state.day===(cycle.plan?all.length-1:2);
   state.updated=Date.now();
   const snapshot=structuredClone(state),pid=profile.id,cid=cycle.id;
   dirty=true;
@@ -271,8 +273,13 @@ function save(){
         const c=p?.cycles.find(c=>c.id===cid);
         check(c&&record.book.active===pid&&p.current===cid,'Selezione cambiata');
         c.data=validate(snapshot,c.plan);
+        if(suggest){
+          const k=weekKey(pid,cid,snapshot.week);
+          (record.weekly??={})[k]??='pending';
+        }
       });
       revision=record.revision;
+      if(suggest){weekly=record.weekly;weeklyNotice();}
       if(queue===operation){
         dirty=false;
         storage='Archivio locale · salvato';
@@ -348,6 +355,7 @@ async function perform(task){
   }catch(err){
     if($('profiles'))$('profiles').value=profile.id;
     if($('cycles'))$('cycles').value=profile.current;
+    if(!$('message'))showTab('data');
     $('message').textContent='Operazione non riuscita. '+(err instanceof SyntaxError?'JSON non valido':err.message);
     $('message').scrollIntoView({block:'center'});
   }finally{main.inert=false;}
@@ -407,17 +415,24 @@ async function exportData(full){
   const scope=full?'archive':'profile',id=full?'all':profile.id;
   const data=structuredClone(full?validateLibrary(library):validateProfile(profile));
   const json=JSON.stringify(await envelope(scope,data));
-  download('diario-'+scope+'-'+new Date().toISOString().slice(0,10)+'.json',json,'application/json');
+  download(fileName(full?'archivio':'profilo'),json,'application/json');
   $('message').textContent='Esportazione avviata. Verifica il file salvato.';
   if(dirty)return;
   let record;
-  try{record=await transact(r=>{r.exports[id]=Date.now();});}
+  try{record=await transact(r=>{
+    r.exports[id]=Date.now();
+    if(full)for(const k of Object.keys(r.weekly||{})){
+      if(r.weekly[k]==='pending')r.weekly[k]='exported';
+    }
+  });}
   catch{
     $('message').textContent='Esportazione avviata. Data non salvata, verifica il file e riapri il diario.';
     return;
   }
   revision=record.revision;
   exportsByScope=record.exports;
+  weekly=record.weekly||{};
+  weeklyNotice();
   updateDates();
 }
 function updateDates(){
@@ -449,5 +464,54 @@ function bindBackup(){
     const x=await readFile(file);
     if(id==='sheet')preview('sheet',x);
     else{const {scope,data}=await unpack(x);preview(scope,data);}
+  });
+}
+
+// Il nome non contiene dati del profilo. La sequenza resta locale.
+const downloadCounts=new Map();
+function fileName(kind,now=new Date()){
+  const pad=n=>String(n).padStart(2,'0');
+  const date=[now.getFullYear(),pad(now.getMonth()+1),pad(now.getDate())].join('-');
+  const time=[now.getHours(),now.getMinutes(),now.getSeconds()].map(pad).join('-');
+  const base='Diario-v'+$('appVersion').textContent+'-'+kind+'-'+date+'_'+time;
+  let n=(downloadCounts.get(base)||0)+1;
+  try{
+    const key='diario.download.'+kind;
+    const last=JSON.parse(localStorage.getItem(key));
+    if(last?.base===base&&Number.isSafeInteger(last.n))n=Math.max(n,last.n+1);
+    localStorage.setItem(key,JSON.stringify({base,n}));
+  }catch{}
+  downloadCounts.set(base,n);
+  return base+(n>1?'-'+n:'')+(kind==='serie'?'.csv':'.json');
+}
+
+// Le due giornate addome del piano incorporato non sono allenamenti principali.
+function weekKey(p,c,w){return p+':'+c+':'+w;}
+let weekly={};
+function weeklyNotice(){
+  const box=$('weekly');
+  box.replaceChildren();
+  if(!cycle)return;
+  const key=weekKey(profile.id,cycle.id,state.week);
+  if(weekly[key]!=='pending')return;
+  const days=cycle.plan?all.length:3;
+  const done=Array.from({length:days},(_,i)=>state.sessions[sid(state.week,i)])
+    .filter(s=>s&&(s.completed||Object.values(s.sets).every(r=>r.done))).length;
+  const last=exportsByScope.all?new Date(exportsByScope.all).toLocaleString('it-IT'):'mai';
+  box.innerHTML=`<section><h2>Backup · settimana ${state.week}</h2>
+    <p>Giornate completate o archiviate: ${done} su ${days}. Salva una copia di tutti i profili.</p>
+    <p>Ultima esportazione completa avviata · ${last}</p>
+    <div class="row"><button class="primary" id="weeklyExport">Esporta archivio completo</button>
+    <button id="later">Più tardi</button></div><small>Puoi esportare anche da Dati.</small></section>`;
+  $('weeklyExport').onclick=()=>{
+    showTab('data');
+    $('exportAll').click();
+    $('message').scrollIntoView({block:'center'});
+  };
+  $('later').onclick=()=>perform(async()=>{
+    const result=await transact(r=>{(r.weekly??={})[key]='dismissed';});
+    revision=result.revision;
+    weekly=result.weekly;
+    weeklyNotice();
   });
 }
