@@ -1,6 +1,12 @@
 # Diario Allenamento · Registro
 
-## 1.0 · bozza, senza rilascio
+## 1.0 · pubblicata
+
+Confermati controllo generale su iPhone della 0.9, backup aggiornato e consenso al rilascio. PR #10 integrata con commit 2f76d37b5b03eb8885d31747a696c0840bb07672 e tag v1.0-published. [Deploy Pages riuscito](https://github.com/MARKIO319/diario-allenamento/actions/runs/51404974152). Questo aggiornamento del registro resta su registro/v1.0.
+
+Sul sito pubblico in contesti Chromium temporanei con soli dati sintetici sono stati verificati versione 1.0, worker, 146 impronte incluse 113 risorse multimediali, migrazione DB 2 → 3, storico, profili, trasferimento, ripristino e recupero offline. Impostazioni separate, persistenza, sei manifest senza errori di installabilità e ritorno alla scelta predefinita in caso di errore. Chromium offline e WebKit Linux hanno rilevato tre avvii a 660 Hz e uno a 960 Hz in ciascun tema. Il passaggio 0.9 → 1.0 è stato provato in regressione locale. Il sito serviva già la 1.0 all’apertura del profilo di prova. Restano da controllare su iPhone la 1.0 e la gestione dell’icona Home. Non disinstallare.
+
+### Prove precedenti al rilascio
 
 [PR #10](https://github.com/MARKIO319/diario-allenamento/pull/10) da v0.9-published (8d4b1e8). Confermate visibilità della 0.9 ed esportazione del backup completo. Restano da verificare i singoli controlli fisici.
 
