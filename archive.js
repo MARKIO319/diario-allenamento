@@ -153,7 +153,7 @@ function migrate(current,rev,raw,previous,last){
   if(previous!==undefined){
     const copy=structuredClone(book);
     copy.profiles[0].cycles[0].data=validate(previous);
-    record.previous=copy.profiles[0];
+    record.copies={[p.id]:copy.profiles[0]};
   }
   return record;
 }
@@ -221,7 +221,7 @@ function transact(action){
 function activate(record){
   library=validateLibrary(record.book);
   revision=record.revision;
-  recovery=record.previous;
+  recovery=record.copies||{};
   exportsByScope=record.exports;
   profile=library.profiles.find(p=>p.id===library.active);
   cycle=profile.cycles.find(c=>c.id===profile.current);
@@ -244,10 +244,15 @@ async function changeBook(edit,protect=false){
     const next=edit(book)||book;
     validateLibrary(next);
     if(protect){
-      record.previous=protect==='all'?record.book:record.book.profiles.find(p=>p.id===protect);
-      record.exports={...record.exports};
-      if(protect==='all')record.exports={};
-      else delete record.exports[protect];
+      record.copies ||= {};
+      if(protect==='all'){
+        record.copies.all=record.book;
+        record.exports={};
+      }else{
+        check(protect===record.book.active);
+        record.copies[protect]=active(record.book);
+        delete record.exports[protect];
+      }
     }
     record.book=next;
   });
@@ -296,7 +301,7 @@ function profilePanel(){
 
 // JSON.parse da solo accetta proprietà ripetute, anche scritte con escape diversi.
 async function readFile(file){
-  check(file.size<=64*1024*1024,'File oltre 64 MiB');
+  check(file.size>0,'File vuoto');
   const raw=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
   const obj=JSON.parse(raw),stack=[];
   for(const [token] of raw.matchAll(/"(?:[^"\\]|\\.)*"\s*:?|[{}]/g)){
@@ -363,7 +368,7 @@ function preview(scope,data){
     const plan=compilePlan(data);
     addCycle(structuredClone(profile),data);
     title='Aggiungi a '+profile.name+' · '+plan.title+' ('+plan.id+') · '+plan.weeks+' settimane\n'+
-      data.days.map(d=>d.name+'\n'+d.exercises.map(e=>e.name+' · '+e.variant+' · '+e.difficulty+' · '+
+      data.days.map(d=>d.name+'\n'+d.exercises.map(e=>e.name+' · '+e.variant+' · '+e.difficulty+' · '+({none:'senza carico',optional:'kg facoltativi',kg:'kg'})[e.load]+' · recupero '+e.rest+' s · '+
         e.progression.map(s=>s.sets+'×'+s.target).join(', ')+(e.unit==='seconds'?' s':' rip.')).join('\n')).join('\n');
     edit=b=>addCycle(active(b),data);
   }else if(scope==='archive'){
@@ -391,7 +396,7 @@ function preview(scope,data){
   cancel.textContent='Annulla';
   cancel.onclick=()=>box.replaceChildren();
   ok.onclick=()=>perform(async()=>{
-    if(protect&&!confirm('Sostituire '+(protect==='all'?'l’intero archivio':'il solo profilo attivo')+'? La nuova copia di sicurezza sostituirà la copia precedente.'))return;
+    if(protect&&!confirm('Sostituire '+(protect==='all'?'l’intero archivio':'il solo profilo attivo')+'? La copia di sicurezza sostituirà quella precedente dello stesso ambito.'))return;
     await applyEdit(edit,protect);
     $('message').scrollIntoView({block:'center'});
   });
@@ -405,7 +410,12 @@ async function exportData(full){
   download('diario-'+scope+'-'+new Date().toISOString().slice(0,10)+'.json',json,'application/json');
   $('message').textContent='Esportazione avviata. Verifica il file salvato.';
   if(dirty)return;
-  const record=await transact(r=>{r.exports[id]=Date.now();});
+  let record;
+  try{record=await transact(r=>{r.exports[id]=Date.now();});}
+  catch{
+    $('message').textContent='Esportazione avviata. Data non salvata, verifica il file e riapri il diario.';
+    return;
+  }
   revision=record.revision;
   exportsByScope=record.exports;
   updateDates();
@@ -425,14 +435,17 @@ function bindBackup(){
   }));
   $('export').onclick=()=>perform(()=>exportData(false));
   $('exportAll').onclick=()=>perform(()=>exportData(true));
-  $('undo').disabled=!recovery||!!(recovery.id&&recovery.id!==profile.id);
-  $('undo').onclick=()=>perform(()=>preview(recovery.id?'profile':'archive',structuredClone(recovery)));
+  for(const [button,id,scope] of [['undo',profile.id,'profile'],['undoAll','all','archive']]){
+    $(button).disabled=!recovery[id];
+    $(button).onclick=()=>perform(()=>preview(scope,structuredClone(recovery[id])));
+  }
   for(const id of ['sheet','import'])$(id).onchange=e=>perform(async()=>{
     const file=e.target.files[0];
     e.target.value='';
     $('preview').replaceChildren();
     $('message').textContent='';
     if(!file)return;
+    if(id==='sheet')check(file.size<=4*1024*1024,'Scheda oltre 4 MiB');
     const x=await readFile(file);
     if(id==='sheet')preview('sheet',x);
     else{const {scope,data}=await unpack(x);preview(scope,data);}

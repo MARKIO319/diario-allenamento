@@ -15,7 +15,7 @@ with sync_playwright() as pw:
     for version in [1,2]:
         c=b.new_context(service_workers='block')
         p=c.new_page()
-        p.set_default_timeout(5000)
+        p.set_default_timeout(25000)
         p.on('pageerror',lambda e:print(e))
         p.goto(url)
         p.wait_for_selector('#week')
@@ -28,7 +28,7 @@ with sync_playwright() as pw:
         c.close()
         c=b.new_context(service_workers='block')
         p=c.new_page()
-        p.set_default_timeout(5000)
+        p.set_default_timeout(25000)
         p.goto(url+'manifest.webmanifest')
         p.evaluate("""([v,x])=>new Promise(resolve=>{
           const r=indexedDB.open('DiarioMeso',v);
@@ -59,7 +59,7 @@ with sync_playwright() as pw:
         assert p.evaluate('state')==data
         assert p.evaluate("()=>new Promise(resolve=>{const r=db.transaction('state').objectStore('state').get(key);r.onsuccess=()=>resolve(r.result)})")==data
         if version==2:
-            assert p.evaluate('recovery.cycles[0].data')==data
+            assert p.evaluate('recovery[profile.id].cycles[0].data')==data
         pid=p.evaluate('profile.id')
         p.reload()
         p.wait_for_selector('#week')

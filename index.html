@@ -257,7 +257,7 @@ function renderData(){$('data').innerHTML=`${profilePanel()}<section><h2>Dimostr
 <div class="row"><button id="export" class="primary">Esporta questo profilo</button><button id="exportAll">Esporta archivio completo</button><button id="csv" ${cycle?'':'disabled'}>CSV del ciclo</button></div>
 <p id="lastExport"></p>
 <label>Apri backup JSON<input type="file" id="import" accept=".json,application/json"></label>
-<button id="undo">Anteprima copia precedente</button></section>
+<button id="undo">Copia precedente del profilo</button> <button id="undoAll">Copia precedente dell’intero archivio</button></section>
 <section><h2>Importazione</h2><div id="preview"></div><p id="message" role="status"></p></section>
 <section><h2>Uso offline</h2>Apri l’app da Home con connessione e attendi la conferma offline. Non disinstallarla per aggiornare l’icona. IndexedDB 3 · Backup 3 · Lettura backup da 0.3.</section>`;bindBackup();bindSound();$('csv').onclick=()=>{const q=v=>'"'+String(v??'').replace(/^\s*[=+@-]/,x=>"'"+x).replaceAll('"','""')+'"';let rows=[['Mesociclo','Settimana','Giorno','Data','Esercizio','Serie','Sottoserie','Kg','Ripetizioni','Completata']];for(const [k,s] of Object.entries(state.sessions)){const [,w,d]=k.split(':');for(const [rk,r] of Object.entries(s.sets)){if(!r.done&&!r.kg&&!r.reps)continue;const [id,i,j]=rk.split(':'),e=all[+d].find(x=>x.id===id);rows.push([cycle.id,w,names[+d],s.date,e?.parts?.[+j]||e?.n||id,+i+1,+j+1,r.kg,r.reps,r.done?'Sì':'No']);}}download('diario-meso.csv','\ufeff'+rows.map(r=>r.map(q).join(';')).join('\r\n'),'text/csv;charset=utf-8');};}
 const soundKey='meso.timer.sound';
