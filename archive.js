@@ -279,7 +279,13 @@ function save(finalAction=false){
         }
       });
       revision=record.revision;
-      if(suggest){weekly=record.weekly;weeklyNotice();}
+      if(suggest){
+        const k=weekKey(pid,cid,snapshot.week);
+        const isNew=!weekly[k]&&snapshot.week===state.week;
+        weekly=record.weekly;
+        weeklyNotice();
+        if(isNew&&!$('plan').classList.contains('hidden'))$('weekly').scrollIntoView({block:'nearest'});
+      }
       if(queue===operation){
         dirty=false;
         storage='Archivio locale · salvato';

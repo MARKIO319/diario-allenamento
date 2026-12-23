@@ -727,7 +727,7 @@ const mediaMap = {
         352,
         440
       ],
-      "bytes": 66462,
+      "bytes": 62894,
       "frames": 32,
       "format": "WEBP",
       "animated": true,
@@ -753,7 +753,7 @@ const mediaMap = {
         352,
         440
       ],
-      "bytes": 5560,
+      "bytes": 4768,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -1494,7 +1494,7 @@ const mediaMap = {
         352,
         440
       ],
-      "bytes": 69752,
+      "bytes": 68046,
       "frames": 32,
       "format": "WEBP",
       "animated": true,
@@ -1507,7 +1507,7 @@ const mediaMap = {
         352,
         440
       ],
-      "bytes": 5634,
+      "bytes": 5062,
       "frames": 1,
       "format": "WEBP",
       "animated": false,
@@ -1520,7 +1520,7 @@ const mediaMap = {
         352,
         440
       ],
-      "bytes": 70630,
+      "bytes": 66698,
       "frames": 32,
       "format": "WEBP",
       "animated": true,
@@ -1533,7 +1533,7 @@ const mediaMap = {
         352,
         440
       ],
-      "bytes": 5530,
+      "bytes": 4932,
       "frames": 1,
       "format": "WEBP",
       "animated": false,

@@ -82,7 +82,7 @@ Path("media-map.js").write_text(
 assert set(catalog) == set(re.findall(r"E\('([^']+)'", plan))
 assert set(sources) == {p.stem for p in out.glob("*.webp") if "-loop" not in p.name}
 rows = [
-    "# Inventario 0.6.3",
+    "# Inventario 0.8",
     "",
     "Byte compressi per modalità, posa e ciclo sommati. Le fonti descrivono i gesti generali. Gli angoli specifici seguono la scheda. [Metodo e diritti](ATLANTE.md).",
     "",

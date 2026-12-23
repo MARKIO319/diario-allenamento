@@ -87,7 +87,7 @@ def place(name, i):
         sc.render.resolution_x, sc.render.resolution_y = 352, 440
         scale = {
             "laterali": 2.1,
-            "y": 2.18,
+            "y": 2.36,
             "pushdown": 2.12,
             "curlincline": 1.79,
             "abductor": 1.95,

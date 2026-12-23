@@ -65,14 +65,14 @@ function statistics(){
   let t,peers;
   function choose(){
     t=list[+$('movement').value];
-    $('variant').textContent=t.name+' · '+t.day+(t.e.custom?' · '+t.e.variant+' · '+t.e.difficulty:'');
+    $('variant').textContent=t.e.custom?t.name+' · '+t.day+' · '+t.e.variant+' · '+t.e.difficulty:(t.name.length>25?t.name:'');
     peers=[];
     for(const c of profile.cycles){
       if(c===cycle||!cycle.plan||!c.plan)continue;
       const match=tracks(c).find(other=>other.signature===t.signature);
       if(match)peers.push({c,match});
     }
-    $('versus').innerHTML='<option value="">Prima e ultima misura</option>'+peers.map(({c},i)=>
+    $('versus').innerHTML='<option value="">Inizio e fine</option>'+peers.map(({c},i)=>
       `<option value="${i}">${esc(cycleTitle(c))} · ${c.id}</option>`).join('');
     $('metric').innerHTML=(t.e.load==='none'?'':'<option value="kg">Carico · kg</option>')+
       `<option value="actual">${t.unit==='s'?'Tenuta · s':'Ripetizioni'}</option><option value="sets">Serie fatte</option>`;
@@ -98,8 +98,9 @@ function statistics(){
     const bar=(v,label)=>`<div class="plot"><span>${label}</span><span class="rail"><i style="width:${max&&v!==null?100*v/max:0}%"></i></span><b>${v===null?'—':fmt(v)+' '+unit}</b></div>`;
     let summary='Nessuna misura disponibile in questo periodo.';
     if(peer)summary='A · '+cycle.id+' rispetto a B · '+peer.c.id+' nelle stesse settimane. Differenza A − B.';
-    else if(valid.length===1)summary='Per il confronto serve una seconda settimana con dati.';
-    else if(valid.length>1)summary='S'+valid[0].w+' → S'+valid.at(-1).w+' · '+diff(valid.at(-1).value,valid[0].value);
+    if(peer&&!valid.some(p=>b[p.w-lo].value!==null))summary+=' Nessuna settimana con misure in entrambi i cicli.';
+    else if(!peer&&valid.length===1)summary='Per il confronto serve una seconda settimana con dati.';
+    else if(!peer&&valid.length>1)summary='S'+valid[0].w+' → S'+valid.at(-1).w+' · '+diff(valid.at(-1).value,valid[0].value);
     const rows=a.flatMap(p=>p.rows);
     $('results').innerHTML=`<h3>${metric==='sets'?'Serie completate':'Massimo per serie completata'} · ${unit}</h3>
       <p class="delta">${esc(summary)}</p>
