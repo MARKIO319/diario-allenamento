@@ -62,7 +62,7 @@ with sync_playwright() as pw:
     theme('dark')
     p.emulate_media(color_scheme='light')
     theme('light')
-    p.click('#dataTab')
+    p.click('#settingsTab')
     assert p.input_value('#theme')=='auto'
     p.select_option('#theme','dark')
     p.check('#largeText')
@@ -93,11 +93,12 @@ with sync_playwright() as pw:
         p.set_viewport_size({'width':width,'height':812})
         for mode in ['light','dark']:
             for large in [False,True]:
-                p.click('#dataTab')
+                p.click('#settingsTab')
                 p.select_option('#theme',mode)
                 theme(mode)
                 p.set_checked('#largeText',large)
                 verify()
+                p.click('#dataTab')
                 p.set_input_files('#import',dict(name='test.json',mimeType='application/json',buffer=b'{'))
                 p.wait_for_function("document.getElementById('message').textContent.includes('non riuscita')")
                 verify()
@@ -118,7 +119,7 @@ with sync_playwright() as pw:
                 p.click('#histTab')
                 assert p.is_visible('#results table')
     assert before==p.evaluate('library')
-    p.click('#dataTab')
+    p.click('#settingsTab')
     p.select_option('#theme','auto')
     p.emulate_media(color_scheme='dark')
     theme('dark')

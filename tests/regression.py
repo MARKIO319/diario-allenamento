@@ -322,7 +322,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     assert n==121 and current!=new
     print('Cache 0.8',total8,'delta',total8-total)
     for path in ['index.html','stats.js','sw.js']:
-        shutil.copy(path,site)
+        (site/path).write_bytes(subprocess.check_output(['git','show','v0.9-published:'+path]))
     p.evaluate("async()=> (await navigator.serviceWorker.getRegistration()).update().then(()=>true)")
     p.wait_for_function("async()=>!!(await navigator.serviceWorker.getRegistration()).waiting")
     p.close()
@@ -333,6 +333,21 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     updated,n,total9=cache_info()
     assert n==121 and updated!=current
     print('Cache 0.9',total9,'delta',total9-total8)
+    for m in Path('.').glob('*.webmanifest'):shutil.copy(m,site)
+    shutil.copytree('icons',site/'icons')
+    previous=updated
+    for path in ['index.html','stats.js','sw.js']:
+        shutil.copy(path,site)
+    p.evaluate("async()=> (await navigator.serviceWorker.getRegistration()).update().then(()=>true)")
+    p.wait_for_function("async()=>!!(await navigator.serviceWorker.getRegistration()).waiting")
+    p.close()
+    wait_active(previous)
+    p=visit('index.html')
+    p.wait_for_function("offlineStatus.textContent.includes('installate')")
+    assert '1.0' in p.inner_text('.footer') and p.evaluate('state')==before
+    updated,n,total10=cache_info()
+    assert n==146 and updated!=previous
+    print('Cache 1.0',total10,'delta',total10-total9)
     # Origine distinta, avvio senza dati e migrazione da solo localStorage.
     for seed in [None,old,dict(old,version=99)]:
         isolated = context.browser.new_context() if context.browser else None
