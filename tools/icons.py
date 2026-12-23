@@ -1,4 +1,4 @@
-"""Rigenera soltanto i tre pacchetti alternativi dalla radice del progetto."""
+"""Rigenera soltanto i pacchetti alternativi dalla radice del progetto."""
 from pathlib import Path
 import json,shutil
 from playwright.sync_api import sync_playwright
@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=shutil.which('chromium'))
     page=browser.new_page()
-    for key in ['premium','diario','performance','movimento']:
+    for key in ['premium','diario','performance','movimento','calisthenics']:
         manifest=json.loads(Path('manifest.webmanifest').read_text())
         svg=Path(f'icons/{key}.svg').read_text()
         for size in (180,192,512):
