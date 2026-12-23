@@ -360,6 +360,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     p.evaluate("""async()=>{const reg=await navigator.serviceWorker.getRegistration();
         await reg.update()}""")
     p.wait_for_function("offlineStatus.textContent.includes('non riuscito')")
+    assert p.evaluate("async key=>(await caches.keys()).filter(k=>k.startsWith('diario-meso:')).join()===key",updated)
     context.set_offline(True)
     p.reload()
     p.wait_for_selector('#week')

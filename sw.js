@@ -1,4 +1,4 @@
-const VERSION = '08e325a3aa8ffa28';
+const VERSION = '44e1c3a99cde2cb2';
 const ASSETS = {
   "index.html": "e66fd3af03a54924caa31b1322737a5c2a9d83e512dc9297e0e3020431f8f233",
   "archive.js": "816c1db336e2ebf2270013e2ec38de0593f44932fbe5ffc7c1d533331eaeeb60",

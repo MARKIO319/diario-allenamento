@@ -13,7 +13,8 @@ paths.append("apple-touch-icon.png")
 paths.append("stats.js")
 assets = {p: hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in paths}
 manifest = json.dumps(assets, indent=2)
-version = hashlib.sha256(manifest.encode()).hexdigest()[:16]
 sw = Path('sw.js')
 body = sw.read_text().split('// Worker\n',1)[1]
+# Anche una modifica della sola logica del worker deve isolare la cache candidata.
+version = hashlib.sha256((manifest+'\n'+body).encode()).hexdigest()[:16]
 sw.write_text(f"const VERSION = '{version}';\nconst ASSETS = {manifest};\n// Worker\n"+body)
