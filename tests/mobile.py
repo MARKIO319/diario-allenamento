@@ -28,7 +28,7 @@ def saved():
 with TemporaryDirectory() as tmp, sync_playwright() as pw:
     site = Path(tmp)/'diario-allenamento'
     site.mkdir()
-    for f in ['index.html','archive.js','media-map.js','sw.js','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png']:
+    for f in ['index.html','archive.js','stats.js','media-map.js','sw.js','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png']:
         shutil.copy(f,site)
     shutil.copytree('variants',site/'variants')
     shutil.copytree('media',site/'media')

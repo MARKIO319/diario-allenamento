@@ -1,6 +1,6 @@
-const VERSION = 'cf20716eead8db09';
+const VERSION = '8ff99cd8378bb913';
 const ASSETS = {
-  "index.html": "dfc8f668aa6fb7e1d3209047acf80ff4368bce1948a2b20d4b5d1027ef97fea4",
+  "index.html": "fa7ae26d028cf6218870f576069cfaa4581e0674afe38aad0be71abd8ecdb6bd",
   "archive.js": "af665564a935b6d7fdf578ce638273cb6628b6e0a9f252f9ef03f9ba6dc34b8b",
   "manifest.webmanifest": "b0ce75741f352ae42f24c965472acaaa1f6105d44773c7f7ebd1235e812901cf",
   "icon-192.png": "7bd8c3feb18343c2de76119cc103ae2ad7f37f6e0493db20db6631b0f52f675a",
@@ -119,7 +119,8 @@ const ASSETS = {
   "variants/y-donna.webp": "5ea0d05484e67352e6384458cfa0580ff834dd386259d1870e46ce24fff5324c",
   "variants/y-uomo-loop.webp": "8947765a83ac02b97047841c38d02ec62f412696ca66d87209b294d819b16d55",
   "variants/y-uomo.webp": "249e3a6ad201c59060442017af32d1b3931e4dead0c30815ca008eeee05cd0c8",
-  "apple-touch-icon.png": "06af4b0a0fd0e979c6ff44123e07b66d7750332e3d9c7cb240717d7c7f0c690d"
+  "apple-touch-icon.png": "06af4b0a0fd0e979c6ff44123e07b66d7750332e3d9c7cb240717d7c7f0c690d",
+  "stats.js": "2d050ee542314eac31c3d6c2e4887a3b9ea1d9044dfa013603983a849137dfc6"
 };
 // Worker
 const prefix = 'diario-meso:' + self.registration.scope + ':';
