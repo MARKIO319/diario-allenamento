@@ -1,4 +1,55 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#142d37"><meta name="apple-mobile-web-app-capable" content="yes"><title>Diario allenamento</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><script data-appearance>
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#142d37"><meta name="apple-mobile-web-app-capable" content="yes"><title>Diario allenamento</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><script data-icons>
+const iconNames={classic:'Attuale',premium:'Fitness premium',diario:'Diario moderno',performance:'Performance',movimento:'Movimento',calisthenics:'Calisthenics'};
+let iconChoice='classic',iconRequest=0,iconNotice='';
+try{
+  const savedIcon=localStorage.getItem('diario.icon');
+  if(Object.hasOwn(iconNames,savedIcon))iconChoice=savedIcon;
+}catch{}
+function iconFile(id,size){
+  if(id==='classic')return size===180?'apple-touch-icon.png':'icon-'+size+'.png';
+  return 'icons/'+id+'-'+size+'.png';
+}
+function manifestFile(id){return (id==='classic'?'manifest':id)+'.webmanifest'}
+function linkIcon(id){
+  document.querySelector('[rel=manifest]').setAttribute('href',manifestFile(id));
+  document.querySelector('[rel=apple-touch-icon]').setAttribute('href',iconFile(id,180));
+}
+if(iconChoice!=='classic')linkIcon(iconChoice);
+function paintIcon(){
+  document.getElementById('appIcon').src=iconFile(iconChoice,180);
+  for(const b of document.querySelectorAll('[data-icon]'))b.setAttribute('aria-pressed',String(b.dataset.icon===iconChoice));
+  const status=document.getElementById('iconStatus');
+  if(status)status.textContent=iconNotice;
+}
+async function chooseIcon(id,save=true){
+  const request=++iconRequest;
+  let notice='';
+  try{
+    if(id!=='classic'){
+      const response=await fetch(manifestFile(id));
+      const m=await response.json();
+      if(!response.ok||m.id!=='./'||m.scope!=='./'||m.start_url!=='./index.html'||m.icons.length!==2)throw Error();
+      await Promise.all([180,192,512].map(async size=>{
+        const img=new Image();
+        img.src=iconFile(id,size);
+        if(size!==180&&!m.icons.some(i=>i.src===iconFile(id,size)&&i.sizes===size+'x'+size))throw Error();
+        await img.decode();
+        if(img.naturalWidth!==size||img.naturalHeight!==size)throw Error();
+      }));
+    }
+  }catch{
+    id='classic';
+    notice='Icona non disponibile. Uso quella predefinita.';
+  }
+  if(request!==iconRequest)return;
+  iconChoice=id;
+  linkIcon(id);
+  if(save)try{localStorage.setItem('diario.icon',id)}catch{notice+=' Scelta valida solo per questa apertura.'}
+  iconNotice=notice;
+  paintIcon();
+}
+</script>
+<script data-appearance>
 'use strict';
 const systemDark=matchMedia('(prefers-color-scheme: dark)');
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -58,7 +109,7 @@ input[type=checkbox]{width:44px;height:44px;margin:0;cursor:pointer}
 .tabs .active{text-decoration:underline;text-underline-offset:4px}
 [role=status]:empty{display:none}
 .demo [data-caption]{display:block;margin:6px 0}.demo img{max-height:min(52vh,400px)}
-#data select:not([data-model]),#profileName{display:block;width:100%;margin:5px 0 12px;padding:10px;border:1px solid #9db5b6;border-radius:10px;font-size:16px;min-height:44px}
+#settings #theme,#data select:not([data-model]),#profileName{display:block;width:100%;margin:5px 0 12px;padding:10px;border:1px solid #9db5b6;border-radius:10px;font-size:16px;min-height:44px}
 label,input,select{max-width:100%}#data input[type=file]{display:block;margin:8px 0;min-height:44px}
 #preview:not(:empty){background:#edf6f2;padding:12px;border-radius:12px;white-space:pre-line}
 header #status.warn{color:#ffd2af}
@@ -75,7 +126,7 @@ header #status.warn{color:#ffd2af}
 section,.card{background:var(--paper)}
 header,.timer{background:#142d37;color:#fff}
 [data-theme=dark] header,[data-theme=dark] .timer{background:#1d3945;box-shadow:inset 0 0 0 1px var(--line)}
-body button,body select,body textarea,body input,#profileName,#data select:not([data-model]),.sets input:not([type=checkbox]){
+body button,body select,body textarea,body input,#profileName,#settings #theme,#data select:not([data-model]),.sets input:not([type=checkbox]){
   background:var(--paper);color:var(--ink);border-color:var(--control)}
 button.primary,button.active{background:var(--accent);color:var(--on-accent)}
 input[type=checkbox]{accent-color:var(--accent);flex:none}
@@ -103,7 +154,16 @@ header :focus-visible,.timer :focus-visible{outline-color:#ffdc83}
 .large h2{font-size:22px}
 @media(max-width:360px){.tabs button{padding-inline:4px}.sets{gap:3px}.large #stats .row label{min-width:100%}.large .sets small{font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body><main><header><small>DIARIO PERSONALE</small><h1>Allenamento</h1><p></p><small id="status">Apertura archivio…</small><p><small id="offlineStatus">Verifica disponibilità offline…</small></p></header><noscript><section>Questa anteprima non esegue JavaScript. Apri la versione web installabile tramite Safari per utilizzare il diario.</section></noscript><div class="row tabs"><button id="planTab" class="active" aria-pressed="true">Scheda</button><button id="histTab" disabled>Storico</button><button id="dataTab" disabled>Dati</button></div><div id="weekly" role="status"></div><div id="plan"></div><div id="history" class="hidden"></div><div id="data" class="hidden"></div><div id="timer" class="timer hidden"><div class="row spread"><span id="timerLabel" role="status">Recupero</span><strong id="clock">01:30</strong><button id="stop">Chiudi</button></div></div><p class="footer">Versione <span id="appVersion">0.9</span> · anteprima · Dati sul dispositivo · Nessun invio a server. Scheda originale del 10/12/2026.</p></main><script src="./media-map.js"></script><script src="./stats.js"></script><script src="./archive.js"></script><script>
+
+#appIcon{float:right;border-radius:11px;width:44px;height:44px}
+.row.tabs{display:grid;grid-template-columns:repeat(3,1fr) auto}
+.large .row.tabs,.iconGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+@media(max-width:370px){.row.tabs{grid-template-columns:1fr 1fr}}
+.iconGrid button{position:relative;display:grid;justify-items:center;align-content:start;gap:5px;padding:9px 3px;min-width:0;overflow-wrap:anywhere}
+.iconGrid button[aria-pressed=true]{outline:2px solid currentColor;outline-offset:-3px}
+.iconGrid button[aria-pressed=true]::after{content:'✓';position:absolute;right:9px;top:6px;font-size:20px}
+.iconGrid img{width:58px;height:58px;border-radius:13px}
+</style></head><body><main><header><img id="appIcon" alt="" width="44" height="44"><small>DIARIO PERSONALE</small><h1>Allenamento</h1><p></p><small id="status">Apertura archivio…</small><p><small id="offlineStatus">Verifica disponibilità offline…</small></p></header><noscript><section>Questa anteprima non esegue JavaScript. Apri la versione web installabile tramite Safari per utilizzare il diario.</section></noscript><div class="row tabs"><button id="planTab" class="active" aria-pressed="true">Scheda</button><button id="histTab" disabled>Storico</button><button id="dataTab" disabled>Dati</button><button id="settingsTab" disabled>Impostazioni</button></div><div id="weekly" role="status"></div><div id="plan"></div><div id="history" class="hidden"></div><div id="data" class="hidden"></div><div id="settings" class="hidden"></div><div id="timer" class="timer hidden"><div class="row spread"><span id="timerLabel" role="status">Recupero</span><strong id="clock">01:30</strong><button id="stop">Chiudi</button></div></div><p class="footer">Versione <span id="appVersion">1.0</span> · anteprima · Dati sul dispositivo · Nessun invio a server. Scheda originale del 10/12/2026.</p></main><script src="./media-map.js"></script><script src="./stats.js"></script><script src="./archive.js"></script><script>
 'use strict';
 const E=(id,n,s,r,t,p,how,parts=[])=>({id,n,s,r,t,p,how,parts});
 const A=(n)=>Array(7).fill(n);
@@ -207,7 +267,7 @@ function setDemo(card,mode){
 }
 document.addEventListener('change',event=>{
   const input=event.target;
-  if(!input.matches('#data [data-model]')||!Object.hasOwn(choices,input.value))return;
+  if(!input.matches('#settings [data-model]')||!Object.hasOwn(choices,input.value))return;
   preferred=input.value;
   const status=document.querySelector('[data-model-status]');
   try{
@@ -248,7 +308,7 @@ function record(e,i,j=0){const s=session();return s.sets[e.id+':'+i+':'+j]||(s.s
 function prev(e,i,j){for(let w=state.week-1;w>=1;w--){const a=state.sessions[sid(w)];const r=a?.sets?.[e.id+':'+i+':'+j];if(r?.done && r.kg.trim())return {kg:r.kg,week:w};}return null;}
 function count(){let n=0,total=0;for(const e of all[state.day])for(let i=0;i<e.s[state.week-1];i++)for(let j=0;j<Math.max(1,e.parts.length);j++){total++;if(record(e,i,j).done)n++;}return [n,total];}
 function target(e,i,j){const r=e.r[state.week-1];return e.parts.length?r.split('+')[j]:r.includes('/')&&/^\d+\/\d+/.test(r)?r.split('/')[i]:r;}
-function showTab(t){for(const x of ['plan','history','data'])$(x).classList.toggle('hidden',x!==t);for(const [x,y] of [['planTab','plan'],['histTab','history'],['dataTab','data']]){$(x).classList.toggle('active',t===y);$(x).setAttribute('aria-pressed',String(t===y));}if(t==='history')renderHistory();if(t==='data')renderData();}
+function showTab(t){for(const x of ['plan','history','data','settings'])$(x).classList.toggle('hidden',x!==t);for(const [x,y] of [['planTab','plan'],['histTab','history'],['dataTab','data'],['settingsTab','settings']]){$(x).classList.toggle('active',t===y);$(x).setAttribute('aria-pressed',String(t===y));}if(t==='history')renderHistory();if(t==='data')renderData();if(t==='settings')renderSettings();}
 function render(){
   weeklyNotice();
   document.querySelector('header p').textContent=profile.name+' · '+(cycle?cycleTitle(cycle):'Nessuna scheda');
@@ -361,20 +421,32 @@ function renderHistory(){
   more();
 }
 function download(name,content,type){const url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);}
-function renderData(){$('data').innerHTML=`${profilePanel()}<section id="appearance"><h2>Aspetto</h2>
+function renderSettings(){
+  $('settings').innerHTML=`<section id="appearance"><h2>Aspetto</h2>
 <label>Tema<select id="theme"><option value="auto">Automatico · sistema</option><option value="light">Chiaro</option><option value="dark">Scuro</option></select></label>
 <label class="row"><input type="checkbox" id="largeText">Testo più grande</label>
-<small id="appearanceStatus" role="status"></small></section><section><h2>Dimostrazioni</h2>${modelPicker()}</section><section><h2>Timer di recupero</h2>
+<small id="appearanceStatus" role="status"></small></section><section><h2>Icona</h2>
+<div class="iconGrid" role="group" aria-label="Icona del diario">
+${Object.entries(iconNames).map(([id,name])=>`<button data-icon="${id}"><img alt="" src="${iconFile(id,180)}">${name}</button>`).join('')}
+</div><small id="iconStatus" role="status"></small>
+<p class="muted">La scelta cambia l’icona nel diario. Sulla Home iPhone può mantenere quella precedente. Non disinstallare l’app, potresti perdere i dati.</p></section>
+<section><h2>Animazioni</h2>${modelPicker()}</section><section><h2>Audio del timer</h2>
 <label class="row"><input type="checkbox" id="sound">Avvisi sonori del recupero</label>
 <p class="muted">Tre bip a 3, 2 e 1 secondo e un tono lungo allo zero, anche offline in primo piano. Con iPhone in silenzioso o app sospesa potresti non sentirlo. Chiudendo l’app il timer termina.</p>
-<p id="soundStatus" role="status"></p></section><section><h2>Backup e ripristino</h2>
+<p id="soundStatus" role="status"></p></section>`;
+  bindSound();
+  bindAppearance();
+  paintIcon();
+  for(const b of $('settings').querySelectorAll('[data-icon]'))b.onclick=()=>chooseIcon(b.dataset.icon);
+}
+function renderData(){$('data').innerHTML=`${profilePanel()}<section><h2>Backup e ripristino</h2>
 <p>Salva il file in un luogo privato. Il backup completo include tutti i profili locali. Audio e modello restano sul dispositivo.</p>
 <div class="row"><button id="export" class="primary">Esporta questo profilo</button><button id="exportAll">Esporta archivio completo</button><button id="csv" ${cycle?'':'disabled'}>CSV del ciclo</button></div>
 <p id="lastExport"></p>
 <label>Apri backup JSON<input type="file" id="import" accept=".json,application/json"></label>
 <button id="undo">Copia precedente del profilo</button> <button id="undoAll">Copia precedente dell’intero archivio</button></section>
 <section><h2>Importazione</h2><div id="preview"></div><p id="message" role="status"></p></section>
-<section><h2>Uso offline</h2>Apri l’app da Home con connessione e attendi la conferma offline. Non disinstallarla per aggiornare l’icona. IndexedDB 3 · Backup 3 · Lettura backup da 0.3.</section>`;bindBackup();bindSound();bindAppearance();$('csv').onclick=()=>{const q=v=>'"'+String(v??'').replace(/^\s*[=+@-]/,x=>"'"+x).replaceAll('"','""')+'"';let rows=[['Mesociclo','Settimana','Giorno','Data','Esercizio','Serie','Sottoserie','Kg','Ripetizioni','Completata']];for(const [k,s] of Object.entries(state.sessions)){const [,w,d]=k.split(':');for(const [rk,r] of Object.entries(s.sets)){if(!r.done&&!r.kg&&!r.reps)continue;const [id,i,j]=rk.split(':'),e=all[+d].find(x=>x.id===id);rows.push([cycle.id,w,names[+d],s.date,e?.parts?.[+j]||e?.n||id,+i+1,+j+1,r.kg,r.reps,r.done?'Sì':'No']);}}download(fileName('serie'),'\ufeff'+rows.map(r=>r.map(q).join(';')).join('\r\n'),'text/csv;charset=utf-8');};}
+<section><h2>Uso offline</h2>Apri l’app da Home con connessione e attendi la conferma offline. Non disinstallarla per aggiornare l’icona. IndexedDB 3 · Backup 3 · Lettura backup da 0.3.</section>`;bindBackup();$('csv').onclick=()=>{const q=v=>'"'+String(v??'').replace(/^\s*[=+@-]/,x=>"'"+x).replaceAll('"','""')+'"';let rows=[['Mesociclo','Settimana','Giorno','Data','Esercizio','Serie','Sottoserie','Kg','Ripetizioni','Completata']];for(const [k,s] of Object.entries(state.sessions)){const [,w,d]=k.split(':');for(const [rk,r] of Object.entries(s.sets)){if(!r.done&&!r.kg&&!r.reps)continue;const [id,i,j]=rk.split(':'),e=all[+d].find(x=>x.id===id);rows.push([cycle.id,w,names[+d],s.date,e?.parts?.[+j]||e?.n||id,+i+1,+j+1,r.kg,r.reps,r.done?'Sì':'No']);}}download(fileName('serie'),'\ufeff'+rows.map(r=>r.map(q).join(';')).join('\r\n'),'text/csv;charset=utf-8');};}
 const soundKey='meso.timer.sound';
 let soundEnabled=false,audioContext;
 try{soundEnabled=localStorage.getItem(soundKey)==='on';}catch{}
@@ -469,6 +541,9 @@ document.addEventListener('visibilitychange',()=>{
   tickTimer?.(true);
 });
 $('stop').onclick=stopTimer;
+paintIcon();
+if(iconChoice!=='classic')chooseIcon(iconChoice,false);
+$('settingsTab').onclick=()=>{if($('settings').classList.contains('hidden'))showTab('settings')};
 $('planTab').onclick=()=>showTab('plan');$('histTab').onclick=()=>{if($('history').classList.contains('hidden'))showTab('history');};$('dataTab').onclick=()=>{if($('data').classList.contains('hidden'))showTab('data');};
 function bounded(p,ms=2000){let t;return Promise.race([p,new Promise((_,no)=>{t=setTimeout(()=>no(Error('Timeout archivio')),ms);})]).finally(()=>clearTimeout(t));}
 async function setupOffline() {
@@ -504,13 +579,13 @@ async function setupOffline() {
 setupOffline();
 initialize().then(()=>{
   render();
-  $('dataTab').disabled=false;
+  $('settingsTab').disabled=$('dataTab').disabled=false;
 
   showStatus();
 }).catch(err=>{
   $('status').textContent=err.message+' · Archivio non disponibile o incompatibile. Chiudi le altre finestre e riprova senza cancellare i dati.';
   $('status').className='warn';
-  $('dataTab').disabled=true;
+  $('settingsTab').disabled=$('dataTab').disabled=true;
   $('histTab').disabled=true;
 });
 </script></body></html>

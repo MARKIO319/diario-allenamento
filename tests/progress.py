@@ -18,7 +18,7 @@ def select(id,v):
 def export(id,kind,ext='json'):
     with p.expect_download() as d:click(id)
     file=d.value
-    assert re.fullmatch(r'Diario-v0\.9-'+kind+r'-\d{4}-\d\d-\d\d_\d\d-\d\d-\d\d(-\d+)?\.'+ext,file.suggested_filename),file.suggested_filename
+    assert re.fullmatch(r'Diario-v1\.0-'+kind+r'-\d{4}-\d\d-\d\d_\d\d-\d\d-\d\d(-\d+)?\.'+ext,file.suggested_filename),file.suggested_filename
     if ext=='json':
         data=json.loads(file.path().read_bytes())
         assert data['schema']==3
@@ -46,7 +46,7 @@ with sync_playwright() as pw:
     click('planTab')
     p.evaluate("""async()=>{
       const d=new Date(2026,11,23,12,30,15);
-      check(fileName('profilo',d)==='Diario-v0.9-profilo-2026-12-23_12-30-15.json');
+      check(fileName('profilo',d)==='Diario-v1.0-profilo-2026-12-23_12-30-15.json');
       check(fileName('profilo',d).endsWith('-2.json'));
       for(const v of ['', '   ','12x','-3','10+2','NaN','1e2'])check(measure(v,'kg')===null);
       check(measure('0','kg')===0&&measure('1,25','kg')===1.25);

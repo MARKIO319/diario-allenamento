@@ -1,6 +1,6 @@
-const VERSION = '44e1c3a99cde2cb2';
+const VERSION = '1789aaa94cd4f2a4';
 const ASSETS = {
-  "index.html": "e66fd3af03a54924caa31b1322737a5c2a9d83e512dc9297e0e3020431f8f233",
+  "index.html": "e928f821f75d8f3f27b633342e092cdc7e78c8810f9668f6f1b3bf36d1d3b951",
   "archive.js": "816c1db336e2ebf2270013e2ec38de0593f44932fbe5ffc7c1d533331eaeeb60",
   "manifest.webmanifest": "b0ce75741f352ae42f24c965472acaaa1f6105d44773c7f7ebd1235e812901cf",
   "icon-192.png": "7bd8c3feb18343c2de76119cc103ae2ad7f37f6e0493db20db6631b0f52f675a",
@@ -120,7 +120,32 @@ const ASSETS = {
   "variants/y-uomo-loop.webp": "8a6bde911263c7ffc1db811e1c07e55da1bffe1b09177d29c4bf66f62655e05b",
   "variants/y-uomo.webp": "40ac7740dc6ef3a9ba4f3e4ff77af9dd1aad4db4f074dc421de3898c119beb9b",
   "apple-touch-icon.png": "06af4b0a0fd0e979c6ff44123e07b66d7750332e3d9c7cb240717d7c7f0c690d",
-  "stats.js": "e67666506cf22e8aff7d6e68b04bffa1cab0b82b2fd1e78b151ae3850707e6b5"
+  "stats.js": "e67666506cf22e8aff7d6e68b04bffa1cab0b82b2fd1e78b151ae3850707e6b5",
+  "icons/calisthenics-180.png": "f95e0da68062fbc90f23a8502316d728c835373dd9a240419430928e048e894b",
+  "icons/calisthenics-192.png": "fb189908a92467574b10fe4765b0d85e6383d82649dfc75d653241296acef591",
+  "icons/calisthenics-512.png": "771a6d6d07dd35358573b6a7ec057391ba35d4787b2e65d3fd5eb3303973e767",
+  "icons/calisthenics.svg": "399448f4ba5015b073ac6f25f926d8cfae1b422e26b56d1e450adafcb3345df2",
+  "icons/diario-180.png": "57f4e88d3c8a9f1a026070209b4ae7a6172396b40581837a6a263305f102049f",
+  "icons/diario-192.png": "ef79a4c4eb991a05d9f6a23cd4c6c773b69e9e088b815ea1073c0f704177498e",
+  "icons/diario-512.png": "95045a690630112f8c485e7492bcecf95372f40d4facb4ac959c5e691a682839",
+  "icons/diario.svg": "3ad4c3cfc050cccb7664fb067d373e68186d13bfb85157e2ffc9ae6c76bf3ed3",
+  "icons/movimento-180.png": "a61fa71394604b62047ac6d12f760383fabd716f9a3f1512ed91d3be79994051",
+  "icons/movimento-192.png": "411985b6bcfde00e7ec5f6f9402229ec557e0af1519f273925ec4c89220b9d7f",
+  "icons/movimento-512.png": "e05f40e6f5f4a809d8a0cefd460094a81ce063b8c3381d189ec0ea8817a14d3c",
+  "icons/movimento.svg": "5bcaaaede905099d5c1a56c20c90f687e554f49a4ea4a56bf87fea3a582a6cf2",
+  "icons/performance-180.png": "cf96b0cb6944c367ee1a8cc433c70c61ef701a5d56e30de83414b9e28f8ee93c",
+  "icons/performance-192.png": "67cf9a4a435a85a6ba85a8c80a9818879b0c3bb1bf050d8e7795f597d7669731",
+  "icons/performance-512.png": "e6942fc8a7479b2530e893d931ee7c6a13360a62722122acfc55c19300e06f3f",
+  "icons/performance.svg": "ccf84efb0d3c1ff996869e02c9fea63ae970455b5f3c5b147f334f6e54c6563c",
+  "icons/premium-180.png": "7d238629f52b6fd4b22a1fb142a76e96e824d988fcd37226054a9988045e5235",
+  "icons/premium-192.png": "baf32aec94d30dc409ec65a869aa67ddaa82daa4cad157daceee2b718aad6fa6",
+  "icons/premium-512.png": "d5a6dcc186c79677fa6f0ceb5aecdbe6684307523d818877a48c43b1384de62a",
+  "icons/premium.svg": "0607ec395ee154b6365a3dab7990380393b32cdef3746e794af7f313b1654e40",
+  "calisthenics.webmanifest": "a13626b307c6ff05df06c4ebb1e77e78893340bff17b77b132dddf9616ddba83",
+  "diario.webmanifest": "f879b1fd8391f381e602aa7200d65e40414dd427849328869e17901141ecbd4c",
+  "movimento.webmanifest": "34ddaa98ddee0a01019fa2d88c1d14065347e784038a49e117fb4c873fa77113",
+  "performance.webmanifest": "d793b51c340270353d28155dae6ceda21d061dea5d6a065e3aa2b140bc1b73ba",
+  "premium.webmanifest": "63df7b73a17265e773d9fd20155169b660601aef5c5b234f810440a53fa8a5b6"
 };
 // Worker
 const prefix = 'diario-meso:' + self.registration.scope + ':';

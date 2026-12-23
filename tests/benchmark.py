@@ -37,8 +37,8 @@ sample="""()=>{
 }"""
 with TemporaryDirectory() as tmp,sync_playwright() as pw:
     b=pw.webkit.launch() if 'webkit' in sys.argv else pw.chromium.launch(executable_path='/usr/bin/chromium')
-    for v in ['v0.8-published','work']:
-        for name in ['archive.js','stats.js','media-map.js','index.html']:
+    for v in ['v0.9-published','work']:
+        for name in ['archive.js','stats.js','media-map.js','apple-touch-icon.png','index.html']:
             (Path(tmp)/name).write_bytes(Path(name).read_bytes() if v=='work' else subprocess.check_output(['git','show',v+':'+name]))
         srv=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=tmp))
         Thread(target=srv.serve_forever,daemon=True).start()

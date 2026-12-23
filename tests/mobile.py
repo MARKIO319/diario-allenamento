@@ -30,6 +30,8 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
     site.mkdir()
     for f in ['index.html','archive.js','stats.js','media-map.js','sw.js','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png']:
         shutil.copy(f,site)
+    for m in Path('.').glob('*.webmanifest'):shutil.copy(m,site)
+    shutil.copytree('icons',site/'icons')
     shutil.copytree('variants',site/'variants')
     shutil.copytree('media',site/'media')
     server = ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=tmp))
@@ -64,8 +66,8 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
     times=[]
     decoded=set()
     def choose(value):
-        page.tap('#dataTab')
-        picker=page.locator('#data [data-model]')
+        page.tap('#settingsTab')
+        picker=page.locator('#settings [data-model]')
         assert picker.locator('option').all_text_contents()==['Base 3D','Uomo','Donna','Schema 2D']
         picker.select_option(value)
         page.tap('#planTab')
@@ -165,7 +167,7 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
     assert page.inner_text('#clock')=='01:30'
     finish_timer()
     assert page.evaluate('tones')==0
-    page.click('#dataTab')
+    page.click('#settingsTab')
     assert not page.is_checked('#sound')
     page.tap('#sound')
     page.click('#planTab')
@@ -203,7 +205,7 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
     loads.first.fill('20')
     first.locator('[data-prev]').tap()
     assert loads.first.input_value()=='20' and loads.nth(1).input_value()=='8'
-    page.click('#dataTab')
+    page.click('#settingsTab')
     page.tap('#sound')
     page.click('#planTab')
     page.select_option('#day','2')
@@ -241,7 +243,7 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
     assert not page.is_visible('#timer')
     # Riproduzione impedita dal browser. Il conto alla rovescia deve funzionare.
     page.evaluate('window.AudioContext=window.webkitAudioContext=undefined')
-    page.tap('#dataTab')
+    page.tap('#settingsTab')
     page.tap('#sound')
     assert 'non disponibile' in page.inner_text('#soundStatus')
     page.tap('#planTab')

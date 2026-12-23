@@ -1,8 +1,33 @@
 # Diario Allenamento · Registro
 
-## 0.9 · sviluppo su dev/v0.9
+## 1.0 · bozza, senza rilascio
 
-Base [0.8 pubblicata](https://github.com/MARKIO319/diario-allenamento/actions/runs/51323835915) sul commit 1239fdeb74a91c430527bddbfb641fdced075c64, tag v0.8-published. Nessuna conferma di collaudo fisico o di backup della 0.8 registrata in questa fase. La [PR #9](https://github.com/MARKIO319/diario-allenamento/pull/9) rimane in revisione fino a nuova autorizzazione esplicita e backup.
+[PR #10](https://github.com/MARKIO319/diario-allenamento/pull/10) da v0.9-published (8d4b1e8). Confermate visibilità della 0.9 ed esportazione del backup completo. Restano da verificare i singoli controlli fisici.
+
+- Impostazioni raccoglie tema, testo, icona, animazioni e audio. Dati mantiene profili, programmi, importazione e backup. Chiavi delle preferenze esistenti conservate. La sola nuova chiave locale è `diario.icon`. Nessuna modifica a DB 3, backup 3, programma, logica del timer, statistiche o media.
+- [Sei icone](docs/icone.png) con Attuale predefinita. I cinque SVG originali in icons generano PNG da 180, 192 e 512 px e manifest statici tramite `python tools/icons.py`. Per aggiornare le impronte eseguire `python tests/assets.py`. Nessuna dipendenza nuova nell’app. [Impostazioni chiare](docs/movimento.png) e [scure](docs/calisthenics.png) su dati sintetici.
+- Scegliendo un’icona cambiano intestazione, apple-touch-icon e manifest. ID e scope restano ./ e avvio ./index.html. Chromium ha rilevato il manifest previsto senza errori di installabilità per ciascuna scelta. Nessuna prova fisica di installazione. La Home può conservare l’icona precedente. [Indicazioni Apple](https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariWebContent/ConfiguringWebApplications/ConfiguringWebApplications.html) e [aggiornamenti dei manifest](https://web.dev/articles/manifest-updates).
+- Worker 1789aaa94cd4f2a4, 146 hash SHA-256 verificati, 113 media invariati. Payload in cache 6.063.934 byte (+605.638 rispetto alla 0.9, escluso overhead del browser). Chromium ha aggiornato dalla 0.3 attraverso le versioni intermedie fino alla 1.0 con stato conservato e rifiuto di una build corrotta.
+- Chromium e WebKit Linux, origine temporanea, dati artificiali, rete locale spenta dopo installazione del worker. Sei scelte persistenti, ritorno all’icona iniziale con preferenza invalida o manifest inaccessibile. Temi, testo, movimento ridotto, grafici, avvisi settimanali, nomi dei download, errori e target di tocco a 320/375/430 px. Contrasto minimo del testo campionato 6,10:1. Nessuna certificazione di accessibilità.
+- Su entrambi i motori verificati migrazione DB 1 e 2 con rollback e riapertura, isolamento profili e cicli, import, collisioni, trasferimento backup, ripristino e recupero. Tutti i 113 media decodificati offline. Trigger manuale e automatico del timer, modalità silenziosa, stop e ripartenza. WebKit isolato ha registrato per ciascun tema tre avvii a 660 Hz e uno a 960 Hz. Nessun ascolto fisico.
+- Prove dalla radice con Python e Playwright. Eseguire gli script in tests con estensione .py denominati regression (Chromium), tones (WebKit), icons, progress, mobile, themes, locking, migration, profiles e benchmark. Gli ultimi otto accettano l’argomento webkit per il secondo motore.
+- 728 sessioni sintetiche, mediana di sette prove, 0.9 → 1.0. Apertura storico e 12 filtri in ms su Chromium 33,8 → 29,7 e 134,4 → 142,5. WebKit 37 → 29 e 145 → 178. Ripetendo su WebKit in ordine inverso le misure 0.9 → 1.0 sono 23 → 26 e 101 → 97. Differenze variabili, nessuna conclusione sulla velocità fisica. Sempre 496 nodi e nessuna immagine caricata nelle schede chiuse.
+
+Prima del rilascio servono backup aggiornato e consenso esplicito. Dopo un eventuale rilascio verificare su iPhone profilo e storico, scelta icona e audio in Impostazioni, riapertura offline con un media e timer, esportazione completa in Dati. Non disinstallare né cancellare i dati del sito. Verificare l’aggiunta a Home solo su un dispositivo di prova senza dati reali.
+
+## 0.9 · pubblicata
+
+[PR #9 integrata](https://github.com/MARKIO319/diario-allenamento/pull/9) con commit 8d4b1e8deb24846c089af7136d0f60951fa6340a e tag v0.9-published. [Deploy Pages completato](https://github.com/MARKIO319/diario-allenamento/actions/runs/51375354862). Nessuna modifica successiva ai file di produzione. La nota di rilascio è sul solo branch registro/v0.9.
+
+Confermati dall’utente il backup della 0.8 e la verifica su iPhone di grafici, storico, manubri nelle alzate a Y, esportazione e nome del backup. I dati erano ancora presenti dopo la pulizia di Safari in quella prova. Non è una garanzia di conservazione. Evitare di cancellare dati del sito o disinstallare l’app.
+
+Prova sulla 0.9 pubblicata in contesti temporanei con dati sintetici. Chromium ha verificato pagina e worker 44e1c3a99cde2cb2, 121 hash offline, installabilità, migrazione da DB 2 a 3, persistenza di tema e testo grande, riapertura dello storico, profili e cicli isolati, backup legacy e correnti, trasferimento e recupero dopo scrittura interrotta. WebKit Linux isolato prima del merge e sul sito pubblico dopo il deploy, e Chromium offline dopo il deploy, hanno rilevato tre avvii a 660 Hz e uno finale a 960 Hz per ciascun tema. L’anomalia precedente non si è ripresentata e la causa rimane indeterminata. Controllo software senza ascolto fisico.
+
+Restano la prova rapida iPhone 0.9 e la verifica del nuovo backup in File.
+
+### Sviluppo 0.9
+
+Base [0.8 pubblicata](https://github.com/MARKIO319/diario-allenamento/actions/runs/51323835915) sul commit 1239fdeb74a91c430527bddbfb641fdced075c64, tag v0.8-published.
 
 ### Interfaccia e prestazioni
 

@@ -11,6 +11,9 @@ paths += sorted(str(p) for p in Path("variants").glob("*.webp"))
 assert len(paths)==119
 paths.append("apple-touch-icon.png")
 paths.append("stats.js")
+paths += sorted(str(p) for p in Path('icons').iterdir() if p.suffix in ('.png','.svg'))
+paths += sorted(str(p) for p in Path('.').glob('*.webmanifest') if p.name!='manifest.webmanifest')
+assert len(paths)==146
 assets = {p: hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in paths}
 manifest = json.dumps(assets, indent=2)
 sw = Path('sw.js')

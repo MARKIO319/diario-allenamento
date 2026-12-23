@@ -16,7 +16,7 @@ with sync_playwright() as pw:
  }""")
  p.goto(f'http://127.0.0.1:{srv.server_port}/index.html')
  p.wait_for_selector('#week')
- p.tap('#dataTab')
+ p.tap('#settingsTab')
  p.tap('#sound')
  p.wait_for_function("audioContext?.state==='running'")
  for m in ['auto','light','dark']:
@@ -27,6 +27,6 @@ with sync_playwright() as pw:
   data=p.evaluate('starts')
   print(m,data)
   assert [x[0] for x in data]==[660,660,660,960]
-  p.tap('#dataTab')
+  p.tap('#settingsTab')
  b.close()
  srv.shutdown()
