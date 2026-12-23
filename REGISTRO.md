@@ -1,8 +1,18 @@
 # Diario Allenamento · Registro
 
-## 0.9 · sviluppo su dev/v0.9
+## 0.9 · pubblicata
 
-Base [0.8 pubblicata](https://github.com/MARKIO319/diario-allenamento/actions/runs/51323835915) sul commit 1239fdeb74a91c430527bddbfb641fdced075c64, tag v0.8-published. Nessuna conferma di collaudo fisico o di backup della 0.8 registrata in questa fase. La [PR #9](https://github.com/MARKIO319/diario-allenamento/pull/9) rimane in revisione fino a nuova autorizzazione esplicita e backup.
+[PR #9 integrata](https://github.com/MARKIO319/diario-allenamento/pull/9) con commit 8d4b1e8deb24846c089af7136d0f60951fa6340a e tag v0.9-published. [Deploy Pages completato](https://github.com/MARKIO319/diario-allenamento/actions/runs/51375354862). Nessuna modifica successiva ai file di produzione. La nota di rilascio è sul solo branch registro/v0.9.
+
+Confermati dall’utente il backup della 0.8 e la verifica su iPhone di grafici, storico, manubri nelle alzate a Y, esportazione e nome del backup. I dati erano ancora presenti dopo la pulizia di Safari in quella prova. Non è una garanzia di conservazione. Evitare di cancellare dati del sito o disinstallare l’app.
+
+Prova sulla 0.9 pubblicata in contesti temporanei con dati sintetici. Chromium ha verificato pagina e worker 44e1c3a99cde2cb2, 121 hash offline, installabilità, migrazione da DB 2 a 3, persistenza di tema e testo grande, riapertura dello storico, profili e cicli isolati, backup legacy e correnti, trasferimento e recupero dopo scrittura interrotta. WebKit Linux isolato prima del merge e sul sito pubblico dopo il deploy, e Chromium offline dopo il deploy, hanno rilevato tre avvii a 660 Hz e uno finale a 960 Hz per ciascun tema. L’anomalia precedente non si è ripresentata e la causa rimane indeterminata. Controllo software senza ascolto fisico.
+
+Restano la prova rapida iPhone 0.9 e la verifica del nuovo backup in File.
+
+### Sviluppo 0.9
+
+Base [0.8 pubblicata](https://github.com/MARKIO319/diario-allenamento/actions/runs/51323835915) sul commit 1239fdeb74a91c430527bddbfb641fdced075c64, tag v0.8-published.
 
 ### Interfaccia e prestazioni
 
