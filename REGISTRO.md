@@ -2,7 +2,7 @@
 
 ## 0.9 · sviluppo su dev/v0.9
 
-Base [0.8 pubblicata](https://github.com/MARKIO319/diario-allenamento/actions/runs/51323835915) sul commit 1239fdeb74a91c430527bddbfb641fdced075c64, tag v0.8-published. Nessuna conferma di collaudo fisico o di backup della 0.8 registrata in questa fase. La 0.9 rimane in revisione fino a nuova autorizzazione esplicita e backup.
+Base [0.8 pubblicata](https://github.com/MARKIO319/diario-allenamento/actions/runs/51323835915) sul commit 1239fdeb74a91c430527bddbfb641fdced075c64, tag v0.8-published. Nessuna conferma di collaudo fisico o di backup della 0.8 registrata in questa fase. La [PR #9](https://github.com/MARKIO319/diario-allenamento/pull/9) rimane in revisione fino a nuova autorizzazione esplicita e backup.
 
 ### Interfaccia e prestazioni
 
@@ -24,6 +24,15 @@ Eseguire dalla radice `python tests/benchmark.py` e `python tests/benchmark.py w
 | Immagini con sorgente nei pannelli chiusi all’avvio | 5 → 0 | 5 → 0 |
 
 La prova verifica anche le 312 righe della tabella espansa, tutte le 728 sessioni, l’apertura dell’ultima riga e l’assenza di modifiche durante la consultazione. Il conteggio degli elementi indica il lavoro evitato nella pagina. Non misura la RAM fisica. Su una connessione lenta la preparazione offline può richiedere tempo. Attendere la conferma nell’app.
+
+### Verifiche su dati sintetici
+
+Eseguire dalla radice con Python e Playwright. Per i test a due motori usare il nome dello script e ripetere con argomento `webkit`. Nessuna prova su iPhone fisico.
+
+- `tests/themes.py` superato in Chromium e WebKit con server spento dopo il primo avvio. Tema di sistema e manuale, riapertura, dimensioni normali e maggiorate a 320, 375 e 430 px, Riduci movimento, grafici, serie, timer, errori di importazione e dimensioni dei comandi. Minimo contrasto del testo campionato 6,10 a 1. Le finestre di conferma native e i selettori di file dipendono dal sistema operativo. Queste verifiche non certificano l’intera accessibilità.
+- `tests/progress.py`, `tests/locking.py`, `tests/migration.py`, `tests/profiles.py` superati su entrambi i motori. Statistiche, avviso settimanale, nomi dei download 0.9, migrazioni, collisioni, trasferimento, isolamento e ripristino con errori indotti.
+- `tests/mobile.py` ha decodificato 113 media offline su ciascun motore. Chromium superato. Nella prima prova WebKit in parallelo con altri processi il conteggio dei toni non coincideva con il valore previsto. La prova completa ripetuta da sola è passata. Anche `python tests/tones.py` su WebKit isolato ha rilevato, in ogni tema, tre avvii a 660 Hz e quello finale a 960 Hz. La causa iniziale non è dimostrata. Il timer esistente salta gli avvisi in ritardo di oltre 350 ms. Il controllo riguarda gli oscillatori software, senza verifica acustica su iPhone.
+- `tests/regression.py` superato in Chromium dalla 0.3 attraverso la 0.8 fino alla 0.9, confronto dello stato, cache candidata corrotta rimossa, riapertura offline della build valida. Controllati i 121 hash, UTF-8 e diff del piano e del timer.
 
 ### Controllo rapido dopo un eventuale rilascio
 
