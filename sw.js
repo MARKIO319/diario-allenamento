@@ -1,10 +1,10 @@
-const VERSION = 'e509c819b26be52a';
+const VERSION = '31bba246587e2739';
 const ASSETS = {
-  "index.html": "0591d33b624dea3c4ae8231f06fc373ce4d81c632d4a40f38af20bde2a2324b4",
-  "archive.js": "d16538973e3dcfdfbae6875fa71c1c30a260c443d164bb87de6767f46a5312ef",
+  "index.html": "15c7420e81bd1e9f1ac4fceb744869f148d9855f32a26be0480137a6a1699bb3",
+  "archive.js": "811ab14aca5b04ab64d97f5600a127b97094a6931e401e0fe27423c3b5d66c50",
   "manifest.webmanifest": "b0ce75741f352ae42f24c965472acaaa1f6105d44773c7f7ebd1235e812901cf",
-  "icon-192.png": "384710dcd7de3aa1f595223ab914c597d8559fde7fd217be4546512db937e0a9",
-  "icon-512.png": "deac99ce6532880533bbd424b9abfbc7ac887cf0a0bdbe440831e41cde5a4cb5",
+  "icon-192.png": "7bd8c3feb18343c2de76119cc103ae2ad7f37f6e0493db20db6631b0f52f675a",
+  "icon-512.png": "27890e0dcf6b37a2f7ff37e79e15eaf9ba10301be1ace37468f912cfa4e86013",
   "media/abductor.gif": "5d8ccca85b03ce3197cee1ae3edd0cc3d1ab10d319f0b33c0c9e5617cecd4167",
   "media/adductor.gif": "e001a89ef7c566bb66a6266516acb61afb1957e8ff84265a388740539c762a4a",
   "media/affondi.gif": "609e4f1fd3065c6a7275e2e11390ead2b879c4761445e93557236e746836beb8",
@@ -118,7 +118,8 @@ const ASSETS = {
   "variants/y-donna-loop.webp": "68337826303b35c311358745699c5f14f94afd00b1975af2aa04b749766df3fc",
   "variants/y-donna.webp": "5ea0d05484e67352e6384458cfa0580ff834dd386259d1870e46ce24fff5324c",
   "variants/y-uomo-loop.webp": "8947765a83ac02b97047841c38d02ec62f412696ca66d87209b294d819b16d55",
-  "variants/y-uomo.webp": "249e3a6ad201c59060442017af32d1b3931e4dead0c30815ca008eeee05cd0c8"
+  "variants/y-uomo.webp": "249e3a6ad201c59060442017af32d1b3931e4dead0c30815ca008eeee05cd0c8",
+  "apple-touch-icon.png": "06af4b0a0fd0e979c6ff44123e07b66d7750332e3d9c7cb240717d7c7f0c690d"
 };
 // Worker
 const prefix = 'diario-meso:' + self.registration.scope + ':';

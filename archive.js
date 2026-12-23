@@ -70,7 +70,7 @@ function unique(items,max,min=1){
 }
 
 function compilePlan(plan){
-  if(plan===null)return original;
+  if(plan===null)return originalPlan;
   fields(plan,['format','schema','id','title','weeks','days']);
   check(plan.format==='diario-scheda'&&plan.schema===1,'Formato scheda non supportato');
   check(validID(plan.id)&&plan.id!=='meso1'&&label(plan.title)&&integer(plan.weeks,1,52),'Scheda non valida');
@@ -279,4 +279,162 @@ function save(){
     showStatus();
   });
   queue=operation;
+}
+
+function cycleTitle(c){return c.plan?.title||originalPlan.title;}
+function profilePanel(){
+  return `<section><h2>Profili e schede</h2>
+    <label>Profilo locale<select id="profiles">${library.profiles.map((p,i)=>
+      `<option value="${p.id}" ${p===profile?'selected':''}>${i+1} · ${esc(p.name)}</option>`).join('')}</select></label>
+    <label>Nome sul dispositivo<input id="profileName" maxlength="48" value="${esc(profile.name)}"></label>
+    <div class="row"><button id="rename">Rinomina</button><button id="create">Nuovo profilo vuoto</button></div>
+    <p>Ogni profilo ha schede e storico separati. Chi usa il dispositivo può aprirli tutti.</p>
+    ${cycle?`<label>Mesociclo<select id="cycles">${profile.cycles.map(c=>
+      `<option value="${c.id}" ${c===cycle?'selected':''}>${esc(cycleTitle(c))} · ${c.id}</option>`).join('')}</select></label>`:'<p>Nessuna scheda in questo profilo.</p>'}
+    <label>Aggiungi scheda JSON al profilo attivo<input type="file" id="sheet" accept=".json,application/json"></label></section>`;
+}
+
+// JSON.parse da solo accetta proprietà ripetute, anche scritte con escape diversi.
+async function readFile(file){
+  check(file.size<=64*1024*1024,'File oltre 64 MiB');
+  const raw=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+  const obj=JSON.parse(raw),stack=[];
+  for(const [token] of raw.matchAll(/"(?:[^"\\]|\\.)*"\s*:?|[{}]/g)){
+    if(token==='{')stack.push(new Set());
+    else if(token==='}')stack.pop();
+    else if(token.endsWith(':')){
+      const name=JSON.parse(token.slice(0,-1)),keys=stack.at(-1);
+      check(!keys.has(name),'Campo JSON duplicato');
+      keys.add(name);
+    }
+  }
+  return obj;
+}
+async function envelope(scope,data){
+  const body={format:'diario-meso',schema:3,scope,data};
+  return {...body,sha256:await digest(body)};
+}
+async function unpack(x){
+  if(x?.version===1)return {scope:'legacy',data:validate(x)};
+  check(x?.format==='diario-meso','Formato backup non valido');
+  if(x.schema===2){
+    fields(x,['format','schema','data','sha256']);
+    check(x.sha256===await digest(x.data),'Controllo di integrità fallito');
+    return {scope:'legacy',data:validate(x.data)};
+  }
+  fields(x,['format','schema','scope','data','sha256']);
+  const {schema,scope,data}=x;
+  check(schema===3&&['profile','archive'].includes(scope),'Versione o ambito non valido');
+  check(x.sha256===(await envelope(scope,data)).sha256,'Controllo di integrità fallito');
+  return {scope,data:scope==='archive'?validateLibrary(data):validateProfile(data)};
+}
+function active(book){return book.profiles.find(p=>p.id===book.active);}
+function describe(p){
+  return p.name+' · '+p.cycles.length+' cicli\n'+p.cycles.map(c=>
+    cycleTitle(c)+' ('+c.id+') · '+Object.keys(c.data.sessions).length+' sessioni').join('\n');
+}
+async function perform(task){
+  const main=document.querySelector('main');
+  if(main.inert)return;
+  main.inert=true;
+  try{
+    await queue;
+    await task();
+  }catch(err){
+    if($('profiles'))$('profiles').value=profile.id;
+    if($('cycles'))$('cycles').value=profile.current;
+    $('message').textContent='Operazione non riuscita. '+(err instanceof SyntaxError?'JSON non valido':err.message);
+    $('message').scrollIntoView({block:'center'});
+  }finally{main.inert=false;}
+}
+async function applyEdit(edit,protect){
+  const pid=profile.id,cid=profile.current;
+  await changeBook(edit,protect);
+  if(protect||pid!==profile.id||cid!==profile.current)stopTimer();
+  $('history').replaceChildren();
+  render();
+  showStatus();
+  showTab('data');
+  $('message').textContent='Operazione completata.';
+}
+function preview(scope,data){
+  let title,edit,protect=false;
+  if(scope==='sheet'){
+    const plan=compilePlan(data);
+    addCycle(structuredClone(profile),data);
+    title='Aggiungi a '+profile.name+' · '+plan.title+' ('+plan.id+') · '+plan.weeks+' settimane\n'+
+      data.days.map(d=>d.name+'\n'+d.exercises.map(e=>e.name+' · '+e.variant+' · '+e.difficulty+' · '+
+        e.progression.map(s=>s.sets+'×'+s.target).join(', ')+(e.unit==='seconds'?' s':' rip.')).join('\n')).join('\n');
+    edit=b=>addCycle(active(b),data);
+  }else if(scope==='archive'){
+    validateLibrary(data);
+    title='Sostituisci TUTTI i '+library.profiles.length+' profili locali con questi '+data.profiles.length+' profili\n'+data.profiles.map(describe).join('\n');
+    edit=()=>data;
+    protect='all';
+  }else{
+    const p=scope==='legacy'?fromLegacy(data,'Profilo importato'):validateProfile(data);
+    const exists=library.profiles.some(item=>item.id===p.id);
+    check(!exists||profile.id===p.id,'ID già presente. Seleziona il profilo corrispondente prima di ripristinarlo.');
+    if(exists){
+      protect=p.id;
+      title='Sostituisci solo il profilo attivo, inclusi tutti i suoi cicli\n'+describe(profile)+'\nCon\n'+describe(p);
+      edit=b=>{b.profiles[b.profiles.findIndex(x=>x.id===p.id)]=p;};
+    }else{
+      title='Aggiungi come profilo separato\n'+describe(p);
+      edit=b=>{b.profiles.push(p);b.active=p.id;};
+    }
+  }
+  const box=$('preview');
+  box.textContent=title+'\n';
+  const ok=document.createElement('button'),cancel=document.createElement('button');
+  ok.id='confirmImport';ok.className='primary';ok.textContent=protect?'Conferma sostituzione':'Conferma aggiunta';
+  cancel.textContent='Annulla';
+  cancel.onclick=()=>box.replaceChildren();
+  ok.onclick=()=>perform(async()=>{
+    if(protect&&!confirm('Sostituire '+(protect==='all'?'l’intero archivio':'il solo profilo attivo')+'? La nuova copia di sicurezza sostituirà la copia precedente.'))return;
+    await applyEdit(edit,protect);
+    $('message').scrollIntoView({block:'center'});
+  });
+  box.append(ok,cancel);
+  box.scrollIntoView({block:'start'});
+}
+async function exportData(full){
+  const scope=full?'archive':'profile',id=full?'all':profile.id;
+  const data=structuredClone(full?validateLibrary(library):validateProfile(profile));
+  const json=JSON.stringify(await envelope(scope,data));
+  download('diario-'+scope+'-'+new Date().toISOString().slice(0,10)+'.json',json,'application/json');
+  $('message').textContent='Esportazione avviata. Verifica il file salvato.';
+  if(dirty)return;
+  const record=await transact(r=>{r.exports[id]=Date.now();});
+  revision=record.revision;
+  exportsByScope=record.exports;
+  updateDates();
+}
+function updateDates(){
+  const date=id=>exportsByScope[id]?new Date(exportsByScope[id]).toLocaleString('it-IT'):'mai';
+  $('lastExport').textContent='Ultima esportazione avviata · Profilo '+date(profile.id)+' · Archivio '+date('all');
+}
+function bindBackup(){
+  updateDates();
+  $('profiles').onchange=e=>perform(()=>applyEdit(b=>{b.active=e.target.value;}));
+  if(cycle)$('cycles').onchange=e=>perform(()=>applyEdit(b=>{active(b).current=e.target.value;}));
+  $('rename').onclick=()=>perform(()=>applyEdit(b=>{active(b).name=$('profileName').value.trim();}));
+  $('create').onclick=()=>perform(()=>applyEdit(b=>{
+    const p=makeProfile('Profilo '+(b.profiles.length+1));
+    b.profiles.push(p);b.active=p.id;
+  }));
+  $('export').onclick=()=>perform(()=>exportData(false));
+  $('exportAll').onclick=()=>perform(()=>exportData(true));
+  $('undo').disabled=!recovery||!!(recovery.id&&recovery.id!==profile.id);
+  $('undo').onclick=()=>perform(()=>preview(recovery.id?'profile':'archive',structuredClone(recovery)));
+  for(const id of ['sheet','import'])$(id).onchange=e=>perform(async()=>{
+    const file=e.target.files[0];
+    e.target.value='';
+    $('preview').replaceChildren();
+    $('message').textContent='';
+    if(!file)return;
+    const x=await readFile(file);
+    if(id==='sheet')preview('sheet',x);
+    else{const {scope,data}=await unpack(x);preview(scope,data);}
+  });
 }

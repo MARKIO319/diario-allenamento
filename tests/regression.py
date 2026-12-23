@@ -14,7 +14,7 @@ legacy = subprocess.check_output(['git','show','v0.3-verified:index.html']).deco
 html = Path('index.html').read_text()
 assert 'el.onclick=()=>startTimer(+el.dataset.rest)' in html
 assert "if(el.checked&&e.t&&j===Math.max(1,e.parts.length)-1)startTimer(e.t);" in html
-assert Path('archive.js').read_bytes()==subprocess.check_output(['git','show','v0.4-verified:archive.js'])
+assert subprocess.check_output(['git','show','v0.6.3-published:archive.js'])==subprocess.check_output(['git','show','v0.4-verified:archive.js'])
 assert legacy.split('<script>')[1].split('function demo(e)')[0] in html
 
 
@@ -60,7 +60,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     for path in ['sw.js','index.html']:
         (site/path).write_bytes(subprocess.check_output(['git','show','v0.3-verified:'+path]))
     for path in ['manifest.webmanifest','icon-192.png','icon-512.png']:
-        shutil.copy(path,site)
+        (site/path).write_bytes(subprocess.check_output(['git','show','v0.6.3-published:'+path]))
     shutil.copytree('media',site/'media',ignore=shutil.ignore_patterns('*.webp'))
     def baseline(path):
         (site/path).write_bytes(subprocess.check_output(['git','show','v0.6.1-verified:'+str(path)]))
@@ -189,7 +189,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     for folder in ['media','variants']:
         shutil.copytree(folder,site/folder,dirs_exist_ok=True)
     for path in ['index.html','media-map.js','sw.js']:
-        shutil.copy(path,site)
+        (site/path).write_bytes(subprocess.check_output(['git','show','v0.6.3-published:'+path]))
     start=time.monotonic()
     p.evaluate("async()=> (await navigator.serviceWorker.getRegistration()).update().then(()=>true)")
     p.wait_for_function("async()=>!!(await navigator.serviceWorker.getRegistration()).waiting")
@@ -291,6 +291,21 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     p.evaluate('queue')
     assert not p.evaluate('dirty')
     context.set_offline(False)
+    before=p.evaluate('state')
+    for path in ['index.html','archive.js','sw.js','icon-192.png','icon-512.png','apple-touch-icon.png','manifest.webmanifest']:
+        shutil.copy(path,site)
+    p.evaluate("async()=> (await navigator.serviceWorker.getRegistration()).update().then(()=>true)")
+    p.wait_for_function("async()=>!!(await navigator.serviceWorker.getRegistration()).waiting")
+    p.close()
+    wait_active(final)
+    p=visit('index.html')
+    p.wait_for_function("offlineStatus.textContent.includes('installate')")
+    assert '0.7' in p.inner_text('.footer')
+    assert p.evaluate('db.version')==3 and p.evaluate('state')==before
+    assert p.evaluate('preferred')=='donna'
+    new,n,total=cache_info()
+    assert n==120 and new!=final
+    print('Cache 0.7',total,'delta',total-size)
     # Origine distinta, avvio senza dati e migrazione da solo localStorage.
     for seed in [None,old,dict(old,version=99)]:
         isolated = context.browser.new_context() if context.browser else None
