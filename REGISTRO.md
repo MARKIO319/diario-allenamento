@@ -1,5 +1,44 @@
 # Diario Allenamento · Registro
 
+## 0.9 · sviluppo su dev/v0.9
+
+Base [0.8 pubblicata](https://github.com/MARKIO319/diario-allenamento/actions/runs/51323835915) sul commit 1239fdeb74a91c430527bddbfb641fdced075c64, tag v0.8-published. Nessuna conferma di collaudo fisico o di backup della 0.8 registrata in questa fase. La [PR #9](https://github.com/MARKIO319/diario-allenamento/pull/9) rimane in revisione fino a nuova autorizzazione esplicita e backup.
+
+### Interfaccia e prestazioni
+
+- 4e48ec5 introduce **Dati → Aspetto** con tema automatico, chiaro e scuro e testo più grande. Lettura locale prima degli stili, aggiornamento immediato anche al cambio di tema di sistema in automatico. Le preferenze valgono sul dispositivo, come il modello, e non entrano nei backup. Se l’archiviazione locale è bloccata l’app indica la durata temporanea della scelta. [Chiaro](tema-chiaro-09.png) · [Scuro](tema-scuro-09.png), esempi sintetici a 375 px.
+- Etichette, numeri e sottolineatura della scheda attiva accompagnano i colori. Comandi da almeno 44 px, aree sicure, grafici e input adattati. Le animazioni partono su richiesta. Attivare Riduci movimento riporta una dimostrazione in corso alla posa iniziale. È sempre possibile riprodurla esplicitamente.
+- 823324d carica lo storico a blocchi di 24, mantiene accessibili tutte le sessioni, calcola i riepiloghi settimanali in una sola scansione per apertura e rimanda il dettaglio tabellare all’espansione. Il cambio dei filtri usa l’indice della vista corrente. Toccare di nuovo la scheda già attiva conserva filtri e anteprime.
+- Le schede esercizio chiuse non assegnano più URL alle immagini all’avvio. Per l’uso offline il worker continua a installare tutti i media. Limite di 8 operazioni simultanee con verifica SHA-256 prima di ogni scrittura. In caso di errore si attende la fine delle operazioni in corso e si scarta la cache candidata. La nuova cache è identificata sia dal manifest delle risorse sia dal codice del worker. Il controllo di disponibilità legge le chiavi senza aprire simultaneamente 121 risposte.
+- Nessuna modifica al piano, ai media, al timer, al codice di archivio, ai formati di backup, al database, all’icona o all’identità della PWA. Nessuna dipendenza esterna. Cache di 121 risorse per 5.458.296 byte, incremento di 6.189 byte.
+
+### Misure riproducibili
+
+Eseguire dalla radice `python tests/benchmark.py` e `python tests/benchmark.py webkit` con il tag v0.8-published presente. Mediane di 7 prove dopo riscaldamento, browser Linux a 375 × 812, worker disabilitato, ciclo sintetico di 52 settimane con 14 giornate, 728 sessioni e 8.736 serie. Tempi di JavaScript e layout sincrono, esclusi avvio, download e disegno finale dello schermo. Valori soggetti alla variabilità della macchina.
+
+| Operazione | Chromium 0.8 → 0.9 | WebKit 0.8 → 0.9 |
+| --- | ---: | ---: |
+| Apertura Storico | 60,9 → 21,5 ms | 217 → 27 ms |
+| 12 cambi di filtro | 137,2 → 92,9 ms | 351 → 143 ms |
+| Elementi nello storico dopo i filtri | 5.499 → 496 | 5.499 → 496 |
+| Immagini con sorgente nei pannelli chiusi all’avvio | 5 → 0 | 5 → 0 |
+
+La prova verifica anche le 312 righe della tabella espansa, tutte le 728 sessioni, l’apertura dell’ultima riga e l’assenza di modifiche durante la consultazione. Il conteggio degli elementi indica il lavoro evitato nella pagina. Non misura la RAM fisica. Su una connessione lenta la preparazione offline può richiedere tempo. Attendere la conferma nell’app.
+
+### Verifiche su dati sintetici
+
+Eseguire dalla radice con Python e Playwright. Per i test a due motori usare il nome dello script e ripetere con argomento `webkit`. Nessuna prova su iPhone fisico.
+
+- `tests/themes.py` superato in Chromium e WebKit con server spento dopo il primo avvio. Tema di sistema e manuale, riapertura, dimensioni normali e maggiorate a 320, 375 e 430 px, Riduci movimento, grafici, serie, timer, errori di importazione e dimensioni dei comandi. Minimo contrasto del testo campionato 6,10 a 1. Le finestre di conferma native e i selettori di file dipendono dal sistema operativo. Queste verifiche non certificano l’intera accessibilità.
+- `tests/progress.py`, `tests/locking.py`, `tests/migration.py`, `tests/profiles.py` superati su entrambi i motori. Statistiche, avviso settimanale, nomi dei download 0.9, migrazioni, collisioni, trasferimento, isolamento e ripristino con errori indotti.
+- `tests/mobile.py` ha decodificato 113 media offline su ciascun motore. Chromium superato. Nella prima prova WebKit in parallelo con altri processi il conteggio dei toni non coincideva con il valore previsto. La prova completa ripetuta da sola è passata. Anche `python tests/tones.py` su WebKit isolato ha rilevato, in ogni tema, tre avvii a 660 Hz e quello finale a 960 Hz. La causa iniziale non è dimostrata. Il timer esistente salta gli avvisi in ritardo di oltre 350 ms. Il controllo riguarda gli oscillatori software, senza verifica acustica su iPhone.
+- `tests/regression.py` superato in Chromium dalla 0.3 attraverso la 0.8 fino alla 0.9, confronto dello stato, cache candidata corrotta rimossa, riapertura offline della build valida. Controllati i 121 hash, UTF-8 e diff del piano e del timer.
+
+### Controllo rapido dopo un eventuale rilascio
+
+1. Riaprire da Home, verificare versione e storico. In Dati provare il tema scuro, poi la scelta preferita, e controllare la persistenza alla riapertura.
+2. Verificare in modalità aereo un esercizio e il timer. Esportare l’archivio completo e verificare in File il JSON della nuova versione. Non disinstallare.
+
 ## 0.8 · sviluppo su dev/v0.8
 
 Punto di partenza [0.7 pubblicata](https://github.com/MARKIO319/diario-allenamento/actions/runs/51319509984), commit d783b29e6ea465ca2792db7ff643f6ed923b0967, tag v0.7-published. L’utente ha confermato l’esportazione dell’archivio completo 0.7. Nessun altro controllo fisico della 0.7 è dato per acquisito. Conferma generale ricevuta sulla 0.6.3. La [PR #8](https://github.com/MARKIO319/diario-allenamento/pull/8) è in bozza. La 0.8 richiede una nuova autorizzazione prima del rilascio.

@@ -1,4 +1,41 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#142d37"><meta name="apple-mobile-web-app-capable" content="yes"><title>Diario allenamento</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><style>
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#142d37"><meta name="apple-mobile-web-app-capable" content="yes"><title>Diario allenamento</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><script data-appearance>
+'use strict';
+const systemDark=matchMedia('(prefers-color-scheme: dark)');
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
+let themeChoice='auto',larger=false;
+try{
+  const theme=localStorage.getItem('diario.theme');
+  if(['light','dark'].includes(theme))themeChoice=theme;
+  larger=localStorage.getItem('diario.large')==='1';
+}catch{}
+function applyAppearance(){
+  const dark=themeChoice==='auto'?systemDark.matches:themeChoice==='dark';
+  const root=document.documentElement;
+  root.dataset.theme=dark?'dark':'light';
+  root.classList.toggle('large',larger);
+  document.querySelector('meta[name="theme-color"]').content=dark?'#0d181e':'#142d37';
+}
+applyAppearance();
+systemDark.addEventListener('change',applyAppearance);
+function bindAppearance(){
+  const picker=document.getElementById('theme');
+  const size=document.getElementById('largeText');
+  picker.value=themeChoice;
+  size.checked=larger;
+  picker.onchange=size.onchange=event=>{
+    themeChoice=picker.value;
+    larger=size.checked;
+    applyAppearance();
+    const status=document.getElementById('appearanceStatus');
+    try{
+      if(event.target===size)localStorage.setItem('diario.large',larger?'1':'0');
+      else localStorage.setItem('diario.theme',themeChoice);
+      status.textContent='';
+    }catch{status.textContent='Preferenza valida solo per questa apertura.';}
+  };
+}
+</script>
+<style>
 :root{color-scheme:light;--bg:#edf2f2;--ink:#172e36;--muted:#52666e;--accent:#176d62;--line:#d5dfdf}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{max-width:680px;margin:auto;padding:16px 14px 80px}header{background:#142d37;color:white;padding:25px 20px 20px;border-radius:20px;margin-bottom:12px}h1{font-size:28px;margin:6px 0}h2{font-size:20px;margin:0 0 12px}h3{font-size:17px;margin:0 0 6px}p{line-height:1.45;margin:8px 0}.muted,small{color:var(--muted)}header small{color:#c4d7da}button,select,input,textarea{font:inherit}button,select{min-height:44px;border:1px solid var(--line);border-radius:11px;background:white;color:var(--ink);padding:9px 13px}button{cursor:pointer}button.primary,button.active{background:var(--accent);color:white;border-color:var(--accent)}button:disabled{opacity:.5}section,.card{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;margin:12px 0}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.spread{justify-content:space-between}.tabs button{flex:1}.progress{height:8px;background:#dbe5e5;border-radius:12px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;background:var(--accent)}details{border-top:1px solid var(--line);padding:13px 0}details:first-child{border-top:0}summary{cursor:pointer;line-height:1.45}summary strong{font-size:17px}summary small{display:block;padding-left:17px}.sets{display:grid;grid-template-columns:38px minmax(0,1fr) minmax(0,1fr) 48px;gap:8px;align-items:center;margin:10px 0}.sets input:not([type=checkbox]){width:100%;min-width:0;border:1px solid #b7c8c8;border-radius:9px;padding:10px 5px;text-align:center;background:#fff;color:var(--ink)}input[type=checkbox]{width:25px;height:25px;accent-color:var(--accent);margin:auto}textarea{width:100%;min-height:70px;padding:10px;border:1px solid var(--line);border-radius:10px}img{width:100%;border-radius:10px;display:block;margin:10px 0}.tag{font-size:12px;font-weight:bold;letter-spacing:.07em;color:var(--accent)}.timer{position:sticky;bottom:8px;z-index:2;background:#142d37;color:white;padding:12px;border-radius:14px;box-shadow:0 4px 20px #0003}.timer button{min-height:40px}.timer strong{font-size:24px;font-variant-numeric:tabular-nums}.warn{color:#a34818}.hist{border-bottom:1px solid var(--line);padding:10px 0}label{font-size:13px}.hidden{display:none!important}.sub{padding:9px;background:#f0f5f4;border-radius:8px;font-size:14px}.footer{font-size:12px;color:var(--muted)}
 
 html{scroll-padding-bottom:calc(110px + env(safe-area-inset-bottom))}
@@ -33,7 +70,40 @@ header #status.warn{color:#ffd2af}
 .plot b{text-align:right}.rail{background:#e5edef;border-radius:4px}.rail i{display:block;background:#116962;height:13px;border-radius:4px}
 #stats table{width:100%;table-layout:fixed;text-align:center;font-size:14px}#stats td{border-top:1px solid #cedede;padding:6px 0}
 #stats caption{padding:8px}#variant:empty{display:none}#stats .row label{min-width:124px}#stats select{padding-inline:5px}
-</style></head><body><main><header><small>DIARIO PERSONALE</small><h1>Allenamento</h1><p></p><small id="status">Apertura archivio…</small><p><small id="offlineStatus">Verifica disponibilità offline…</small></p></header><noscript><section>Questa anteprima non esegue JavaScript. Apri la versione web installabile tramite Safari per utilizzare il diario.</section></noscript><div class="row tabs"><button id="planTab" class="active">Scheda</button><button id="histTab" disabled>Storico</button><button id="dataTab" disabled>Dati</button></div><div id="weekly" role="status"></div><div id="plan"></div><div id="history" class="hidden"></div><div id="data" class="hidden"></div><div id="timer" class="timer hidden"><div class="row spread"><span id="timerLabel" role="status">Recupero</span><strong id="clock">01:30</strong><button id="stop">Chiudi</button></div></div><p class="footer">Versione <span id="appVersion">0.8</span> · anteprima · Dati sul dispositivo · Nessun invio a server. Scheda originale del 10/12/2026.</p></main><script src="./media-map.js"></script><script src="./stats.js"></script><script src="./archive.js"></script><script>
+:root{--paper:#fff;--surface:#e8f2f1;--control:#788b91;--ring:#1556a0;--muted:#455e66;--accent:#11685e;--line:#c1d2d3;--warn:#95350d;--on-accent:#fff}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d181e;--paper:#162932;--surface:#203d46;--ink:#f2f8fa;--muted:#bad0d6;--line:#39555e;--accent:#77e4cc;--on-accent:#092a29;--control:#86a9b3;--ring:#ffdc83;--warn:#ffc69e}
+section,.card{background:var(--paper)}
+header,.timer{background:#142d37;color:#fff}
+[data-theme=dark] header,[data-theme=dark] .timer{background:#1d3945;box-shadow:inset 0 0 0 1px var(--line)}
+body button,body select,body textarea,body input,#profileName,#data select:not([data-model]),.sets input:not([type=checkbox]){
+  background:var(--paper);color:var(--ink);border-color:var(--control)}
+button.primary,button.active{background:var(--accent);color:var(--on-accent)}
+input[type=checkbox]{accent-color:var(--accent);flex:none}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+input[type=file]::file-selector-button{background:var(--surface);color:var(--ink);border:1px solid var(--control);border-radius:9px;min-height:44px;font:inherit}
+.progress,.rail,.sub,.demo img,#preview:not(:empty),#totals div{background:var(--surface)}
+.progress span,.rail i{background:var(--accent)}
+.delta{color:var(--accent)}
+.warn{color:var(--warn)}
+#stats td,.hist{border-color:var(--line)}
+:focus-visible{outline-color:var(--ring)}
+header :focus-visible,.timer :focus-visible{outline-color:#ffdc83}
+#appearance label.row{flex-wrap:nowrap;min-height:44px}
+#appearance label{font-size:16px}
+#data button{margin-block:2px}
+#data .row button{margin-block:0}
+#stats td,#stats th{overflow-wrap:anywhere}
+#stats table{border-spacing:0}
+#stats .plot{grid-template-columns:50px minmax(20px,1fr) minmax(68px,35%)}
+#stats .plot b{overflow-wrap:anywhere}
+.large body,.large button,.large input,.large select,.large textarea,.large summary strong,.large #profileName,.large #stats select,.large #data select,.large #appearance label{font-size:18px}
+.large label,.large small,.large .tag,.large #totals,.large .sub,.large #stats table,.large .plot,.large header p{font-size:16px}
+.large .sets{grid-template-columns:42px minmax(0,1fr) minmax(0,1fr) 48px}
+.large .sets input{padding-inline:2px}
+.large h2{font-size:22px}
+@media(max-width:360px){.tabs button{padding-inline:4px}.sets{gap:3px}.large #stats .row label{min-width:100%}.large .sets small{font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main><header><small>DIARIO PERSONALE</small><h1>Allenamento</h1><p></p><small id="status">Apertura archivio…</small><p><small id="offlineStatus">Verifica disponibilità offline…</small></p></header><noscript><section>Questa anteprima non esegue JavaScript. Apri la versione web installabile tramite Safari per utilizzare il diario.</section></noscript><div class="row tabs"><button id="planTab" class="active" aria-pressed="true">Scheda</button><button id="histTab" disabled>Storico</button><button id="dataTab" disabled>Dati</button></div><div id="weekly" role="status"></div><div id="plan"></div><div id="history" class="hidden"></div><div id="data" class="hidden"></div><div id="timer" class="timer hidden"><div class="row spread"><span id="timerLabel" role="status">Recupero</span><strong id="clock">01:30</strong><button id="stop">Chiudi</button></div></div><p class="footer">Versione <span id="appVersion">0.9</span> · anteprima · Dati sul dispositivo · Nessun invio a server. Scheda originale del 10/12/2026.</p></main><script src="./media-map.js"></script><script src="./stats.js"></script><script src="./archive.js"></script><script>
 'use strict';
 const E=(id,n,s,r,t,p,how,parts=[])=>({id,n,s,r,t,p,how,parts});
 const A=(n)=>Array(7).fill(n);
@@ -146,8 +216,11 @@ document.addEventListener('change',event=>{
   }catch{status.textContent='Preferenza valida solo per questa apertura.';}
   document.querySelectorAll('.demo').forEach(card=>{
     delete card.failedModels;
-    setDemo(card,'still');
+    if(card.closest('details').open)setDemo(card,'still');
   });
+});
+reduceMotion.addEventListener('change',()=>{
+  if(reduceMotion.matches)document.querySelectorAll('.demo[data-mode="loop"]').forEach(card=>setDemo(card,'still'));
 });
 document.getElementById('plan').addEventListener('click',event=>{
   const button=event.target.closest('[data-play]');
@@ -175,7 +248,7 @@ function record(e,i,j=0){const s=session();return s.sets[e.id+':'+i+':'+j]||(s.s
 function prev(e,i,j){for(let w=state.week-1;w>=1;w--){const a=state.sessions[sid(w)];const r=a?.sets?.[e.id+':'+i+':'+j];if(r?.done && r.kg.trim())return {kg:r.kg,week:w};}return null;}
 function count(){let n=0,total=0;for(const e of all[state.day])for(let i=0;i<e.s[state.week-1];i++)for(let j=0;j<Math.max(1,e.parts.length);j++){total++;if(record(e,i,j).done)n++;}return [n,total];}
 function target(e,i,j){const r=e.r[state.week-1];return e.parts.length?r.split('+')[j]:r.includes('/')&&/^\d+\/\d+/.test(r)?r.split('/')[i]:r;}
-function showTab(t){for(const x of ['plan','history','data'])$(x).classList.toggle('hidden',x!==t);for(const [x,y] of [['planTab','plan'],['histTab','history'],['dataTab','data']])$(x).classList.toggle('active',t===y);if(t==='history')renderHistory();if(t==='data')renderData();}
+function showTab(t){for(const x of ['plan','history','data'])$(x).classList.toggle('hidden',x!==t);for(const [x,y] of [['planTab','plan'],['histTab','history'],['dataTab','data']]){$(x).classList.toggle('active',t===y);$(x).setAttribute('aria-pressed',String(t===y));}if(t==='history')renderHistory();if(t==='data')renderData();}
 function render(){
   weeklyNotice();
   document.querySelector('header p').textContent=profile.name+' · '+(cycle?cycleTitle(cycle):'Nessuna scheda');
@@ -191,12 +264,13 @@ $('week').onchange=e=>{state.week=+e.target.value;state.open='';save();render();
   else if(state.week<weeks){state.week++;state.day=0;}
   else return;
 }else if(state.day<2)state.day++;else if(state.day===2&&state.week<7){state.week++;state.day=0;}else if(state.day>=3)state.day=0;else return;state.open='';save();render();};
-document.querySelectorAll('.demo').forEach(card=>setDemo(card,'still'));
+document.querySelectorAll('details[open] .demo').forEach(card=>setDemo(card,'still'));
 for(const panel of document.querySelectorAll('details[data-e]')){
   updateProgress(panel);
   panel.addEventListener('toggle',()=>{
     if(!panel.isConnected)return;
-    if(!panel.open)panel.querySelectorAll('[data-mode="loop"]').forEach(card=>setDemo(card,'still'));
+    if(panel.open)panel.querySelectorAll('.demo').forEach(card=>setDemo(card,'still'));
+    else panel.querySelectorAll('[data-mode="loop"]').forEach(card=>setDemo(card,'still'));
     const id=panel.dataset.e;
     if(panel.open && state.open!==id){
       state.open=id;
@@ -256,9 +330,41 @@ const historyId='prev-'+e.id+'-'+i+'-'+j;
 if(e.parts.length)rows+=`<div class="sub">Serie ${i+1} · ${esc(e.parts[j])}</div>`;rows+=`<div class="sets"><small>${i+1}${parts>1?String.fromCharCode(65+j):''}</small><input ${e.load==='none'?'disabled':''} ${attr} data-field="kg"  inputmode="decimal" aria-label="Kg · ${label}" ${p?'aria-describedby="'+historyId+'"':''} value="${esc(r.kg)}" placeholder="—"><input ${attr} data-field="reps" aria-label="${e.unit==='seconds'?'Secondi effettivi':'Ripetizioni effettive'} · ${label}" value="${esc(r.reps)}" placeholder="${esc(target(e,i,j))}"><input type="checkbox" ${attr} data-field="done" aria-label="Completa · ${label}" ${r.done?'checked':''}>
 ${p?`<small class="previous" id="${historyId}">Precedente · ${esc(p.kg)} kg · settimana ${p.week}</small>`:''}</div>`;}
 return `<details data-e="${e.id}" ${state.open===e.id?'open':''}><summary><strong>${esc(e.n)}</strong> <span class="seriesStatus tag"></span><small>${e.s[w]} × ${esc(e.r[w])} · ${e.t?e.t+' s recupero':'recupero non indicato'} ${e.p.includes(w+1)?' · ↑ aumento kg previsto':''}</small></summary>${demo(e)}<p>${esc(e.how)}</p><div class="row spread"><button ${e.load==='none'?'hidden':''} data-prev="${e.id}">Copia kg precedenti</button>${e.t?`<button data-rest="${e.t}">Timer ${e.t}s</button>`:''}</div><div class="sets"><small>Serie</small><small>${e.load==='none'?'—':e.load==='optional'?'Kg fac.':'Kg'}</small><small>${e.unit==='seconds'?'Secondi':'Rip./sec'}</small><small>Fatto</small></div>${rows}<small ${e.custom?'hidden':''}>La copia riempie solo i kg vuoti. Usa sempre la stessa convenzione (per manubrio o totale). Inserisci le ripetizioni effettive: se lasci il campo vuoto, resta non registrato.</small></details>`;}
-function renderHistory(){const items=Object.entries(state.sessions).filter(([k,s])=>s.date||s.completed||s.notes||Object.values(s.sets).some(r=>r.done||r.kg||r.reps)).sort((a,b)=>(b[1].date||'').localeCompare(a[1].date||''));$('history').innerHTML=`<section id="stats"></section><section><h2>Storico completo del ciclo</h2>${items.length?items.map(([k,s])=>{const [,w,d]=k.split(':'),done=Object.values(s.sets).filter(r=>r.done).length;return `<div class="hist"><strong>Settimana ${esc(w)} · ${esc(names[+d])}</strong><p><small>${s.date?new Date(s.date).toLocaleDateString('it-IT'):'Senza data'} · ${done} serie · ${s.completed?'archiviata':'in corso'}</small></p><button data-load="${esc(k)}">Apri sessione</button></div>`;}).join(''):'<p class="muted">Nessun allenamento registrato.</p>'}</section>`;statistics();for(const el of document.querySelectorAll('[data-load]'))el.onclick=()=>{const [,w,d]=el.dataset.load.split(':');state.week=+w;state.day=+d;state.open='';save();render();showTab('plan');};}
+function renderHistory(){
+  const index=historyIndex(cycle),items=index.items;
+  const root=$('history');
+  root.innerHTML=`<section id="stats"></section><section><h2>Storico completo del ciclo</h2>
+    <div id="sessions"></div><p id="shown" class="muted" role="status"></p>
+    <button id="moreHistory">Mostra altre sessioni</button></section>`;
+  statistics(index);
+  const formatter=new Intl.DateTimeFormat('it-IT');
+  let start=0;
+  function more(){
+    const page=items.slice(start,start+24);
+    $('sessions').insertAdjacentHTML('beforeend',page.map(({id,s,done,w,d})=>
+      `<div class="hist"><strong>Settimana ${w} · ${esc(names[d])}</strong>
+      <p><small>${s.date?formatter.format(new Date(s.date)):'Senza data'} · ${done} serie · ${s.completed?'archiviata':'in corso'}</small></p>
+      <button data-load="${esc(id)}">Apri sessione</button></div>`).join(''));
+    start+=page.length;
+    $('shown').textContent=start?start+' di '+items.length+' sessioni':'Nessun allenamento registrato.';
+    $('moreHistory').hidden=start>=items.length;
+    if(start>page.length)$('sessions').children[start-page.length].querySelector('button').focus();
+  }
+  $('moreHistory').onclick=more;
+  $('sessions').onclick=event=>{
+    const el=event.target.closest('[data-load]');
+    if(!el)return;
+    const [,w,d]=el.dataset.load.split(':');
+    state.week=+w;state.day=+d;state.open='';
+    save();render();showTab('plan');
+  };
+  more();
+}
 function download(name,content,type){const url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);}
-function renderData(){$('data').innerHTML=`${profilePanel()}<section><h2>Dimostrazioni</h2>${modelPicker()}</section><section><h2>Timer di recupero</h2>
+function renderData(){$('data').innerHTML=`${profilePanel()}<section id="appearance"><h2>Aspetto</h2>
+<label>Tema<select id="theme"><option value="auto">Automatico · sistema</option><option value="light">Chiaro</option><option value="dark">Scuro</option></select></label>
+<label class="row"><input type="checkbox" id="largeText">Testo più grande</label>
+<small id="appearanceStatus" role="status"></small></section><section><h2>Dimostrazioni</h2>${modelPicker()}</section><section><h2>Timer di recupero</h2>
 <label class="row"><input type="checkbox" id="sound">Avvisi sonori del recupero</label>
 <p class="muted">Tre bip a 3, 2 e 1 secondo e un tono lungo allo zero, anche offline in primo piano. Con iPhone in silenzioso o app sospesa potresti non sentirlo. Chiudendo l’app il timer termina.</p>
 <p id="soundStatus" role="status"></p></section><section><h2>Backup e ripristino</h2>
@@ -268,7 +374,7 @@ function renderData(){$('data').innerHTML=`${profilePanel()}<section><h2>Dimostr
 <label>Apri backup JSON<input type="file" id="import" accept=".json,application/json"></label>
 <button id="undo">Copia precedente del profilo</button> <button id="undoAll">Copia precedente dell’intero archivio</button></section>
 <section><h2>Importazione</h2><div id="preview"></div><p id="message" role="status"></p></section>
-<section><h2>Uso offline</h2>Apri l’app da Home con connessione e attendi la conferma offline. Non disinstallarla per aggiornare l’icona. IndexedDB 3 · Backup 3 · Lettura backup da 0.3.</section>`;bindBackup();bindSound();$('csv').onclick=()=>{const q=v=>'"'+String(v??'').replace(/^\s*[=+@-]/,x=>"'"+x).replaceAll('"','""')+'"';let rows=[['Mesociclo','Settimana','Giorno','Data','Esercizio','Serie','Sottoserie','Kg','Ripetizioni','Completata']];for(const [k,s] of Object.entries(state.sessions)){const [,w,d]=k.split(':');for(const [rk,r] of Object.entries(s.sets)){if(!r.done&&!r.kg&&!r.reps)continue;const [id,i,j]=rk.split(':'),e=all[+d].find(x=>x.id===id);rows.push([cycle.id,w,names[+d],s.date,e?.parts?.[+j]||e?.n||id,+i+1,+j+1,r.kg,r.reps,r.done?'Sì':'No']);}}download(fileName('serie'),'\ufeff'+rows.map(r=>r.map(q).join(';')).join('\r\n'),'text/csv;charset=utf-8');};}
+<section><h2>Uso offline</h2>Apri l’app da Home con connessione e attendi la conferma offline. Non disinstallarla per aggiornare l’icona. IndexedDB 3 · Backup 3 · Lettura backup da 0.3.</section>`;bindBackup();bindSound();bindAppearance();$('csv').onclick=()=>{const q=v=>'"'+String(v??'').replace(/^\s*[=+@-]/,x=>"'"+x).replaceAll('"','""')+'"';let rows=[['Mesociclo','Settimana','Giorno','Data','Esercizio','Serie','Sottoserie','Kg','Ripetizioni','Completata']];for(const [k,s] of Object.entries(state.sessions)){const [,w,d]=k.split(':');for(const [rk,r] of Object.entries(s.sets)){if(!r.done&&!r.kg&&!r.reps)continue;const [id,i,j]=rk.split(':'),e=all[+d].find(x=>x.id===id);rows.push([cycle.id,w,names[+d],s.date,e?.parts?.[+j]||e?.n||id,+i+1,+j+1,r.kg,r.reps,r.done?'Sì':'No']);}}download(fileName('serie'),'\ufeff'+rows.map(r=>r.map(q).join(';')).join('\r\n'),'text/csv;charset=utf-8');};}
 const soundKey='meso.timer.sound';
 let soundEnabled=false,audioContext;
 try{soundEnabled=localStorage.getItem(soundKey)==='on';}catch{}
@@ -363,7 +469,7 @@ document.addEventListener('visibilitychange',()=>{
   tickTimer?.(true);
 });
 $('stop').onclick=stopTimer;
-$('planTab').onclick=()=>showTab('plan');$('histTab').onclick=()=>showTab('history');$('dataTab').onclick=()=>showTab('data');
+$('planTab').onclick=()=>showTab('plan');$('histTab').onclick=()=>{if($('history').classList.contains('hidden'))showTab('history');};$('dataTab').onclick=()=>{if($('data').classList.contains('hidden'))showTab('data');};
 function bounded(p,ms=2000){let t;return Promise.race([p,new Promise((_,no)=>{t=setTimeout(()=>no(Error('Timeout archivio')),ms);})]).finally(()=>clearTimeout(t));}
 async function setupOffline() {
   const status = $('offlineStatus');

@@ -26,15 +26,37 @@ function seriesAt(c,t,w){
   }
   return rows;
 }
-function overview(c,lo,hi){
-  let closed=0,done=0,started=0;
+// Indice valido solo per l'apertura corrente di Storico.
+function historyIndex(c){
+  const items=[],totals=new Map(),recorded=new Set();
   for(const [id,s] of Object.entries(c.data.sessions)){
-    const week=+id.split(':')[1];
+    const [,week,day]=id.split(':'),w=+week,d=+day;
+    const row=totals.get(w)||{closed:0,started:0,done:0};
+    let done=0,started=false;
+    for(const [key,r] of Object.entries(s.sets)){
+      if(r.done)done++;
+      if(r.done||r.kg.trim()||r.reps.trim()){
+        const [e,,j]=key.split(':');
+        recorded.add(d+':'+e+':'+j);
+        started=true;
+      }
+    }
+    if(s.completed)row.closed++;
+    else if(started)row.started++;
+    row.done+=done;
+    totals.set(w,row);
+    if(s.date||s.completed||s.notes||started)items.push({id,s,w,d,done});
+  }
+  items.sort((a,b)=>b.s.date.localeCompare(a.s.date));
+  return {items,recorded,totals};
+}
+function overview(index,lo,hi){
+  let closed=0,started=0,done=0;
+  for(const [week,row] of index.totals){
     if(week<lo||week>hi)continue;
-    const rows=Object.values(s.sets);
-    if(s.completed)closed++;
-    else if(rows.some(r=>r.done||r.kg.trim()||r.reps.trim()))started++;
-    done+=rows.filter(r=>r.done).length;
+    closed+=row.closed;
+    started+=row.started;
+    done+=row.done;
   }
   return {closed,started,done};
 }
@@ -45,7 +67,7 @@ function weeklyPoints(c,t,lo,hi,field){
     return {w,rows,value:values.length?Math.max(...values):null};
   });
 }
-function statistics(){
+function statistics(index){
   const root=$('stats'),list=tracks(cycle);
   const opts=Array.from({length:weeks},(_,i)=>`<option>${i+1}</option>`).join('');
   root.innerHTML=`<h2>Progressi</h2>
@@ -60,18 +82,21 @@ function statistics(){
     <label>Confronta con<select id="versus"></select></label></div>
     <div id="results" aria-live="polite"></div>`;
   $('toWeek').value=weeks;
-  const first=list.findIndex(t=>Object.keys(state.sessions).some(k=>seriesAt(cycle,t,+k.split(':')[1]).length));
+  const first=list.findIndex(t=>index.recorded.has(t.d+':'+t.e.id+':'+t.j));
   $('movement').selectedIndex=Math.max(0,first);
   let t,peers;
+  const similar=new Map();
+  if(cycle.plan)for(const c of profile.cycles){
+    if(c===cycle||!c.plan)continue;
+    for(const match of tracks(c)){
+      if(!similar.has(match.signature))similar.set(match.signature,[]);
+      similar.get(match.signature).push({c,match});
+    }
+  }
   function choose(){
     t=list[+$('movement').value];
     $('variant').textContent=t.e.custom?t.name+' · '+t.day+' · '+t.e.variant+' · '+t.e.difficulty:(t.name.length>25?t.name:'');
-    peers=[];
-    for(const c of profile.cycles){
-      if(c===cycle||!cycle.plan||!c.plan)continue;
-      const match=tracks(c).find(other=>other.signature===t.signature);
-      if(match)peers.push({c,match});
-    }
+    peers=similar.get(t.signature)||[];
     $('versus').innerHTML='<option value="">Inizio e fine</option>'+peers.map(({c},i)=>
       `<option value="${i}">${esc(cycleTitle(c))} · ${c.id}</option>`).join('');
     $('metric').innerHTML=(t.e.load==='none'?'':'<option value="kg">Carico · kg</option>')+
@@ -81,7 +106,7 @@ function statistics(){
   }
   function draw(){
     const lo=+$('fromWeek').value,hi=+$('toWeek').value;
-    const {closed,started,done}=overview(cycle,lo,hi);
+    const {closed,started,done}=overview(index,lo,hi);
     $('totals').innerHTML=[[closed,'Archiviate'],[started,'In corso'],[done,'Serie fatte']].map(([n,label])=>
       `<div><strong>${n}</strong>${label}</div>`).join('');
     const metric=$('metric').value,unit=metric==='kg'?'kg':metric==='sets'?'serie':t.unit;
@@ -112,8 +137,13 @@ function statistics(){
       }).join('')}
       <p><small>Solo valori numerici registrati nelle serie spuntate. Le settimane senza misure sono omesse. Ogni sottoserie conta separatamente. I confronti tra cicli richiedono lo stesso esercizio e la stessa variante.</small></p>
       ${rows.length?`<details><summary>Registro del ciclo attivo · ${rows.length} serie</summary>
-        <table><caption>${esc(t.name)} · valori inseriti</caption><thead><tr><th>Sett.</th><th>Serie</th><th>kg</th><th>${t.unit}</th><th>Fatta</th></tr></thead>
-        <tbody>${rows.map(({w,i,r})=>`<tr><td>${w}</td><td>${i+1}</td><td>${esc(r.kg.trim()||'—')}</td><td>${esc(r.reps.trim()||'—')}</td><td>${r.done?'Sì':'No'}</td></tr>`).join('')}</tbody></table></details>`:''}`;
+</details>`:''}`;
+    const log=$('results').querySelector('details');
+    if(log)log.ontoggle=()=>{
+      if(!log.open||!log.isConnected||log.querySelector('table'))return;
+      log.insertAdjacentHTML('beforeend',`<table><caption>${esc(t.name)} · valori inseriti</caption><thead><tr><th>Sett.</th><th>Serie</th><th>kg</th><th>${t.unit}</th><th>Fatta</th></tr></thead>
+        <tbody>${rows.map(({w,i,r})=>`<tr><td>${w}</td><td>${i+1}</td><td>${esc(r.kg.trim()||'—')}</td><td>${esc(r.reps.trim()||'—')}</td><td>${r.done?'Sì':'No'}</td></tr>`).join('')}</tbody></table>`);
+    };
   }
   $('movement').onchange=choose;
   $('metric').onchange=$('versus').onchange=draw;
