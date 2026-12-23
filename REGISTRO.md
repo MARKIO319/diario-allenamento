@@ -1,5 +1,35 @@
 # Diario Allenamento · Registro
 
+## 0.7 · sviluppo su dev/v0.7
+
+Produzione [0.6.3](https://github.com/MARKIO319/diario-allenamento/actions/runs/51313868784) su 0a810eae4bfae429b30617fe0262f9f7502f33ea, checkpoint v0.6.3-published. Collaudo fisico della 0.6.3 ancora da confermare. La [PR #7](https://github.com/MARKIO319/diario-allenamento/pull/7) resta in bozza.
+
+- 7d82cb9 introduce l’archivio locale a profili, ID stabili e migrazione con test di interruzione.
+- 14883f8 collega Dati, schede, backup e cache. [Anteprima a 375 px](anteprima-07.png) e [icona originale](apple-touch-icon.png). Stessi URL, ambito e identità del manifest. Nessuna nuova dipendenza dell’app.
+- 51fb965 separa le copie per profilo e archivio e verifica conflitti e trasferimenti. [Formato, limiti e istruzioni di recupero](SCHEDE.md).
+
+### Migrazione e rischi
+
+IndexedDB DiarioMeso 3 aggiunge vault nella transazione di upgrade. State e safety originali, se presenti, e la chiave localStorage restano intatti. Con una revisione valida si usa IndexedDB. Altrimenti si applica la priorità temporale della 0.4, con precedenza locale a parità. Il profilo iniziale riceve la scheda incorporata, tutti i record, il riferimento all’ultima esportazione e l’eventuale copia precedente. Aperture successive usano la radice già creata. Una migrazione interrotta annulla l’upgrade. Una finestra rimasta aperta può bloccarlo. Attendere il salvataggio, chiudere le altre finestre e riprovare senza cancellare dati. Se viene segnalata memoria temporanea esportare le modifiche prima di riaprire.
+
+Le modifiche controllano la revisione nella transazione. La copia prima della sostituzione e il nuovo archivio sono scritti insieme. Il database conserva l’intera radice e le copie locali, quindi archivi molto estesi richiedono più spazio e tempo di scrittura. I test non misurano la quota di uno specifico iPhone. Il tag precedente recupera il codice. Dopo l’upgrade non effettuare downgrade del database o dell’app. Per eventuali problemi usare una correzione compatibile con schema 3 e conservare i file esportati.
+
+### Evidenze riproducibili
+
+Dalla radice, con tag Git presenti, Python, Playwright, Chromium e WebKit Linux. Eseguire i test su origine di prova isolata, solo dati sintetici. Aggiungere l’argomento `webkit` per il secondo motore nei test che lo supportano.
+
+- `python tests/migration.py` e `python tests/locking.py` superati su entrambi i motori. DB 1 e 2, annullamento forzato, riapertura, sorgente intatta, profilo vuoto, attesa di chiusura, rifiuto di scritture obsolete e backup con checksum valido ma contenuto incoerente.
+- `python tests/profiles.py` superato su entrambi con server spento dopo l’avvio. Schede e profili separati, input malformati, ID in conflitto, escape, tenute, kg facoltativi, storico, due contesti per il trasferimento, backup legacy e schema 3, errore di scrittura con copia già presente, ripristino per ambito e round-trip. Chromium con profilo persistente nuovo non segnala errori di installabilità.
+- `python tests/regression.py` superato in Chromium. Aggiornamento effettivo del worker dalla 0.3 attraverso 0.4, 0.5 e le 0.6 fino alla 0.7, incluso confronto dello stato prima e dopo l’ultimo passaggio, avvio da localStorage, concorrenza e cache corrotta. Cache 120 risorse, 5.452.098 byte, incremento 158.012 byte dalla 0.6.3. Hash verificati. Piano incorporato, codice timer, mappa e file multimediali invariati.
+- `python tests/mobile.py` superato su Chromium e WebKit con viewport mobile e server spento. Tutti i 113 media decodificati offline, quattro modalità, fallback, navigazione e timer. Percentile 95 di decodifica nel singolo ambiente di test pari a 9,2 ms in Chromium e 327 ms in WebKit. Le misure non stimano la velocità su iPhone.
+
+### Collaudo fisico da eseguire solo dopo autorizzazione e rilascio
+
+1. Conservare un backup precedente in File. Aggiornare online da Home, attendere la conferma offline e riaprire. Controllare versione, icona, scheda, storico, note e carichi. iOS può conservare la vecchia icona. Non disinstallare né cancellare i dati.
+2. In Dati rinominare localmente il profilo, crearne uno vuoto e verificare l’assenza di storico. Tornare al primo e controllare che tutto sia invariato.
+3. Su un profilo di prova importare una scheda sintetica, controllare l’anteprima e il passaggio fra cicli. In modalità aereo riaprire, verificare persistenza, timer e dimostrazioni.
+4. Esportare separatamente profilo e archivio. Verificare i file privatamente. Provare sostituzione e recupero soltanto in un ambiente isolato con dati sintetici.
+
 ## 0.6.3 · sviluppo su dev/v0.6.3
 
 Checkpoint v0.6.2-published sul merge bd8d1d1cb783b019b249cf0cd93b35b878c13070. [PR #5 integrata](https://github.com/MARKIO319/diario-allenamento/pull/5) e [deploy 0.6.2](https://github.com/MARKIO319/diario-allenamento/actions/runs/51186382948). Dopo la prova l’utente ha richiesto di ripristinare l’aspetto del curl in palestra e mantenere la selezione soltanto in Dati. Nessuna attestazione di collaudo completo della 0.6.2.
